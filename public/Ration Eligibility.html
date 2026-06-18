@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ढाकचा ग्राम पंचायत - राशन पात्रता जाँच: राशन कार्ड की पात्रता, आवंटन और वितरण की जानकारी।">
+  <title>राशन पात्रता जाँच (Ration Eligibility) - ढाकचा ग्राम पंचायत</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="subpage-view">
+
+  <div id="offline-banner" class="offline-banner">
+    <span id="offline-indicator">🌐</span>
+    <span id="offline-text" data-i18n="online-status">नेटवर्क से जुड़े हैं (ऑनलाइन)</span>
+  </div>
+
+  <header class="collapsed">
+    <div class="container header-inner">
+      <div class="logo-section">
+        <svg viewBox="0 0 512 512" width="48" height="48">
+          <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+          <circle cx="256" cy="256" r="210" fill="none" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="10 5" opacity="0.6" />
+          <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+            <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+            <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+          </g>
+          <circle cx="256" cy="110" r="32" fill="#E7A615" />
+        </svg>
+        <div class="logo-text">
+          <h1 data-i18n="nav-title">ढाकचा ग्राम पंचायत</h1>
+          <p data-i18n="nav-subtitle">पलामू, झारखण्ड</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn-control" style="text-decoration:none; display:flex; align-items:center; gap:5px;"><span>🏠</span> <b>मुख्य पृष्ठ</b></a>
+        <button id="lang-toggle" class="btn-control"><span>🌐</span> <b id="lang-label">English</b></button>
+        <button id="tts-global-btn" class="btn-control"><span id="tts-icon">🔊</span> <span id="tts-text" data-i18n="voice-guide-btn">आवाज गाइड</span></button>
+        <button id="account-btn" class="btn-control" onclick="openModal('account-modal')"><span id="account-icon">👤</span> <span id="account-btn-text" data-i18n="nav-login-btn">लॉगिन</span></button>
+      </div>
+    </div>
+    <div class="header-toggle-handle" onclick="toggleHeaderManual()" title="फ़ोल्ड/अनफ़ोल्ड करें">
+      <span id="header-toggle-icon">▼</span>
+    </div>
+  </header>
+
+  <main class="container citizen-layer" style="margin-top:20px; margin-bottom:80px;">
+    <div class="card-panel" style="width:100%; border-top:4px solid #F57F17;">
+
+      <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px; padding-bottom:15px; border-bottom:2px dashed var(--card-border);">
+        <span style="font-size:48px;">🍚</span>
+        <div>
+          <h2 style="color:#E65100; margin:0; font-size:24px;">राशन पात्रता जाँच (Ration Eligibility)</h2>
+          <p style="color:var(--text-muted); margin:4px 0 0; font-size:14px;">NFSA राशन कार्ड पात्रता, आवंटन और वितरण की विस्तृत जानकारी</p>
+        </div>
+      </div>
+
+      <div class="tab-nav" style="margin-bottom:20px;">
+        <button class="tab-btn active" onclick="switchRationTab('check')" id="ration-tab-check">✅ पात्रता जाँच</button>
+        <button class="tab-btn" onclick="switchRationTab('calculator')" id="ration-tab-calculator">🧮 आवंटन कैलकुलेटर</button>
+        <button class="tab-btn" onclick="switchRationTab('shops')" id="ration-tab-shops">🏪 राशन दुकानें</button>
+        <button class="tab-btn" onclick="switchRationTab('types')" id="ration-tab-types">📋 कार्ड के प्रकार</button>
+        <button class="tab-btn" onclick="switchRationTab('complaint')" id="ration-tab-complaint">📢 शिकायत</button>
+      </div>
+
+      <!-- Check Eligibility -->
+      <div id="ration-panel-check">
+        <h3 style="color:#E65100; margin-bottom:16px;">✅ राशन पात्रता जाँचें</h3>
+        <div class="calc-grid">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>राशन कार्ड नंबर / आधार नंबर</label>
+              <input type="text" id="ration-check-id" class="form-control" placeholder="राशन कार्ड या आधार नंबर">
+            </div>
+            <div class="form-group">
+              <label>परिवार के मुखिया का नाम</label>
+              <input type="text" id="ration-check-name" class="form-control" placeholder="जैसे: रमेश महतो">
+            </div>
+            <div class="form-group">
+              <label>वार्ड संख्या</label>
+              <select id="ration-check-ward" class="form-control">
+                <option value="">-- वार्ड चुनें --</option>
+                <option value="1">वार्ड 1</option><option value="2">वार्ड 2</option>
+                <option value="3">वार्ड 3</option><option value="4">वार्ड 4</option>
+                <option value="5">वार्ड 5</option><option value="6">वार्ड 6</option>
+                <option value="7">वार्ड 7</option><option value="8">वार्ड 8</option>
+                <option value="9">वार्ड 9</option><option value="10">वार्ड 10</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>माह</label>
+              <select id="ration-check-month" class="form-control">
+                <option value="june-2026">जून 2026</option>
+                <option value="may-2026">मई 2026</option>
+                <option value="april-2026">अप्रैल 2026</option>
+              </select>
+            </div>
+          </div>
+          <button class="inst-action" onclick="checkRationStatus()" style="background:#E65100; width:100%; margin-top:8px;">🔍 राशन स्थिति जाँचें</button>
+          <div id="ration-check-result" style="display:none; margin-top:15px;"></div>
+        </div>
+
+        <!-- Awareness Info -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px;">
+          <div class="metric-card" style="padding:14px; border-left:4px solid #2D6A4F;">
+            <b style="color:#2D6A4F;">✅ आपके अधिकार:</b>
+            <ul style="list-style:none; padding:0; font-size:13px; margin-top:6px; display:flex; flex-direction:column; gap:4px;">
+              <li>• निर्धारित मात्रा में राशन लेने का अधिकार</li>
+              <li>• निर्धारित दर पर राशन पाने का अधिकार</li>
+              <li>• डीलर से रसीद लेने का अधिकार</li>
+              <li>• शिकायत दर्ज करने का अधिकार</li>
+              <li>• ऑनलाइन स्थिति जाँचने का अधिकार</li>
+            </ul>
+          </div>
+          <div class="metric-card" style="padding:14px; border-left:4px solid var(--error);">
+            <b style="color:var(--error);">❌ डीलर ऐसा नहीं कर सकता:</b>
+            <ul style="list-style:none; padding:0; font-size:13px; margin-top:6px; display:flex; flex-direction:column; gap:4px;">
+              <li>• राशन की कम मात्रा देना</li>
+              <li>• अधिक दाम लेना</li>
+              <li>• बिना कारण राशन देने से इनकार</li>
+              <li>• घटिया गुणवत्ता का अनाज देना</li>
+              <li>• बायोमेट्रिक सत्यापन को भ्रामक तरीके से करना</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ration Calculator -->
+      <div id="ration-panel-calculator" style="display:none;">
+        <h3 style="color:#E65100; margin-bottom:16px;">🧮 मासिक राशन आवंटन कैलकुलेटर</h3>
+        <div class="calc-grid">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+            <div class="form-group">
+              <label>राशन कार्ड का प्रकार</label>
+              <select id="calc-card-type" class="form-control" onchange="calculateRation()">
+                <option value="aay">AAY (अंत्योदय)</option>
+                <option value="bpl">BPL (गरीबी रेखा के नीचे)</option>
+                <option value="apl">APL (गरीबी रेखा के ऊपर)</option>
+                <option value="phh">PHH (प्राथमिकता परिवार)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>परिवार के सदस्यों की संख्या</label>
+              <input type="number" id="calc-members" class="form-control" min="1" max="20" value="4" onchange="calculateRation()">
+            </div>
+          </div>
+          <button class="inst-action" onclick="calculateRation()" style="background:#E65100;">🧮 आवंटन जाँचें</button>
+          <div id="ration-calc-result" style="margin-top:15px;"></div>
+        </div>
+      </div>
+
+      <!-- Ration Shops -->
+      <div id="ration-panel-shops" style="display:none;">
+        <h3 style="color:#E65100; margin-bottom:16px;">🏪 ढाकचा की राशन दुकानें (FPS)</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div class="metric-card" style="padding:16px; border-top:3px solid #E65100;">
+            <b style="color:#E65100;">भुवनेश्वर महतो राशन दुकान</b>
+            <p style="font-size:12px; color:var(--text-muted); margin:6px 0;">वार्ड 3, ढाकचा मुख्य बाजार के पास</p>
+            <div style="font-size:13px; display:flex; flex-direction:column; gap:4px; margin-bottom:10px;">
+              <div>📞 <a href="tel:9876501234" style="color:var(--primary);">+91 98765 01234</a></div>
+              <div>⏰ सोम-शनि: 9:00am - 5:00pm</div>
+              <div>🍚 वार्ड 1, 2, 3 के लिए</div>
+            </div>
+            <span style="background:rgba(45,106,79,0.1); color:var(--secondary); padding:3px 8px; border-radius:20px; font-size:11px;">✅ ई-पॉस मशीन उपलब्ध</span>
+          </div>
+          <div class="metric-card" style="padding:16px; border-top:3px solid #F57F17;">
+            <b style="color:#F57F17;">शारदा देवी राशन दुकान</b>
+            <p style="font-size:12px; color:var(--text-muted); margin:6px 0;">वार्ड 7, ढाकचा उत्तरी क्षेत्र</p>
+            <div style="font-size:13px; display:flex; flex-direction:column; gap:4px; margin-bottom:10px;">
+              <div>📞 <a href="tel:9654321098" style="color:var(--primary);">+91 96543 21098</a></div>
+              <div>⏰ सोम-शनि: 10:00am - 4:00pm</div>
+              <div>🍚 वार्ड 4, 5, 6, 7 के लिए</div>
+            </div>
+            <span style="background:rgba(45,106,79,0.1); color:var(--secondary); padding:3px 8px; border-radius:20px; font-size:11px;">✅ ई-पॉस मशीन उपलब्ध</span>
+          </div>
+          <div class="metric-card" style="padding:16px; border-top:3px solid #37474F;">
+            <b style="color:#37474F;">रामशरण साव राशन दुकान</b>
+            <p style="font-size:12px; color:var(--text-muted); margin:6px 0;">वार्ड 9, ढाकचा दक्षिणी क्षेत्र</p>
+            <div style="font-size:13px; display:flex; flex-direction:column; gap:4px; margin-bottom:10px;">
+              <div>📞 <a href="tel:9543210987" style="color:var(--primary);">+91 95432 10987</a></div>
+              <div>⏰ सोम-शनि: 9:30am - 5:30pm</div>
+              <div>🍚 वार्ड 8, 9, 10 के लिए</div>
+            </div>
+            <span style="background:rgba(45,106,79,0.1); color:var(--secondary); padding:3px 8px; border-radius:20px; font-size:11px;">✅ ई-पॉस मशीन उपलब्ध</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Types -->
+      <div id="ration-panel-types" style="display:none;">
+        <h3 style="color:#E65100; margin-bottom:16px;">📋 राशन कार्ड के प्रकार और आवंटन</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+              <tr style="background:#E65100; color:white;">
+                <th style="padding:10px 12px; text-align:left;">कार्ड प्रकार</th>
+                <th style="padding:10px 12px; text-align:left;">पात्रता</th>
+                <th style="padding:10px 12px; text-align:left;">चावल</th>
+                <th style="padding:10px 12px; text-align:left;">गेहूं</th>
+                <th style="padding:10px 12px; text-align:left;">चीनी</th>
+                <th style="padding:10px 12px; text-align:left;">दर</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:rgba(230,81,0,0.06);">
+                <td style="padding:10px 12px;"><b style="color:#E65100;">AAY (अंत्योदय)</b></td>
+                <td style="padding:10px 12px;">सबसे गरीब परिवार</td>
+                <td style="padding:10px 12px;">20 किग्रा/माह</td>
+                <td style="padding:10px 12px;">15 किग्रा/माह</td>
+                <td style="padding:10px 12px;">1 किग्रा</td>
+                <td style="padding:10px 12px;"><b style="color:var(--success);">₹2/किग्रा (चावल), ₹2/किग्रा (गेहूं)</b></td>
+              </tr>
+              <tr>
+                <td style="padding:10px 12px;"><b style="color:#F57F17;">PHH (प्राथमिकता)</b></td>
+                <td style="padding:10px 12px;">BPL नागरिक</td>
+                <td style="padding:10px 12px;">5 किग्रा/सदस्य</td>
+                <td style="padding:10px 12px;">-</td>
+                <td style="padding:10px 12px;">-</td>
+                <td style="padding:10px 12px;"><b style="color:var(--success);">निःशुल्क (PMGKAY)</b></td>
+              </tr>
+              <tr style="background:rgba(55,71,79,0.04);">
+                <td style="padding:10px 12px;"><b style="color:#37474F;">APL (गरीबी रेखा से ऊपर)</b></td>
+                <td style="padding:10px 12px;">सामान्य परिवार</td>
+                <td style="padding:10px 12px;">20 किग्रा/माह</td>
+                <td style="padding:10px 12px;">15 किग्रा/माह</td>
+                <td style="padding:10px 12px;">-</td>
+                <td style="padding:10px 12px;">बाजार मूल्य से कम</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calc-result" style="margin-top:12px; background:rgba(45,106,79,0.06); border-left-color:var(--secondary);">
+          ℹ️ PMGKAY (Pradhan Mantri Garib Kalyan Ann Yojana) के तहत PHH परिवारों को प्रति सदस्य 5 किग्रा अनाज निःशुल्क।
+        </div>
+      </div>
+
+      <!-- Complaint -->
+      <div id="ration-panel-complaint" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">📢 राशन शिकायत दर्ज करें</h3>
+        <div class="calc-grid">
+          <form onsubmit="submitRationComplaint(event)">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group"><label>आपका नाम *</label><input type="text" id="rc-name" class="form-control" required></div>
+              <div class="form-group"><label>मोबाइल *</label><input type="tel" id="rc-phone" class="form-control" required pattern="[6-9][0-9]{9}"></div>
+              <div class="form-group"><label>राशन कार्ड नंबर</label><input type="text" id="rc-card" class="form-control"></div>
+              <div class="form-group"><label>राशन दुकान</label><select id="rc-shop" class="form-control"><option>भुवनेश्वर महतो दुकान</option><option>शारदा देवी दुकान</option><option>रामशरण साव दुकान</option></select></div>
+            </div>
+            <div class="form-group"><label>शिकायत प्रकार</label><select id="rc-type" class="form-control"><option value="less-quantity">कम मात्रा में राशन</option><option value="more-price">अधिक दाम लिया</option><option value="quality">घटिया गुणवत्ता</option><option value="refused">राशन देने से इनकार</option><option value="not-listed">सूची में नाम नहीं</option><option value="other">अन्य</option></select></div>
+            <div class="form-group"><label>विवरण *</label><textarea id="rc-desc" class="form-control" rows="3" required></textarea></div>
+            <button type="submit" class="inst-action" style="background:#E65100; width:100%;">📨 शिकायत दर्ज करें</button>
+          </form>
+          <div id="rc-success" style="display:none; margin-top:12px;"></div>
+        </div>
+        <div class="calc-result" style="margin-top:12px; background:rgba(230,81,0,0.06); border-left-color:#E65100;">
+          📞 PDS हेल्पलाइन: <a href="tel:1800-345-6194" style="color:var(--primary); font-weight:700;">1800-345-6194</a> (निःशुल्क) | झारखंड: <a href="tel:0651-2480055" style="color:var(--primary);">0651-2480055</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+      <h3 class="modal-title">नागरिक खाता केंद्र</h3>
+      <div id="account-unauth-view">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-login-btn" onclick="switchAccountTab('login')">लॉगिन</button>
+          <button class="tab-btn" id="tab-register-btn" onclick="switchAccountTab('register')">पंजीकरण</button>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group"><label for="login-phone">मोबाइल / आधार *</label><input type="text" id="login-phone" class="form-control" required></div>
+          <div class="form-group"><label for="login-pin">PIN *</label><input type="password" id="login-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">लॉगिन करें</button>
+        </form>
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+          <div class="form-group"><label for="reg-name">नाम *</label><input type="text" id="reg-name" class="form-control" required></div>
+          <div class="form-group"><label for="reg-phone">मोबाइल *</label><input type="tel" id="reg-phone" class="form-control" required pattern="[6-9][0-9]{9}"></div>
+          <div class="form-group"><label for="reg-aadhaar">आधार *</label><input type="text" id="reg-aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12"></div>
+          <div class="form-group"><label for="reg-ward">वार्ड</label><select id="reg-ward" class="form-control"><option value="1">वार्ड 1</option><option value="5">वार्ड 5</option></select></div>
+          <div class="form-group"><label for="reg-pin">PIN *</label><input type="password" id="reg-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">पंजीकरण करें</button>
+        </form>
+        <div id="auth-error-msg" class="calc-result" style="display:none; border-left-color:var(--error); color:var(--error);"></div>
+      </div>
+      <div id="account-auth-view" style="display:none;">
+        <div class="calc-grid" style="border-left:4px solid var(--secondary);">
+          <h4 id="user-profile-name" style="color:var(--primary);">नागरिक</h4>
+          <span id="user-profile-meta" style="color:var(--text-muted); font-size:13px;">वार्ड | पलामू</span>
+          <div style="font-size:14px; margin-top:8px;"><div>• आधार: <span id="user-profile-aadhaar">XXXX</span></div><div>• मोबाइल: <span id="user-profile-phone">XXXX</span></div></div>
+          <button class="inst-action" onclick="handleLogout()" style="margin-top:16px; background:var(--error);">लॉगआउट</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner-grid">
+        <div class="footer-col"><div class="footer-logo"><svg viewBox="0 0 512 512" width="40" height="40"><circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" /><g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none"><path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" /><path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" /></g><circle cx="256" cy="110" r="32" fill="#E7A615" /></svg><div class="footer-logo-text"><b>ढाकचा ग्राम पंचायत</b><span>पलामू, झारखण्ड</span></div></div><p style="font-size:13px;">ढाकचा पंचायत डिजिटल गेटवे</p></div>
+        <div class="footer-col"><h4>त्वरित लिंक्स</h4><ul><li><a href="index.html">मुख्य पृष्ठ</a></li><li><a href="Government Schemes.html">सरकारी योजनाएं</a></li><li><a href="Forms Download.html">प्रपत्र डाउनलोड</a></li><li><a href="Complaint Portal.html">शिकायत</a></li><li><a href="Important Contacts.html">संपर्क</a></li></ul></div>
+        <div class="footer-col"><h4>सहायता</h4><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span><a href="tel:9988776654" style="color:inherit;">+91 99887 76654</a></span></div><div class="footer-contact-item"><span class="footer-contact-icon">📧</span><span>support@dhakcha-gp.gov.in</span></div></div>
+        <div class="footer-col"><h4>स्थिति</h4><div class="footer-stat-badge"><span class="pulse-dot"></span><span>सिस्टम: <span style="color:var(--success); font-weight:700;">ऑनलाइन</span></span></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ढाकचा ग्राम पंचायत - पलामू, झारखंड।</p></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function switchRationTab(tab) {
+      ['check','calculator','shops','types','complaint'].forEach(t => {
+        document.getElementById('ration-panel-' + t).style.display = t === tab ? 'block' : 'none';
+        document.getElementById('ration-tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function checkRationStatus() {
+      const id = document.getElementById('ration-check-id').value.trim();
+      const name = document.getElementById('ration-check-name').value.trim();
+      if (!id && !name) { alert('कृपया राशन कार्ड नंबर या नाम दर्ज करें।'); return; }
+      const result = document.getElementById('ration-check-result');
+      result.style.display = 'block';
+      result.innerHTML = `<div class="calc-result" style="background:rgba(230,81,0,0.06); border-left-color:#E65100;">
+        <b>🔍 राशन स्थिति खोज</b><br>
+        <span style="font-size:13px; color:var(--text-muted);">खोज की गई: ${id || name}</span><br><br>
+        💡 सटीक जानकारी के लिए:<br>
+        • <a href="https://aahar.jharkhand.gov.in" target="_blank" style="color:var(--primary);">aahar.jharkhand.gov.in</a> पर जाएं<br>
+        • CSC केंद्र से सहायता: <a href="tel:9988776654" style="color:var(--primary);">+91 99887 76654</a><br>
+        • PDS हेल्पलाइन: <a href="tel:1800-345-6194" style="color:var(--primary);">1800-345-6194</a>
+      </div>`;
+    }
+
+    function calculateRation() {
+      const cardType = document.getElementById('calc-card-type').value;
+      const members = parseInt(document.getElementById('calc-members').value) || 4;
+      let rice = 0, wheat = 0, sugar = 0, rate = '', total = 0;
+
+      if (cardType === 'aay') {
+        rice = 20; wheat = 15; sugar = 1;
+        rate = 'चावल: ₹2/किग्रा | गेहूं: ₹2/किग्रा';
+        total = (rice * 2) + (wheat * 2) + (sugar * 13.5);
+      } else if (cardType === 'phh' || cardType === 'bpl') {
+        rice = 5 * members; wheat = 0; sugar = 0;
+        rate = 'PMGKAY - निःशुल्क!';
+        total = 0;
+      } else {
+        rice = 20; wheat = 15; sugar = 0;
+        rate = 'बाजार दर से कम';
+        total = (rice * 3) + (wheat * 2);
+      }
+
+      const resultDiv = document.getElementById('ration-calc-result');
+      resultDiv.innerHTML = `<div class="calc-result" style="background:rgba(230,81,0,0.06); border-left-color:#E65100;">
+        <b>📊 मासिक राशन आवंटन (${members} सदस्य)</b><br><br>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px; margin-bottom:10px;">
+          <div>🌾 <b>चावल:</b> ${rice} किग्रा/माह</div>
+          <div>🌾 <b>गेहूं:</b> ${wheat > 0 ? wheat + ' किग्रा/माह' : 'नहीं'}</div>
+          <div>🍬 <b>चीनी:</b> ${sugar > 0 ? sugar + ' किग्रा' : 'नहीं'}</div>
+          <div>💰 <b>अनुमानित दर:</b> ${rate}</div>
+        </div>
+        <b>कुल अनुमानित खर्च: ₹${total.toFixed(0)}/माह</b>
+        ${total === 0 ? '<br><span style="color:var(--success);">✅ आपका राशन PMGKAY के तहत निःशुल्क है!</span>' : ''}
+      </div>`;
+    }
+
+    function submitRationComplaint(e) {
+      e.preventDefault();
+      const ticketNo = 'PDS-' + Date.now().toString().slice(-6);
+      const div = document.getElementById('rc-success');
+      div.style.display = 'block';
+      div.innerHTML = `<div class="calc-result" style="background:rgba(45,106,79,0.08); border-left-color:var(--success); color:var(--success);">
+        ✅ राशन शिकायत दर्ज | टिकट: <b>${ticketNo}</b><br>
+        <span style="font-size:12px; color:var(--text-muted);">PDS हेल्पलाइन: 1800-345-6194 | 7 कार्य दिवसों में समाधान।</span>
+      </div>`;
+      e.target.reset();
+    }
+
+    // Auto-calculate on load
+    calculateRation();
+  </script>
+</body>
+</html>

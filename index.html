@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="ढाकचा ग्राम पंचायत का डिजिटल गेटवे। नागरिकों के लिए सरकारी सेवाएं, शिकायत दर्ज करना, योजनाएं और ग्राम सभा की जानकारी।">
+  <title>ढाकचा ग्राम पंचायत (Dhakcha Gram Panchayat)</title>
+
+  <!-- Manifest for Progressive Web App -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#8C3B1A">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- FontAwesome for symbols -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-size/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Offline Status Banner -->
+  <div id="offline-banner" class="offline-banner">
+    <span id="offline-indicator">🌐</span>
+    <span id="offline-text" data-i18n="online-status">नेटवर्क से जुड़े हैं (ऑनलाइन)</span>
+  </div>
+
+  <!-- Header -->
+  <header class="collapsed">
+    <div class="container header-inner">
+      <div class="logo-section">
+        <!-- SVG Inline representation of Dhakcha Logo -->
+        <svg viewBox="0 0 512 512" width="48" height="48">
+          <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+          <circle cx="256" cy="256" r="210" fill="none" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="10 5"
+            opacity="0.6" />
+          <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+            <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+            <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+          </g>
+          <circle cx="256" cy="110" r="32" fill="#E7A615" />
+        </svg>
+        <div class="logo-text">
+          <h1 data-i18n="nav-title">ढाकचा ग्राम पंचायत</h1>
+          <p data-i18n="nav-subtitle">पलामू, झारखण्ड</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Language Switcher -->
+        <button id="lang-toggle" class="btn-control" aria-label="भाषा बदलें (Change Language)">
+          <span>🌐</span> <b id="lang-label">English</b>
+        </button>
+
+        <!-- Text To Speech Controls -->
+        <button id="tts-global-btn" class="btn-control" title="आवाज गाइड चालू/बंद करें"
+          aria-label="आवाज गाइड चालू करें">
+          <span id="tts-icon">🔊</span> <span id="tts-text" data-i18n="voice-guide-btn">आवाज गाइड</span>
+        </button>
+
+        <!-- Account Status Button -->
+        <button id="account-btn" class="btn-control" onclick="openModal('account-modal')"
+          aria-label="नागरिक खाता खोलें">
+          <span id="account-icon">👤</span> <span id="account-btn-text" data-i18n="nav-login-btn">लॉगिन / पंजीकरण</span>
+        </button>
+
+        <!-- Smart Village Transition Switch -->
+        <button id="smart-mode-toggle" class="mode-switch" aria-label="स्मार्ट विलेज मोड चालू करें">
+          <span>🚀</span> <span id="mode-text" data-i18n="smart-mode-btn">स्मार्ट विलेज (डैशबोर्ड)</span>
+        </button>
+      </div>
+    </div>
+    <!-- Header Fold/Unfold Toggle Handle -->
+    <div class="header-toggle-handle" onclick="toggleHeaderManual()" title="फ़ोल्ड/अनफ़ोल्ड करें (Fold/Unfold Header)" aria-label="हेडर फ़ोल्ड करें">
+      <span id="header-toggle-icon">▼</span>
+    </div>
+  </header>
+
+  <!-- ================= CITIZEN PORTAL LAYER (DEFAULT) ================= -->
+  <main class="container citizen-layer">
+
+    <!-- Welcome Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="hero-card">
+        <span class="hero-subtitle" data-i18n="hero-subtitle-top">हमारा गांव, हमारी प्रगति</span>
+        <h2 class="hero-title">
+          <span data-i18n="hero-title-main">ढाकचा गांव के डिजिटल पोर्टल में आपका स्वागत है</span>
+          <button class="listen-btn-inline" data-tts-target="hero-title-main hero-desc-main" aria-label="सुने">🔊
+            सुनें</button>
+        </h2>
+        <p class="hero-desc" id="hero-desc-main" data-i18n="hero-description">
+          ढाकचा गांव का डिजिटल प्रवेश द्वार है। यहाँ नागरिक एक ही स्थान से सरकारी सेवाओं, ग्राम पंचायत की गतिविधियों,
+          योजनाओं, प्रमाणपत्रों की जानकारी और शिकायत निवारण का लाभ उठा सकते हैं।
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick Stats Summary Dashboard -->
+    <section class="quick-stats-section">
+      <h3 class="section-title" data-i18n="quick-stats-title">गांव एक नज़र में (Simple Dashboard)</h3>
+      <div class="dashboard-grid">
+        <div class="metric-card">
+          <span class="metric-icon">👥</span>
+          <span class="metric-value" id="stat-pop">1,450</span>
+          <span class="metric-label" data-i18n="stat-pop-lbl">कुल जनसंख्या</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">🏠</span>
+          <span class="metric-value" id="stat-families">320</span>
+          <span class="metric-label" data-i18n="stat-fam-lbl">परिवारों की संख्या</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">🏫</span>
+          <span class="metric-value">1</span>
+          <span class="metric-label" data-i18n="stat-school-lbl">राजकीय विद्यालय</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">👶</span>
+          <span class="metric-value">1</span>
+          <span class="metric-label" data-i18n="stat-angan-lbl">आंगनवाड़ी केंद्र</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">💧</span>
+          <span class="metric-value" data-i18n="stat-water-val">पर्याप्त</span>
+          <span class="metric-label" data-i18n="stat-water-lbl">पेयजल सुविधा</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">⚡</span>
+          <span class="metric-value" data-i18n="stat-elec-val">24 घंटे</span>
+          <span class="metric-label" data-i18n="stat-elec-lbl">बिजली आपूर्ति</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">📶</span>
+          <span class="metric-value" data-i18n="stat-net-val">4G सक्रिय</span>
+          <span class="metric-label" data-i18n="stat-net-lbl">इंटरनेट सेवा</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Quick Access Grid -->
+    <section class="quick-access" id="quick-services-section">
+      <h3 class="section-title" data-i18n="quick-services-title">त्वरित सेवा केंद्र (Quick Services)</h3>
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="openModal('schemes-modal')">
+          <span class="btn-icon">🌾</span>
+          <span data-i18n="q-schemes">सरकारी योजनाएं</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('forms-modal')">
+          <span class="btn-icon">📄</span>
+          <span data-i18n="q-forms">फॉर्म डाउनलोड करें</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('complaints-modal')">
+          <span class="btn-icon">✍️</span>
+          <span data-i18n="q-complaint">शिकायत दर्ज करें</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('benefits-modal')">
+          <span class="btn-icon">🔍</span>
+          <span data-i18n="q-benefits">लाभार्थी स्थिति चेक करें</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('sabha-modal')">
+          <span class="btn-icon">🗓️</span>
+          <span data-i18n="q-sabha">ग्राम सभा सूचनाएं</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('school-mdm-modal')">
+          <span class="btn-icon">🍛</span>
+          <span data-i18n="q-midday">मध्याह्न भोजन (स्कूल)</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('ration-calc-modal')">
+          <span class="btn-icon">⚖️</span>
+          <span data-i18n="q-ration">राशन पात्रता कैलकुलेटर</span>
+        </button>
+        <button class="quick-btn" onclick="openModal('contacts-modal')">
+          <span class="btn-icon">📞</span>
+          <span data-i18n="q-contact">महत्वपूर्ण संपर्क</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Key Village Institutions Section -->
+    <section class="institutions" id="institutions-section">
+      <h3 class="section-title" data-i18n="inst-section-title">गांव के प्रमुख संस्थान (Village Institutions)</h3>
+      <div class="inst-grid">
+
+        <!-- Gram Panchayat Office -->
+        <div class="inst-card">
+          <div class="inst-header">
+            <span class="inst-icon">🏛️</span>
+            <span class="inst-title" data-i18n="inst-panchayat-title">ग्राम पंचायत कार्यालय</span>
+          </div>
+          <p class="inst-desc" data-i18n="inst-panchayat-desc">जन्म, मृत्यु, आय और निवास प्रमाण पत्रों के आवेदन एवं
+            ग्राम सभा की बैठकों का संचालन केंद्र।</p>
+          <ul class="inst-bullets">
+            <li data-i18n="inst-panchayat-b1">प्रमाण पत्र सहायता</li>
+            <li data-i18n="inst-panchayat-b2">ग्राम सभा विवरण</li>
+            <li data-i18n="inst-panchayat-b3">विकास योजनाएं और सूचनाएं</li>
+          </ul>
+          <button class="inst-action" onclick="openModal('panchayat-office-modal')" data-i18n="inst-details-btn">जानकारी
+            देखें</button>
+        </div>
+
+        <!-- CSC Center -->
+        <div class="inst-card">
+          <div class="inst-header">
+            <span class="inst-icon">💻</span>
+            <span class="inst-title" data-i18n="inst-csc-title">प्रज्ञा केंद्र (CSC Center)</span>
+          </div>
+          <p class="inst-desc" data-i18n="inst-csc-desc">आधार, पैन कार्ड, बिजली बिल भुगतान, बैंकिंग सेवाएं और सरकारी
+            योजनाओं के ऑनलाइन फॉर्म भरने की सुविधा।</p>
+          <ul class="inst-bullets">
+            <li data-i18n="inst-csc-b1">आधार एवं पैन कार्ड सेवा</li>
+            <li data-i18n="inst-csc-b2">बिल भुगतान व डिजिटल बैंकिंग</li>
+            <li data-i18n="inst-csc-b3">अपॉइंटमेंट बुकिंग व ट्रैकिंग</li>
+          </ul>
+          <button class="inst-action" onclick="openModal('csc-hub-modal')" data-i18n="inst-csc-action-btn">डिजिटल सेवा
+            हब खोलें</button>
+        </div>
+
+        <!-- Government School -->
+        <div class="inst-card">
+          <div class="inst-header">
+            <span class="inst-icon">🏫</span>
+            <span class="inst-title" data-i18n="inst-school-title">राजकीय प्राथमिक विद्यालय</span>
+          </div>
+          <p class="inst-desc" data-i18n="inst-school-desc">कक्षा 1 से 8 तक के छात्रों के लिए उत्कृष्ट शिक्षा, मध्याह्न
+            भोजन कार्यक्रम और छात्रवृत्ति सहायता।</p>
+          <ul class="inst-bullets">
+            <li data-i18n="inst-school-b1">छात्र व शिक्षक निर्देशिका</li>
+            <li data-i18n="inst-school-b2">आज का मध्याह्न भोजन (MDM)</li>
+            <li data-i18n="inst-school-b3">छात्रवृत्ति एवं गतिविधियां</li>
+          </ul>
+          <button class="inst-action" onclick="openModal('school-modal')" data-i18n="inst-details-btn">जानकारी
+            देखें</button>
+        </div>
+
+        <!-- Anganwadi Center -->
+        <div class="inst-card">
+          <div class="inst-header">
+            <span class="inst-icon">👶</span>
+            <span class="inst-title" data-i18n="inst-angan-title">आंगनवाड़ी केंद्र</span>
+          </div>
+          <p class="inst-desc" data-i18n="inst-angan-desc">शिशुओं के लिए पूरक पोषाहार, गर्भवती महिलाओं के स्वास्थ्य
+            कार्यक्रम, और प्रारंभिक बाल शिक्षा गतिविधियां।</p>
+          <ul class="inst-bullets">
+            <li data-i18n="inst-angan-b1">बाल व मातृ स्वास्थ्य कार्यक्रम</li>
+            <li data-i18n="inst-angan-b2">टीकाकरण अभियान अलर्ट</li>
+            <li data-i18n="inst-angan-b3">पोषाहार वितरण सूची</li>
+          </ul>
+          <button class="inst-action" onclick="openModal('anganwadi-modal')" data-i18n="inst-details-btn">जानकारी
+            देखें</button>
+        </div>
+
+        <!-- Ration Shop (PDS) -->
+        <div class="inst-card">
+          <div class="inst-header">
+            <span class="inst-icon">⚖️</span>
+            <span class="inst-title" data-i18n="inst-ration-title">सार्वजनिक वितरण प्रणाली (राशन दुकान)</span>
+          </div>
+          <p class="inst-desc" data-i18n="inst-ration-desc">ग्रामीणों के लिए रियायती दरों पर खाद्यान्न (चावल, गेहूं) का
+            वितरण और पात्रता कैलकुलेटर।</p>
+          <ul class="inst-bullets">
+            <li data-i18n="inst-ration-b1">राशन स्टॉक की उपलब्धता</li>
+            <li data-i18n="inst-ration-b2">वितरण समय सारणी</li>
+            <li data-i18n="inst-ration-b3">शिकायत दर्ज करने की व्यवस्था</li>
+          </ul>
+          <button class="inst-action" onclick="openModal('ration-modal')" data-i18n="inst-details-btn">जानकारी
+            देखें</button>
+        </div>
+
+        <!-- Temples & Cultural Places -->
+        <div class="inst-card">
+          <div class="inst-header">
+            <span class="inst-icon">🌸</span>
+            <span class="inst-title" data-i18n="inst-cultural-title">सांस्कृतिक स्थल और धरोहर</span>
+          </div>
+          <p class="inst-desc" data-i18n="inst-cultural-desc">ढाकचा गांव के प्रमुख मंदिर, सामुदायिक उत्सव, लोक परंपराएं
+            और आपसी भाईचारे के सांस्कृतिक कार्यक्रम।</p>
+          <ul class="inst-bullets">
+            <li data-i18n="inst-cultural-b1">गांव के प्रमुख मंदिर</li>
+            <li data-i18n="inst-cultural-b2">त्योहार और सांस्कृतिक उत्सव</li>
+            <li data-i18n="inst-cultural-b3">सामुदायिक मिलन केंद्र</li>
+          </ul>
+          <button class="inst-action" onclick="openModal('cultural-modal')" data-i18n="inst-details-btn">जानकारी
+            देखें</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About Dhakcha & Panchayat Transparency -->
+    <section class="panchayat-transparency" id="transparency-section">
+
+      <!-- About Dhakcha -->
+      <div class="card-panel">
+        <h3 class="section-title" data-i18n="about-dhakcha-title">ढाकचा गांव के बारे में (About Dhakcha)</h3>
+        <button class="listen-btn-inline" data-tts-target="about-p1 about-p2 about-p3" aria-label="सुने">🔊
+          सुनें</button>
+        <p id="about-p1" style="margin: 15px 0 10px 0;" data-i18n="about-desc1">
+          ढाकचा ग्राम पंचायत झारखंड राज्य के पलामू जिले के हरिहarganj ब्लॉक में स्थित एक ऐतिहासिक और सुंदर ग्रामीण इलाका
+          है। यह गांव प्राकृतिक सुंदरता, उपजाऊ कृषि भूमि और आपसी सौहार्द के लिए जाना जाता है।
+        </p>
+        <p id="about-p2" style="margin-bottom: 10px;" data-i18n="about-desc2">
+          <b>इतिहास और संस्कृति:</b> ढाकचा की जड़ें कृषि और पारंपरिक कलाओं से जुड़ी हैं। यहाँ के नागरिक सोहराई और करमा
+          जैसे त्योहार पूरे उल्लास के साथ एक सामूहिक परिवार की तरह मनाते हैं, जिसमें किसी भी प्रकार का भेदभाव नहीं होता।
+        </p>
+        <p id="about-p3" style="margin-bottom: 15px;" data-i18n="about-desc3">
+          <b>कृषि और अर्थव्यवस्था:</b> मुख्य रूप से धान, मक्का, और विभिन्न प्रकार की दलहन की खेती यहाँ की आजीविका का
+          मुख्य आधार है। आधुनिक कृषि तकनीकों को अपनाकर किसान अपनी आय बढ़ाने के लिए प्रयासरत हैं।
+        </p>
+      </div>
+
+      <!-- Trust & Transparency -->
+      <div class="card-panel">
+        <h3 class="section-title" data-i18n="transparency-title">पारदर्शिता और बजट (Transparency)</h3>
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab(event, 'budget-tab')" data-i18n="tab-budget">बजट
+            आवंटन</button>
+          <button class="tab-btn" onclick="switchTab(event, 'works-tab')" data-i18n="tab-works">विकास कार्य</button>
+        </div>
+
+        <div id="budget-tab" class="tab-content">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th data-i18n="th-sector">क्षेत्र (Sector)</th>
+                <th data-i18n="th-budget">राशि (Grant)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="sector-water">पेयजल और स्वच्छता</td>
+                <td>₹4,50,000</td>
+              </tr>
+              <tr>
+                <td data-i18n="sector-solar">सोलर स्ट्रीट लाइट</td>
+                <td>₹3,20,000</td>
+              </tr>
+              <tr>
+                <td data-i18n="sector-roads">गांव की सड़कें (PCC)</td>
+                <td>₹6,80,000</td>
+              </tr>
+              <tr>
+                <td data-i18n="sector-school">स्कूल मरम्मत कार्य</td>
+                <td>₹1,50,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="works-tab" class="tab-content" style="display:none;">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th data-i18n="th-work">कार्य का नाम</th>
+                <th data-i18n="th-status">स्थिति</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="work-1">10 नए चापाकल स्थापना</td>
+                <td><span class="status-badge completed" data-i18n="status-done">पूर्ण</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="work-2">पंचायत भवन सौर ऊर्जा</td>
+                <td><span class="status-badge ongoing" data-i18n="status-ongoing">जारी</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="work-3">नहर सफाई अभियान</td>
+                <td><span class="status-badge completed" data-i18n="status-done">पूर्ण</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= SMART VILLAGE LAYER (TOGGLED) ================= -->
+  <main class="container smart-village-layer" id="smart-village-section">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-subtitle">SMART VILLAGE LAYER & IoT DIGITAL TWIN</span>
+        <h2>ढाकचा डिजिटल ट्विन और कमांड सेंटर</h2>
+        <p class="hero-desc">
+          यह खंड ढाकचा गांव के लाइव संपत्तियों (Assets) का लाइव मानचित्र और डेटा विश्लेषण प्रदर्शित करता है। यह अनुभाग
+          सेंसर डेटा, पानी की आपूर्ति, बिजली ग्रिड और कृषि मौसम मापदंडों की रीयल-टाइम निगरानी के लिए है।
+        </p>
+      </div>
+    </section>
+
+    <div class="smart-grid">
+      <!-- GIS SVG Digital Twin Map -->
+      <div class="gis-container">
+        <div class="map-tooltip" id="map-tooltip">
+          <b>मैप निर्देश:</b><br>किसी भी भवन पर कर्सर लाएं या मोबाइल में टैप करें ताकि वहां का लाइव सेंसर डेटा दिखाई दे।
+        </div>
+
+        <!-- Custom high-quality interactive SVG Map of Dhakcha Village -->
+        <svg class="map-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- River/Nala flowing through village -->
+          <path d="M 0,100 Q 200,80 400,200 T 800,220" class="map-river" />
+
+          <!-- Village Roads -->
+          <path d="M 400,0 L 400,500" class="map-road" />
+          <path d="M 100,250 L 700,250" class="map-road" />
+          <path d="M 100,100 L 400,250" class="map-road" />
+          <path d="M 400,250 L 700,400" class="map-road" />
+
+          <!-- Interactive Buildings -->
+          <!-- Gram Panchayat -->
+          <rect x="250" y="160" width="70" height="50" rx="5" class="map-building" id="building-panchayat"
+            data-name="Gram Panchayat Office / पंचायत भवन" data-status="Active / सक्रिय"
+            data-metric="Solar: 4.8 kW (Generating) | Meeting Status: Open" />
+          <text x="285" y="190" fill="#fff" font-size="10" text-anchor="middle" pointer-events="none">🏛️ GP</text>
+
+          <!-- CSC Center -->
+          <rect x="220" y="280" width="60" height="45" rx="5" class="map-building" id="building-csc"
+            data-name="CSC Digital Center / प्रज्ञा केंद्र" data-status="Online"
+            data-metric="Current Queue: 3 Persons | Network: 45 Mbps" />
+          <text x="250" y="305" fill="#fff" font-size="10" text-anchor="middle" pointer-events="none">💻 CSC</text>
+
+          <!-- Government School -->
+          <rect x="480" y="120" width="90" height="55" rx="5" class="map-building" id="building-school"
+            data-name="Govt School / सरकारी स्कूल" data-status="Active"
+            data-metric="Attendance: 92% | Mid-day Meal: Delivered (Khichdi & Eggs)" />
+          <text x="525" y="150" fill="#fff" font-size="10" text-anchor="middle" pointer-events="none">🏫 School</text>
+
+          <!-- Water Reservoir Tank -->
+          <circle cx="580" cy="320" r="30" class="map-building" id="building-water"
+            data-name="Palamu Jal-Kup / मुख्य पानी की टंकी" data-status="Operational"
+            data-metric="Water Level: 78% (Capacity: 50,000L) | Quality: PH 7.2 (Safe)" />
+          <text x="580" y="323" fill="#fff" font-size="10" text-anchor="middle" pointer-events="none">💧 Tank</text>
+
+          <!-- Solar Microgrid Station -->
+          <rect x="520" y="380" width="70" height="50" rx="5" class="map-building" id="building-solar"
+            data-name="Dhakcha Solar Micro-Grid / सौर ग्रिड" data-status="Generating"
+            data-metric="Battery Charge: 89% | Output: 12.4 kW | Carbon Offset: 140kg CO2" />
+          <text x="555" y="410" fill="#fff" font-size="10" text-anchor="middle" pointer-events="none">⚡ Solar</text>
+
+          <!-- Ration Shop (PDS) -->
+          <rect x="150" y="180" width="65" height="45" rx="5" class="map-building" id="building-ration"
+            data-name="Ration Shop / सरकारी गल्ला दुकान" data-status="Open"
+            data-metric="Stock: Wheat 12q, Rice 18q | Today's distribution: 42 Families" />
+          <text x="182" y="208" fill="#fff" font-size="10" text-anchor="middle" pointer-events="none">⚖️ PDS</text>
+
+          <!-- Anganwadi -->
+          <rect x="480" y="270" width="60" height="45" rx="5" class="map-building" id="building-anganwadi"
+            data-name="Anganwadi / बाल विकास केंद्र" data-status="Active"
+            data-metric="Meals Served: 28 children | Vaccination Camp Scheduled tomorrow" />
+          <text x="510" y="295" fill="#fff" font-size="10" text-anchor="middle" pointer-events="none">👶 AW</text>
+        </svg>
+      </div>
+
+      <!-- Telemetry Dashboards & Live Metrics -->
+      <div class="telemetry-card card-panel">
+        <h3 class="section-title">लाइव टेलीमेट्री (Live IoT Data)</h3>
+
+        <div class="form-group">
+          <label><span class="pulse-dot"></span> सौर ऊर्जा उत्पादन (Solar Production)</label>
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+            <span>12.4 kW / 15 kW Capacity</span>
+            <span id="telemetry-solar-percent">82%</span>
+          </div>
+          <div class="telemetry-bar-container">
+            <div class="telemetry-bar-fill" id="bar-solar" style="width: 82%;"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="pulse-dot"></span> पेयजल टंकी जल स्तर (Water Reservoir Level)</label>
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+            <span>39,000 Litres / 50,000L</span>
+            <span id="telemetry-water-percent">78%</span>
+          </div>
+          <div class="telemetry-bar-container">
+            <div class="telemetry-bar-fill" id="bar-water" style="width: 78%; background-color: #00F5D4;"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="pulse-dot"></span> प्राथमिक विद्यालय उपस्थिति (School Attendance)</label>
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+            <span>92 Students / 100 Enrolled</span>
+            <span>92%</span>
+          </div>
+          <div class="telemetry-bar-container">
+            <div class="telemetry-bar-fill" style="width: 92%; background-color: #FFB703;"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>🌾 कृषि मौसम सेंसर (Soil & Weather Station)</label>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:5px; font-size:14px;">
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:12px; color:var(--text-muted);">मिट्टी की नमी (Moisture)</span>
+              <b style="display:block; font-size:18px; color:var(--primary);">32% (Ideal)</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:12px; color:var(--text-muted);">तापमान (Temp)</span>
+              <b style="display:block; font-size:18px; color:var(--primary);">34°C</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:12px; color:var(--text-muted);">आर्द्रता (Humidity)</span>
+              <b style="display:block; font-size:18px; color:var(--primary);">65%</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:12px; color:var(--text-muted);">हवा की गति (Wind)</span>
+              <b style="display:block; font-size:18px; color:var(--primary);">12 km/h</b>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ================= VILLAGE HELP ASSISTANT (CHATBOT) ================= -->
+  <div class="chatbot-widget">
+    <button class="chatbot-btn" id="chatbot-btn" aria-label="मददगार सहायक खोलें">💬</button>
+    <div class="chatbot-container" id="chatbot-container">
+      <div class="chatbot-header">
+        <h3 data-i18n="chat-title">गांव सहायता सहायक (AI Help)</h3>
+        <button class="modal-close" style="position:static; width:30px; height:30px; font-size:14px;"
+          id="chatbot-close">✕</button>
+      </div>
+      <div class="chatbot-body" id="chatbot-messages">
+        <!-- Default Welcome message -->
+        <div class="chat-bubble bot">
+          <span data-i18n="chat-welcome">नमस्ते! मैं ढाकचा ग्राम पंचायत का डिजिटल सहायक हूँ। मैं आपकी सरकारी योजनाओं,
+            प्रमाण पत्रों और प्रज्ञा केंद्र (CSC) की सेवाओं से जुड़े सवालों के जवाब हिन्दी और English में दे सकता
+            हूँ।</span>
+          <div class="chat-chips">
+            <button class="chip" onclick="askChat('पीएम किसान के लिए पात्रता क्या है?')">🌾 PM Kisan?</button>
+            <button class="chip" onclick="askChat('प्रज्ञा केंद्र कहाँ है?')">💻 CSC Center?</button>
+            <button class="chip" onclick="askChat('आय प्रमाण पत्र के दस्तावेज?')">📄 Income Certificate?</button>
+          </div>
+        </div>
+      </div>
+      <div class="chatbot-input-area">
+        <button class="chatbot-mic" id="chatbot-mic" title="बोलकर प्रश्न पूछें"
+          aria-label="माइक्रोफ़ोन चालू करें">🎙️</button>
+        <input type="text" class="chatbot-input" id="chatbot-input" placeholder="यहाँ अपना सवाल लिखें..."
+          data-i18n-placeholder="chat-placeholder">
+        <button class="chatbot-send" id="chatbot-send" aria-label="सेंड बटन">➔</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= MODALS & POPUPS ================= -->
+
+  <!-- Schemes Modal -->
+  <!-- Government Schemes Modal (Major 5) -->
+  <div id="schemes-modal" class="modal-overlay">
+    <div class="modal-content" style="max-height:85vh; overflow-y:auto;">
+      <button class="modal-close" onclick="closeModal('schemes-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-schemes-title">मुख्य सरकारी योजनाएं और पात्रता</h3>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:15px; margin-top:-5px;">💡 वर्तमान समय-सीमा (1-2
+        महीने) में सक्रिय मुख्य जन कल्याणकारी योजनाएं:</p>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <!-- Scheme 1 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--secondary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>🌾 पीएम किसान सम्मान निधि (PM Kisan)</span>
+            <span
+              style="font-size:12px; background:rgba(var(--secondary-rgb), 0.1); color:var(--secondary); padding:2px 8px; border-radius:12px;">सक्रिय
+              (Active)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;" data-i18n="m-kisan-desc">किसानों को सालाना ₹6000 की वित्तीय
+            सहायता (₹2000 की 3 किस्तें)।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: 15 जून
+            - 30 जुलाई 2026 (1.5 महीने)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> आवश्यक दस्तावेज के साथ प्रज्ञा
+            केंद्र (CSC) में जाएं या पीएम किसान पोर्टल पर ऑनलाइन पंजीकरण करें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार कार्ड, बैंक पासबुक, खतौनी रसीद।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('pm_kisan_app_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 2 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--secondary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>🏥 आयुष्मान भारत स्वास्थ्य बीमा (Ayushman Bharat)</span>
+            <span
+              style="font-size:12px; background:rgba(var(--secondary-rgb), 0.1); color:var(--secondary); padding:2px 8px; border-radius:12px;">सक्रिय
+              (Active)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">गरीब परिवारों को सालाना ₹5 लाख तक का मुफ्त इलाज स्वास्थ्य कार्ड।
+          </p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: 01 जून
+            - 31 जुलाई 2026 (2 महीने)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> राशन कार्ड और आधार कार्ड लेकर
+            प्रज्ञा केंद्र (CSC) पर जाएं और बायोमेट्रिक सत्यापन पूरा करें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> राशन कार्ड, आधार कार्ड, आधार लिंक मोबाइल।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('ayushman_bharat_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 3 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--secondary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>🏠 पीएम आवास योजना - ग्रामीण (PM Awas Yojana)</span>
+            <span
+              style="font-size:12px; background:rgba(var(--secondary-rgb), 0.1); color:var(--secondary); padding:2px 8px; border-radius:12px;">सक्रिय
+              (Active)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">कच्चे मकान वाले गरीब परिवारों को पक्का घर निर्माण हेतु ₹1.2 लाख
+            से ₹1.3 लाख की अनुदान राशि।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: 01
+            जुलाई - 31 अगस्त 2026 (2 महीने)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> ग्राम पंचायत कार्यालय में आवेदन पत्र
+            और मुखिया का सत्यापन प्रमाण पत्र जमा करें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार, मनरेगा जॉब कार्ड, बैंक पासबुक, जमीन पर्चा।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('pm_awas_gramin_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 4 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--secondary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>🔥 पीएम उज्ज्वला योजना - मुफ्त गैस (PM Ujjwala)</span>
+            <span
+              style="font-size:12px; background:rgba(var(--secondary-rgb), 0.1); color:var(--secondary); padding:2px 8px; border-radius:12px;">सक्रिय
+              (Active)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">गरीब/बीपीएल परिवारों की महिलाओं को मुफ्त एलपीजी गैस कनेक्शन और
+            पहला भरा हुआ गैस चूल्हा।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: 10 जून
+            - 31 जुलाई 2026 (1.5 महीने)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> नजदीकी गैस डीलरशिप या प्रज्ञा केंद्र
+            (CSC) में जाकर उज्ज्वला फॉर्म भरें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार कार्ड, बीपीएल राशन कार्ड, बैंक पासबुक, फोटो।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('ujjwala_scheme_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 5 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--secondary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>💳 झारखंड कृषि ऋण माफी योजना (Krishi Rin Mafi)</span>
+            <span
+              style="font-size:12px; background:rgba(var(--secondary-rgb), 0.1); color:var(--secondary); padding:2px 8px; border-radius:12px;">सक्रिय
+              (Active)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">झारखंड राज्य के सीमांत एवं छोटे किसानों का ₹50,000 तक का बैंक
+            कृषि ऋण माफ।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: 15 जून
+            - 30 जुलाई 2026 (1.5 महीने)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> अपने संबंधित ग्रामीण बैंक शाखा या
+            प्रज्ञा केंद्र में ₹1 टोकन शुल्क के साथ अंगूठा निशान लगाकर सत्यापन कराएं।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार, किसान क्रेडिट कार्ड (KCC) पासबुक, राशन कार्ड।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('krishi_loan_waiver_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Redirect to More Schemes -->
+      <button class="inst-action" onclick="openMoreSchemes()"
+        style="margin-top:20px; background:linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); width:100%; margin-bottom:10px;">🔍
+        अधिक पंचायत व राज्य योजनाएं देखें (View More Schemes)</button>
+      <button class="inst-action" onclick="openQuickServiceDetail('schemes')"
+        style="width:100%; background-color:var(--primary); margin-bottom:5px;">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- Dedicated More Schemes Modal (Remaining Schemes Page) -->
+  <div id="more-schemes-modal" class="modal-overlay">
+    <div class="modal-content" style="max-height:85vh; overflow-y:auto;">
+      <button class="modal-close" onclick="closeModal('more-schemes-modal')">✕</button>
+      <h3 class="modal-title">अन्य महत्वपूर्ण योजनाएं (Additional Schemes)</h3>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:15px; margin-top:-5px;">📋 अन्य महत्वपूर्ण पंचायत
+        योजनाएं, सामाजिक पेंशन एवं व्यवसाय लोन योजनाएं:</p>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <!-- Scheme 6 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--primary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>🛠️ पीएम विश्वकर्मा योजना (PM Vishwakarma)</span>
+            <span
+              style="font-size:12px; background:rgba(0,245,212,0.1); color:#00F5D4; padding:2px 8px; border-radius:12px;">खुला
+              है (Open)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">पारंपरिक कारीगरों (लोहार, कुम्हार, राजमिस्त्री आदि) को कौशल
+            प्रशिक्षण, ₹15,000 टूलकिट सहायता और सस्ता ऋण।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: पूरे
+            वर्ष खुला (Ongoing)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> प्रज्ञा केंद्र (CSC) के माध्यम से
+            बायोमेट्रिक फिंगरप्रिंट सत्यापन कराकर पंजीकरण करें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार कार्ड, बैंक पासबुक, कारीगरी का स्व-घोषणा पत्र।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('pm_vishwakarma_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 7 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--primary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>👩‍👧 मुख्यमंत्री बहन बेटी माई-कुई योजना (Jharkhand Mai-Kui Yojana)</span>
+            <span
+              style="font-size:12px; background:rgba(211,47,47,0.1); color:var(--error); padding:2px 8px; border-radius:12px;">सीमित
+              समय (Limited Window)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">21 से 50 वर्ष की गरीब एवं मध्यमवर्गीय महिलाओं को प्रति माह
+            ₹1,000 की सम्मान सहायता राशि।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: 01
+            जुलाई - 15 अगस्त 2026 (1.5 महीने)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> आंगनवाड़ी सेविका के पास आवेदन जमा
+            करें या विशेष पंचायत कैंप में प्रपत्र दें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार कार्ड, बैंक पासबुक, राशन कार्ड, स्व-घोषणा पत्र।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('behan_beti_scheme_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 8 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--primary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>🤰 प्रधानमंत्री मातृ वंदना योजना (PMMVY)</span>
+            <span
+              style="font-size:12px; background:rgba(0,245,212,0.1); color:#00F5D4; padding:2px 8px; border-radius:12px;">निरंतर
+              (Ongoing)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">गर्भवती महिलाओं और स्तनपान कराने वाली माताओं को पहले बच्चे के
+            लिए पोषण हेतु ₹5000 की सहायता।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: निरंतर
+            सक्रिय (आंगनवाड़ी स्तर पर)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> गर्भावस्था के पंजीकरण के बाद नजदीकी
+            आंगनवाड़ी केंद्र में फॉर्म 1A भरकर जमा करें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार कार्ड (माता व पिता), एमसीपी (टीकाकरण) कार्ड, बैंक पासबुक।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('matru_vandana_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 9 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--primary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>👵 सर्वजन पेंशन योजना (Sarvajan Pension Scheme)</span>
+            <span
+              style="font-size:12px; background:rgba(0,245,212,0.1); color:#00F5D4; padding:2px 8px; border-radius:12px;">सक्रिय
+              (Ongoing)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">ढाकचा के 60 वर्ष से अधिक के बुजुर्गों, विधवा महिलाओं, तथा
+            दिव्यांगों को ₹1,000 प्रति माह पेंशन।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: निरंतर
+            सक्रिय (पंचायत भवन)</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> ब्लॉक (हरिहरगंज) अंचल कार्यालय या
+            पंचायत सचिव संतोष कुमार के पास भौतिक आवेदन जमा करें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार, आय प्रमाण, बैंक खाता, आयु प्रमाण/दिव्यांगता सर्टिफिकेट।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('sarvajan_pension_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+
+        <!-- Scheme 10 -->
+        <div class="calc-grid" style="margin-top:0; border-left: 4px solid var(--primary);">
+          <h4
+            style="color:var(--primary); font-size:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <span>💼 प्रधानमंत्री मुद्रा योजना (Mudra Loan)</span>
+            <span
+              style="font-size:12px; background:rgba(0,245,212,0.1); color:#00F5D4; padding:2px 8px; border-radius:12px;">सक्रिय
+              (Ongoing)</span>
+          </h4>
+          <p style="font-size:14px; margin-bottom:8px;">नया व्यवसाय शुरू करने या दुकान के विस्तार के लिए बैंकों से
+            ₹50,000 से ₹10 लाख तक का बिना गारंटी का ऋण।</p>
+          <p style="font-size:13px; color:var(--primary); font-weight:600; margin-bottom:6px;">⏱️ आवेदन समय सीमा: साल भर
+            उपलब्ध</p>
+          <p style="font-size:13px; margin-bottom:10px;"><b>✍️ आवेदन कैसे करें:</b> अपने नजदीकी बैंक शाखा (जैसे वनांचल
+            ग्रामीण बैंक) में जाकर मुद्रा ऋण अधिकारी से मिलें।</p>
+          <div
+            style="font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>📁 <b>आवश्यक दस्तावेज़:</b> आधार, पैन, दुकान प्रमाण पत्र, प्रोजेक्ट रिपोर्ट, बैंक खाता।</span>
+            <button class="inst-action" style="padding:4px 8px; font-size:12px; margin:0;"
+              onclick="simulateDownload('pm_mudra_loan_form.pdf')">📄 फॉर्म डाउनलोड</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forms Download Modal -->
+  <div id="forms-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('forms-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-forms-title">सरकारी आवेदन फॉर्म</h3>
+      <p style="font-size:15px; margin-bottom:15px;" data-i18n="m-forms-desc">आप यहाँ से फॉर्म पीडीएफ डाउनलोड करके
+        प्रज्ञा केंद्र (CSC) या पंचायत भवन में जमा कर सकते हैं:</p>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:15px; border-radius:var(--border-radius-md); border:1px solid var(--card-border);">
+          <div>
+            <b style="font-size:16px;">आय प्रमाण पत्र फॉर्म (Income Certificate Form)</b>
+            <span style="display:block; font-size:12px; color:var(--text-muted);">साइज: 140 KB | PDF</span>
+          </div>
+          <button class="btn-control" onclick="simulateDownload('आय_प्रमाण_पत्र_आवेदन.pdf')">📥</button>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:15px; border-radius:var(--border-radius-md); border:1px solid var(--card-border);">
+          <div>
+            <b style="font-size:16px;">जाति प्रमाण पत्र फॉर्म (Caste Certificate Form)</b>
+            <span style="display:block; font-size:12px; color:var(--text-muted);">साइज: 155 KB | PDF</span>
+          </div>
+          <button class="btn-control" onclick="simulateDownload('जाति_प्रमाण_पत्र_आवेदन.pdf')">📥</button>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:15px; border-radius:var(--border-radius-md); border:1px solid var(--card-border);">
+          <div>
+            <b style="font-size:16px;">जन्म / मृत्यु प्रमाण पत्र फॉर्म (Birth / Death Form)</b>
+            <span style="display:block; font-size:12px; color:var(--text-muted);">साइज: 190 KB | PDF</span>
+          </div>
+          <button class="btn-control" onclick="simulateDownload('जन्म_मृत्यु_प्रमाण_पत्र.pdf')">📥</button>
+        </div>
+      </div>
+      <button class="inst-action" onclick="openQuickServiceDetail('forms')"
+        style="width:100%; margin-top:15px; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- Submit Complaint Modal -->
+  <div id="complaints-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('complaints-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-complaint-title">शिकायत निवारण आवेदन (Grievance Box)</h3>
+
+      <form id="complaint-form" onsubmit="handleComplaintSubmit(event)">
+        <div class="form-group">
+          <label for="comp-name" data-i18n="f-name">आवेदक का नाम *</label>
+          <input type="text" id="comp-name" class="form-control" required placeholder="अपना नाम लिखें...">
+        </div>
+        <div class="form-group">
+          <label for="comp-phone" data-i18n="f-phone">मोबाइल नंबर *</label>
+          <input type="tel" id="comp-phone" class="form-control" required pattern="[6-9][0-9]{9}"
+            placeholder="10 अंकों का मोबाइल नंबर...">
+        </div>
+        <div class="form-group">
+          <label for="comp-type" data-i18n="f-type">शिकायत का प्रकार *</label>
+          <select id="comp-type" class="form-control">
+            <option value="पेयजल समस्या" data-i18n="o-water">पेयजल समस्या (Water issue)</option>
+            <option value="सड़क व नाली" data-i18n="o-road">सड़क व नाली (Road & Drainage)</option>
+            <option value="राशन वितरण" data-i18n="o-ration">राशन वितरण (PDS/Ration issue)</option>
+            <option value="स्ट्रीट लाइट" data-i18n="o-solar">स्ट्रीट लाइट (Solar lamp fault)</option>
+            <option value="अन्य" data-i18n="o-other">अन्य समस्या (Other)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="comp-desc" data-i18n="f-desc">समस्या का विवरण *</label>
+          <textarea id="comp-desc" class="form-control" rows="4" required
+            placeholder="समस्या का स्पष्ट विवरण यहाँ लिखें..."></textarea>
+        </div>
+
+        <button type="submit" class="inst-action" style="margin-top:10px;" data-i18n="f-submit">शिकायत दर्ज करें
+          (Submit)</button>
+      </form>
+
+      <div id="complaint-success" class="calc-result" style="display:none; margin-bottom:15px;"></div>
+      <button class="inst-action" onclick="openQuickServiceDetail('complaints')"
+        style="width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- Check Benefits Status Modal -->
+  <div id="benefits-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('benefits-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-benefits-title">योजना लाभ स्थिति ट्रैकर</h3>
+      <p style="font-size:15px; margin-bottom:15px;" data-i18n="m-benefits-desc">अपना 12 अंकों का आधार नंबर दर्ज करके
+        अपनी लाभार्थी स्थिति और पिछली पेंशन/पीएम किसान किस्त चेक करें:</p>
+
+      <div class="form-group">
+        <label for="aadhaar-input">आधार नंबर (Aadhaar Number) *</label>
+        <input type="text" id="aadhaar-input" class="form-control" maxlength="12" placeholder="XXXX XXXX XXXX">
+      </div>
+      <button class="inst-action" onclick="checkAadhaarBenefits()" data-i18n="btn-track">स्थिति चेक करें (Check
+        Status)</button>
+
+      <div id="benefits-result" class="calc-result" style="display:none; margin-bottom:15px;"></div>
+      <button class="inst-action" onclick="openQuickServiceDetail('benefits')"
+        style="width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- Gram Sabha notices Modal -->
+  <div id="sabha-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('sabha-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-sabha-title">आगामी ग्राम सभा बैठकें</h3>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">30 जून, 2026 (पूर्वाह्न 11:00 बजे)</div>
+          <div class="timeline-title">वार्षिक मानसून कृषि कार्य योजना बैठक</div>
+          <div class="timeline-desc">स्थान: पंचायत भवन ढाकचा। एजेंडा: नहर सफाई, खाद उपलब्धता और सिंचाई पंपों का
+            सुदृढ़ीकरण।</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">15 जुलाई, 2026 (पूर्वाह्न 10:30 बजे)</div>
+          <div class="timeline-title">जल जीवन मिशन एवं पाइपलाइन विस्तार समीक्षा</div>
+          <div class="timeline-desc">स्थान: सामुदायिक भवन। एजेंडा: हर घर नल जल योजना की प्रगति रिपोर्ट और नए जल स्रोतों
+            का चिन्हांकन।</div>
+        </div>
+      </div>
+      <button class="inst-action" onclick="openQuickServiceDetail('sabha')"
+        style="width:100%; margin-top:15px; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- School MDM Modal -->
+  <div id="school-mdm-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('school-mdm-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-mdm-title">मध्याह्न भोजन (Mid-Day Meal) साप्ताहिक सारणी</h3>
+
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th data-i18n="th-day">दिन</th>
+            <th data-i18n="th-menu">भोजन का मेनू</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="d-mon">सोमवार</td>
+            <td data-i18n="m-mon">चावल, हरी सब्जी दाल, उबला अंडा / केला</td>
+          </tr>
+          <tr>
+            <td data-i18n="d-tue">मंगलवार</td>
+            <td data-i18n="m-tue">सोयाबीन बड़ी चावल, चना दाल</td>
+          </tr>
+          <tr>
+            <td data-i18n="d-wed">बुधवार</td>
+            <td data-i18n="m-wed">दाल, हरी सब्जी चावल, अंडा / फल</td>
+          </tr>
+          <tr>
+            <td data-i18n="d-thu">गुरुवार</td>
+            <td data-i18n="m-thu">खिचड़ी, चोखा, पापड़</td>
+          </tr>
+          <tr>
+            <td data-i18n="d-fri">शुक्रवार</td>
+            <td data-i18n="m-fri">पुलाव दाल, हरी मिश्रित सब्जी</td>
+          </tr>
+          <tr>
+            <td data-i18n="d-sat">शनिवार</td>
+            <td data-i18n="m-sat">खिचड़ी, अचार, मौसमी फल</td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="inst-action" onclick="openQuickServiceDetail('school-mdm')"
+        style="width:100%; margin-top:15px; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- Ration Calculator Modal -->
+  <div id="ration-calc-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('ration-calc-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-ration-title">राशन पात्रता कैलकुलेटर</h3>
+      <p style="font-size:15px; margin-bottom:15px;" data-i18n="m-ration-desc">परिवार के कुल सदस्यों की संख्या दर्ज करें
+        और देखें कि आपको सरकारी दर पर कितना राशन मिलना चाहिए:</p>
+
+      <div class="form-group">
+        <label for="ration-card-type" data-i18n="f-card-type">राशन कार्ड का प्रकार</label>
+        <select id="ration-card-type" class="form-control">
+          <option value="ph" data-i18n="card-ph">PH (पात्र गृहस्थी - ₹3/kg चावल, ₹2/kg गेहूं)</option>
+          <option value="aay" data-i18n="card-aay">AAY (अंत्योदय अन्न योजना - 35 किलोग्राम फ्लैट)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ration-members" data-i18n="f-members">परिवार में कुल सदस्यों की संख्या</label>
+        <input type="number" id="ration-members" class="form-control" min="1" max="15" value="4">
+      </div>
+      <button class="inst-action" onclick="calculateRation()" data-i18n="btn-calc">पात्रता की गणना करें</button>
+
+      <div id="ration-calc-result" class="calc-result" style="display:none; margin-bottom:15px;"></div>
+      <button class="inst-action" onclick="openQuickServiceDetail('ration-calc')"
+        style="width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- Important Contacts Modal -->
+  <div id="contacts-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('contacts-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-contacts-title">महत्वपूर्ण ग्राम संपर्क सूत्र</h3>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:15px; border-radius:var(--border-radius-md); border:1px solid var(--card-border);">
+          <div>
+            <b>मुखिया (Gram Panchayat Head)</b>
+            <span style="display:block; font-size:13px; color:var(--text-muted);">श्री रामदेव उरांव | Ramdev
+              Oraon</span>
+          </div>
+          <a href="tel:9988776655" class="btn-control" style="text-decoration:none; justify-content:center;">📞 कॉल
+            करें</a>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:15px; border-radius:var(--border-radius-md); border:1px solid var(--card-border);">
+          <div>
+            <b>पंचायत सचिव (Panchayat Secretary)</b>
+            <span style="display:block; font-size:13px; color:var(--text-muted);">श्री संतोष कुमार | Santosh
+              Kumar</span>
+          </div>
+          <a href="tel:9988776654" class="btn-control" style="text-decoration:none; justify-content:center;">📞 कॉल
+            करें</a>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:15px; border-radius:var(--border-radius-md); border:1px solid var(--card-border);">
+          <div>
+            <b>प्रज्ञा केंद्र संचालक (CSC Operator)</b>
+            <span style="display:block; font-size:13px; color:var(--text-muted);">श्री राहुल सिंह | Rahul Singh</span>
+          </div>
+          <a href="tel:9988776653" class="btn-control" style="text-decoration:none; justify-content:center;">📞 कॉल
+            करें</a>
+        </div>
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:15px; border-radius:var(--border-radius-md); border:1px solid var(--card-border);">
+          <div>
+            <b>प्राथमिक विद्यालय प्रधानाध्यापक (HM School)</b>
+            <span style="display:block; font-size:13px; color:var(--text-muted);">श्रीमती शांति देवी | Shanti
+              Devi</span>
+          </div>
+          <a href="tel:9988776652" class="btn-control" style="text-decoration:none; justify-content:center;">📞 कॉल
+            करें</a>
+        </div>
+      </div>
+      <button class="inst-action" onclick="openQuickServiceDetail('contacts')"
+        style="width:100%; margin-top:15px; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- 1. Gram Panchayat Office Basic Modal -->
+  <div id="panchayat-office-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('panchayat-office-modal')">✕</button>
+      <h3 class="modal-title">🏛️ ग्राम पंचायत कार्यालय (Gram Panchayat Office)</h3>
+      <p style="font-size:15px; margin-bottom:15px;">ग्राम पंचायत ढाकचा का प्रशासनिक कार्यालय। यहाँ जन्म, मृत्यु, आय और
+        निवास प्रमाण पत्रों के आवेदन जमा किए जाते हैं।</p>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; margin-bottom:15px;">
+        <div>⏰ <b>समय:</b> सोमवार से शनिवार, सुबह 10:00 बजे से शाम 4:00 बजे तक।</div>
+        <div>📍 <b>स्थान:</b> ढाकचा वार्ड 5, पंचायत भवन परिसर।</div>
+        <div>👤 <b>सचिव:</b> श्री संतोष कुमार (मो: 9988776654)</div>
+      </div>
+      <button class="inst-action" onclick="openPillarDetail('panchayat')"
+        style="margin-top:10px; width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete
+        Details</button>
+    </div>
+  </div>
+
+  <!-- 2. CSC Center Basic Modal -->
+  <div id="csc-hub-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('csc-hub-modal')">✕</button>
+      <h3 class="modal-title">💻 प्रज्ञा केंद्र (CSC Pragya Center)</h3>
+      <p style="font-size:15px; margin-bottom:15px;">डिजिटल नागरिक सेवा केंद्र। आधार अपडेट, पैन कार्ड, बिजली बिल भुगतान
+        और अन्य ऑनलाइन आवेदन सुविधाएं।</p>
+
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; margin-bottom:15px;">
+        <div>⏰ <b>समय:</b> सोमवार से शनिवार, सुबह 9:00 बजे से शाम 6:00 PM.</div>
+        <div>👤 <b>संचालक:</b> श्री राहुल सिंह (मो: 9988776653)</div>
+      </div>
+
+      <div class="calc-grid" style="margin-top:0; padding:12px; border:1px solid var(--card-border);">
+        <h4 style="color:var(--primary); font-size:14px; margin-bottom:8px;">📅 त्वरित स्लॉट बुकिंग (Appointment Slot)
+        </h4>
+        <form id="csc-booking-form" onsubmit="handleCscBooking(event)">
+          <div class="form-group">
+            <label for="book-aadhaar" style="font-size:12px;">आधार / मोबाइल संख्या *</label>
+            <input type="text" id="book-aadhaar" class="form-control" required placeholder="10 अंकीय मोबाइल...">
+          </div>
+          <div class="form-group">
+            <label for="book-service" style="font-size:12px;">आवश्यक सेवा *</label>
+            <select id="book-service" class="form-control">
+              <option value="Aadhaar Correction">आधार सुधार (Aadhaar Update)</option>
+              <option value="New PAN Card">नया पैन कार्ड (New PAN Card)</option>
+              <option value="Pension Form">वृद्धा/विधवा पेंशन (Pension Online)</option>
+              <option value="AEPS Cash Withdrawal">AEPS नकद निकासी (AEPS Banking)</option>
+            </select>
+          </div>
+          <button type="submit" class="inst-action"
+            style="min-height:36px; padding:6px; font-size:13px; background-color: var(--secondary);">अपॉइंटमेंट बुक
+            करें</button>
+        </form>
+        <div id="booking-success" class="calc-result" style="display:none; margin-top:8px; font-size:12px;"></div>
+      </div>
+
+      <button class="inst-action" onclick="openPillarDetail('csc')"
+        style="margin-top:15px; width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete
+        Details</button>
+    </div>
+  </div>
+
+  <!-- 3. Govt School Basic Modal -->
+  <div id="school-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('school-modal')">✕</button>
+      <h3 class="modal-title">🏫 राजकीय प्राथमिक विद्यालय (Govt School)</h3>
+      <p style="font-size:15px; margin-bottom:15px;">ढाकचा प्राथमिक विद्यालय। कक्षा 1 से 8 तक के छात्रों के लिए उत्कृष्ट
+        शिक्षा, मध्याह्न भोजन कार्यक्रम और छात्रवृत्ति सहायता।</p>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; margin-bottom:15px;">
+        <div>⏰ <b>समय:</b> सोम-शुक्र: 8:00 AM - 1:30 PM | शनि: 8:00 AM - 11:30 AM.</div>
+        <div>👤 <b>प्रधानाध्यापक:</b> श्रीमती शांति देवी (मो: 9988776652)</div>
+      </div>
+      <button class="inst-action" onclick="openModal('school-mdm-modal')"
+        style="background-color: var(--secondary); margin-bottom:10px;">🍽️ मध्याह्न भोजन (MDM) साप्ताहिक सारणी</button>
+      <button class="inst-action" onclick="openPillarDetail('school')"
+        style="width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- 4. Anganwadi Center Basic Modal -->
+  <div id="anganwadi-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('anganwadi-modal')">✕</button>
+      <h3 class="modal-title">👶 आंगनवाड़ी बाल विकास केंद्र (Anganwadi)</h3>
+      <p style="font-size:15px; margin-bottom:15px;">शिशुओं के लिए पूरक पोषाहार, गर्भवती महिलाओं के स्वास्थ्य कार्यक्रम,
+        और प्रारंभिक बाल शिक्षा गतिविधियां।</p>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; margin-bottom:15px;">
+        <div>⏰ <b>समय:</b> सोम-शनि: सुबह 8:30 बजे से दोपहर 12:30 बजे तक।</div>
+        <div>👤 <b>सेविका:</b> श्रीमती अनीता देवी (मो: 9988776651)</div>
+        <div>📅 <b>टीकाकरण दिवस:</b> प्रत्येक माह का प्रथम मंगलवार।</div>
+      </div>
+      <button class="inst-action" onclick="openPillarDetail('anganwadi')"
+        style="width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- 5. Ration Shop Basic Modal -->
+  <div id="ration-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('ration-modal')">✕</button>
+      <h3 class="modal-title">⚖️ सार्वजनिक वितरण प्रणाली (Subsidized Ration Shop)</h3>
+      <p style="font-size:15px; margin-bottom:15px;">ग्रामीणों के लिए रियायती दरों पर सरकारी खाद्यान्न (चावल, गेहूं) का
+        वितरण और राशन कार्ड सेवाएं।</p>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; margin-bottom:15px;">
+        <div>⏰ <b>समय:</b> मंगल-रवि: 9:00 AM - 1:00 PM & 3:00 PM - 6:00 PM (सोमवार बंद)।</div>
+        <div>👤 <b>डीलर:</b> श्री भुवनेश्वर महतो (मो: 9988776650)</div>
+      </div>
+      <button class="inst-action" onclick="openModal('ration-calc-modal')"
+        style="background-color: var(--secondary); margin-bottom:10px;">🧮 राशन पात्रता कैलकुलेटर खोलें</button>
+      <button class="inst-action" onclick="openPillarDetail('ration')"
+        style="width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- 6. Cultural Sites Basic Modal -->
+  <div id="cultural-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('cultural-modal')">✕</button>
+      <h3 class="modal-title">🌸 सांस्कृतिक स्थल और धरोहर (Heritage)</h3>
+      <p style="font-size:15px; margin-bottom:15px;">ढाकचा गांव के प्रमुख मंदिर, सामुदायिक उत्सव, लोक परंपराएं और आपसी
+        भाईचारे के सांस्कृतिक कार्यक्रम।</p>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; margin-bottom:15px;">
+        <div>⛩️ <b>मुख्य स्थल:</b> देवी मंदिर, शिव मंदिर, और पंचायत सामुदायिक चौपाल।</div>
+        <div>👥 <b>समन्वयक:</b> श्री अमित कुमार (मो: 9988776649)</div>
+      </div>
+      <button class="inst-action" onclick="openPillarDetail('cultural')"
+        style="width:100%; background-color:var(--primary);">🔵 विस्तृत जानकारी देखें / View Complete Details</button>
+    </div>
+  </div>
+
+  <!-- Account Modal (Login / Register / Profile) -->
+  <div id="account-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-account-title">नागरिक खाता केंद्र (Account Center)</h3>
+
+      <!-- Unauthenticated View -->
+      <div id="account-unauth-view">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-login-btn" onclick="switchAccountTab('login')"
+            data-i18n="account-tab-login">लॉगिन (Login)</button>
+          <button class="tab-btn" id="tab-register-btn" onclick="switchAccountTab('register')"
+            data-i18n="account-tab-register">पंजीकरण (Register)</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-phone" data-i18n="f-login-phone">पंजीकृत मोबाइल या आधार *</label>
+            <input type="text" id="login-phone" class="form-control" required placeholder="अपना नंबर दर्ज करें...">
+          </div>
+          <div class="form-group">
+            <label for="login-pin" data-i18n="f-login-pin">4-अंकों का सुरक्षा PIN *</label>
+            <input type="password" id="login-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}"
+              placeholder="XXXX">
+          </div>
+          <button type="submit" class="inst-action" style="margin-top:10px;" data-i18n="btn-login-submit">खाते में
+            प्रवेश करें</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+          <div class="form-group">
+            <label for="reg-name" data-i18n="f-reg-name">नागरिक का पूरा नाम *</label>
+            <input type="text" id="reg-name" class="form-control" required placeholder="अपना नाम लिखें...">
+          </div>
+          <div class="form-group">
+            <label for="reg-phone" data-i18n="f-reg-phone">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="reg-phone" class="form-control" required pattern="[6-9][0-9]{9}"
+              placeholder="अपना मोबाइल नंबर...">
+          </div>
+          <div class="form-group">
+            <label for="reg-aadhaar" data-i18n="f-reg-aadhaar">आधार नंबर (12 अंक) *</label>
+            <input type="text" id="reg-aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12"
+              placeholder="XXXX XXXX XXXX">
+          </div>
+          <div class="form-group">
+            <label for="reg-ward" data-i18n="f-reg-ward">ढाकचा वार्ड संख्या (वार्ड 1-10) *</label>
+            <select id="reg-ward" class="form-control">
+              <option value="1">वार्ड 1 (Ward 1)</option>
+              <option value="2">वार्ड 2 (Ward 2)</option>
+              <option value="3">वार्ड 3 (Ward 3)</option>
+              <option value="4">वार्ड 4 (Ward 4)</option>
+              <option value="5">वार्ड 5 (Ward 5)</option>
+              <option value="6">वार्ड 6 (Ward 6)</option>
+              <option value="7">वार्ड 7 (Ward 7)</option>
+              <option value="8">वार्ड 8 (Ward 8)</option>
+              <option value="9">वार्ड 9 (Ward 9)</option>
+              <option value="10">वार्ड 10 (Ward 10)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-pin" data-i18n="f-reg-pin">4-अंकों का नया सुरक्षा PIN (संख्यात्मक) *</label>
+            <input type="password" id="reg-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}"
+              placeholder="XXXX">
+          </div>
+          <button type="submit" class="inst-action" style="margin-top:10px;" data-i18n="btn-register-submit">पंजीकरण
+            पूरा करें (Register)</button>
+        </form>
+
+        <div id="auth-error-msg" class="calc-result"
+          style="display:none; background-color:rgba(211,47,47,0.08); border-left-color:var(--error); color:var(--error);">
+        </div>
+      </div>
+
+      <!-- Authenticated View -->
+      <div id="account-auth-view" style="display:none;">
+        <div class="calc-grid" style="margin-top:0; border-left:4px solid var(--secondary);">
+          <div
+            style="display:flex; align-items:center; gap:15px; margin-bottom:15px; padding-bottom:12px; border-bottom:1px dashed var(--card-border);">
+            <span style="font-size:48px;">👤</span>
+            <div>
+              <h4 id="user-profile-name" style="font-size:22px; color:var(--primary);">नागरिक का नाम</h4>
+              <span id="user-profile-meta" style="font-size:14px; color:var(--text-muted);">वार्ड संख्या: 5 | पलामू,
+                झारखंड</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:15px;">
+            <div>• <b>आधार नंबर:</b> <span id="user-profile-aadhaar">XXXX XXXX 1234</span></div>
+            <div>• <b>मोबाइल:</b> <span id="user-profile-phone">9988776655</span></div>
+            <div>• <b>पीएम किसान लाभ स्थिति:</b> <span style="color:var(--success); font-weight:700;">सक्रिय (₹2000
+                अंतिम किस्त प्राप्त)</span></div>
+            <div>• <b>राशन पात्रता:</b> <span style="color:var(--success); font-weight:700;">संबद्ध (भुवनेश्वर महतो
+                दुकान)</span></div>
+          </div>
+          <button id="edit-profile-toggle-btn" class="inst-action" onclick="toggleEditProfileForm()"
+            style="margin-top:12px; background-color:var(--primary);">✏️ प्रोफाइल बदलें (Edit Profile)</button>
+
+          <form id="profile-edit-form" onsubmit="handleProfileEditSubmit(event)"
+            style="display:none; margin-top:15px; padding:12px; border:1px solid var(--card-border); border-radius:8px; background:rgba(var(--primary-rgb), 0.02); text-align: left;">
+            <h4 style="color:var(--primary); margin-bottom:12px; font-size:16px;">✏️ प्रोफाइल जानकारी बदलें (Edit
+              Profile)</h4>
+            <div class="form-group">
+              <label for="edit-name">पूरा नाम (Full Name) *</label>
+              <input type="text" id="edit-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-phone">मोबाइल नंबर (Phone Number) *</label>
+              <input type="tel" id="edit-phone" class="form-control" required pattern="[6-9][0-9]{9}">
+            </div>
+            <div class="form-group">
+              <label for="edit-aadhaar">आधार नंबर (Aadhaar Number) *</label>
+              <input type="text" id="edit-aadhaar" class="form-control" required maxlength="12" pattern="[0-9]{12}">
+            </div>
+            <div class="form-group">
+              <label for="edit-ward">वार्ड संख्या (Ward Number) *</label>
+              <select id="edit-ward" class="form-control" required>
+                <option value="1">वार्ड 1 (Ward 1)</option>
+                <option value="2">वार्ड 2 (Ward 2)</option>
+                <option value="3">वार्ड 3 (Ward 3)</option>
+                <option value="4">वार्ड 4 (Ward 4)</option>
+                <option value="5">वार्ड 5 (Ward 5)</option>
+                <option value="6">वार्ड 6 (Ward 6)</option>
+                <option value="7">वार्ड 7 (Ward 7)</option>
+                <option value="8">वार्ड 8 (Ward 8)</option>
+                <option value="9">वार्ड 9 (Ward 9)</option>
+                <option value="10">वार्ड 10 (Ward 10)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-pin">4-अंकों का PIN (Security PIN) *</label>
+              <input type="password" id="edit-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}">
+            </div>
+            <div id="edit-error-msg" class="calc-result"
+              style="display:none; background-color:rgba(211,47,47,0.08); border-left-color:var(--error); color:var(--error); margin-bottom: 10px;">
+            </div>
+            <button type="submit" class="inst-action" style="background-color: var(--secondary);">बदलाव सुरक्षित करें
+              (Save Changes)</button>
+          </form>
+        </div>
+
+        <div class="calc-grid" style="margin-top:15px;">
+          <h4 style="color:var(--primary); margin-bottom:10px;" data-i18n="my-complaints-title">आपकी दर्ज शिकायतें (Your
+            Complaints)</h4>
+          <div id="user-complaints-list" style="font-size:14px; display:flex; flex-direction:column; gap:8px;">
+            <span style="color:var(--text-muted);" data-i18n="no-complaints">कोई शिकायत दर्ज नहीं है।</span>
+          </div>
+        </div>
+
+        <!-- Admin Analytics Dashboard Segment -->
+        <div class="calc-grid" style="margin-top:15px; border-left: 4px solid var(--primary);">
+          <h4 style="color:var(--primary); margin-bottom:10px;">📊 प्रशासनिक विश्लेषिकी (Admin Analytics Dashboard)</h4>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">ढाकचा ग्राम पंचायत सेवा उपयोग एवं
+            शिकायत निवारण लाइव डेटा:</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px; margin-bottom:12px;">
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">सर्वाधिक प्रयुक्त सेवा (Top Service)</span>
+              <b style="display:block; font-size:15px; color:var(--primary);">Aadhaar Updates (45%)</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">कुल दर्ज शिकायतें (Total Grievances)</span>
+              <b id="analytics-total-complaints" style="display:block; font-size:15px; color:var(--primary);">0</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">शिकायत निवारण दर (Resolution Rate)</span>
+              <b id="analytics-resolution-rate" style="display:block; font-size:15px; color:var(--success);">0%</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">नागरिक संतुष्टि (Satisfaction)</span>
+              <b style="display:block; font-size:15px; color:var(--secondary);">⭐ 4.2 / 5.0</b>
+            </div>
+          </div>
+          <div class="telemetry-bar-container" style="height: 6px;">
+            <div id="analytics-progress-fill" class="telemetry-bar-fill"
+              style="width: 0%; background-color: var(--success);"></div>
+          </div>
+        </div>
+        <button class="inst-action" onclick="handleLogout()" style="margin-top:20px; background-color:var(--error);"
+          data-i18n="btn-logout">लॉगआउट करें (Logout)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner-grid">
+        <!-- Col 1: About -->
+        <div class="footer-col">
+          <div class="footer-logo">
+            <svg viewBox="0 0 512 512" width="40" height="40">
+              <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+              <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+                <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+                <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+              </g>
+              <circle cx="256" cy="110" r="32" fill="#E7A615" />
+            </svg>
+            <div class="footer-logo-text">
+              <b data-i18n="nav-title">ढाकचा ग्राम पंचायत</b>
+              <span data-i18n="nav-subtitle">पलामू, झारखण्ड</span>
+            </div>
+          </div>
+          <p style="font-size:13px;" data-i18n="footer-about">ढाकचा पंचायत डिजिटल गेटवे का उद्देश्य ग्रामीण क्षेत्रों में सरकारी सेवाओं, योजनाओं की पारदर्शिता तथा नागरिक सशक्तीकरण को डिजिटल माध्यम से सुलभ बनाना है।</p>
+        </div>
+        <!-- Col 2: Navigation -->
+        <div class="footer-col">
+          <h4 data-i18n="footer-links-title">त्वरित लिंक्स (Navigation)</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="footer-home">मुख्य पृष्ठ (Home)</a></li>
+            <li><a href="Government Schemes.html" data-i18n="footer-schemes">सरकारी योजनाएं (Schemes)</a></li>
+            <li><a href="Forms Download.html" data-i18n="footer-forms">प्रपत्र डाउनलोड (Forms)</a></li>
+            <li><a href="Complaint Portal.html" data-i18n="footer-grievance">शिकायत दर्ज करें (Complaints)</a></li>
+            <li><a href="Important Contacts.html" data-i18n="footer-contacts">महत्वपूर्ण संपर्क (Contacts)</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Helpdesk -->
+        <div class="footer-col">
+          <h4 data-i18n="footer-support-title">पंचायत सहायता केंद्र (Support)</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📍</span>
+            <span data-i18n="footer-support-address"><b>पता:</b> ग्राम पंचायत भवन, ढाकचा, वार्ड 5, हरिहरगंज, पलामू, झारखंड - 822131</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📞</span>
+            <span data-i18n="footer-support-phone"><b>कॉल करें:</b> <a href="tel:9988776654" style="color:inherit; text-decoration:none;">+91 99887 76654</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📧</span>
+            <span data-i18n="footer-support-email"><b>ईमेल:</b> support@dhakcha-gp.gov.in</span>
+          </div>
+        </div>
+        <!-- Col 4: Platform Stats -->
+        <div class="footer-col">
+          <h4 data-i18n="footer-stats-title">प्लेटफॉर्म स्थिति (Stats)</h4>
+          <div class="footer-stat-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="footer-stats-status">प्रणाली स्थिति: <span style="color:var(--success); font-weight:700;">सक्रिय (Online)</span></span>
+          </div>
+          <div class="footer-contact-item" style="margin-top: 5px; gap: 8px;">
+            <span class="footer-contact-icon" style="width: 24px; height: 24px; font-size: 11px;">📶</span>
+            <span data-i18n="footer-stats-offline" style="font-size: 13px;"><b>ऑफ़लाइन सहायता:</b> सक्रिय (PWA Ready)</span>
+          </div>
+          <p style="font-size:12px; margin-top:10px; color:var(--text-muted);" data-i18n="footer-optimized">ग्रामीण कनेक्टिविटी और लो-बैंडविड्थ नेटवर्क के लिए अनुकूलित।</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-text">© 2026 ढाकचा ग्राम पंचायत - पलामू, झारखंड। सर्वाधिकार सुरक्षित।</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-btn active" id="mobile-nav-home" onclick="navigateToSection('hero-section')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label" data-i18n="nav-home">होम</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-services" onclick="navigateToSection('quick-services-section')">
+      <span class="nav-icon">💼</span>
+      <span class="nav-label" data-i18n="nav-services">सेवाएं</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-inst" onclick="navigateToSection('institutions-section')">
+      <span class="nav-icon">🏛️</span>
+      <span class="nav-label" data-i18n="nav-panchayat">संस्थान</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-smart" onclick="toggleSmartModeFromNav()">
+      <span class="nav-icon">🚀</span>
+      <span class="nav-label" id="mobile-mode-text" data-i18n="nav-smart">स्मार्ट</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-account" onclick="openModal('account-modal')">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label" id="mobile-account-label" data-i18n="nav-account">खाता</span>
+    </button>
+  </nav>
+
+  <!-- Web Logic Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>

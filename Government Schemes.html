@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ढाकचा ग्राम पंचायत - सरकारी योजनाएं: PM-KISAN, आयुष्मान भारत, MGNREGA और अन्य योजनाओं की पूरी जानकारी।">
+  <title>सरकारी योजनाएं (Government Schemes) - ढाकचा ग्राम पंचायत</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="subpage-view">
+
+  <!-- Offline Status Banner -->
+  <div id="offline-banner" class="offline-banner">
+    <span id="offline-indicator">🌐</span>
+    <span id="offline-text" data-i18n="online-status">नेटवर्क से जुड़े हैं (ऑनलाइन)</span>
+  </div>
+
+  <!-- Header -->
+  <header class="collapsed">
+    <div class="container header-inner">
+      <div class="logo-section">
+        <svg viewBox="0 0 512 512" width="48" height="48">
+          <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+          <circle cx="256" cy="256" r="210" fill="none" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="10 5" opacity="0.6" />
+          <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+            <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+            <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+          </g>
+          <circle cx="256" cy="110" r="32" fill="#E7A615" />
+        </svg>
+        <div class="logo-text">
+          <h1 data-i18n="nav-title">ढाकचा ग्राम पंचायत</h1>
+          <p data-i18n="nav-subtitle">पलामू, झारखण्ड</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn-control" style="text-decoration:none; display:flex; align-items:center; gap:5px;">
+          <span>🏠</span> <b>मुख्य पृष्ठ (Home)</b>
+        </a>
+        <button id="lang-toggle" class="btn-control" aria-label="भाषा बदलें (Change Language)">
+          <span>🌐</span> <b id="lang-label">English</b>
+        </button>
+        <button id="tts-global-btn" class="btn-control" title="आवाज गाइड चालू/बंद करें" aria-label="आवाज गाइड चालू करें">
+          <span id="tts-icon">🔊</span> <span id="tts-text" data-i18n="voice-guide-btn">आवाज गाइड</span>
+        </button>
+        <button id="account-btn" class="btn-control" onclick="openModal('account-modal')" aria-label="नागरिक खाता खोलें">
+          <span id="account-icon">👤</span> <span id="account-btn-text" data-i18n="nav-login-btn">लॉगिन / पंजीकरण</span>
+        </button>
+      </div>
+    </div>
+    <div class="header-toggle-handle" onclick="toggleHeaderManual()" title="फ़ोल्ड/अनफ़ोल्ड करें" aria-label="हेडर फ़ोल्ड करें">
+      <span id="header-toggle-icon">▼</span>
+    </div>
+  </header>
+
+  <main class="container citizen-layer" style="margin-top:20px; margin-bottom:80px;">
+    <div class="card-panel" style="width:100%; border-top:4px solid var(--primary);">
+
+      <!-- Page Title -->
+      <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px; padding-bottom:15px; border-bottom:2px dashed var(--card-border);">
+        <span style="font-size:48px;">🌾</span>
+        <div>
+          <h2 style="color:var(--primary); margin:0; font-size:24px;">सरकारी योजनाएं (Government Schemes)</h2>
+          <p style="color:var(--text-muted); margin:4px 0 0; font-size:14px;">PM-KISAN, PMAY-G, Ayushman Bharat, MGNREGA और अन्य योजनाओं की विस्तृत जानकारी</p>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-nav" style="margin-bottom:20px;" id="schemes-tabs">
+        <button class="tab-btn active" onclick="switchSchemesTab('overview')" id="schemes-tab-overview">📋 अवलोकन</button>
+        <button class="tab-btn" onclick="switchSchemesTab('eligibility')" id="schemes-tab-eligibility">✅ पात्रता</button>
+        <button class="tab-btn" onclick="switchSchemesTab('documents')" id="schemes-tab-documents">📄 दस्तावेज़</button>
+        <button class="tab-btn" onclick="switchSchemesTab('apply')" id="schemes-tab-apply">📝 आवेदन</button>
+        <button class="tab-btn" onclick="switchSchemesTab('status')" id="schemes-tab-status">🔍 स्थिति जाँचें</button>
+        <button class="tab-btn" onclick="switchSchemesTab('grievance')" id="schemes-tab-grievance">📢 शिकायत</button>
+      </div>
+
+      <!-- Tab: Overview -->
+      <div id="schemes-panel-overview">
+        <h3 style="color:var(--primary); margin-bottom:16px;">उपलब्ध सरकारी योजनाएं</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px;">
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #2D6A4F;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">🌱</span>
+              <div><b style="color:#2D6A4F; font-size:16px;">PM-KISAN</b><br><span style="font-size:12px; color:var(--text-muted);">प्रधानमंत्री किसान सम्मान निधि</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">पात्र किसानों को ₹6,000/वर्ष (3 किस्तों में ₹2,000 प्रत्येक) की आर्थिक सहायता।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(45,106,79,0.1); color:#2D6A4F; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">₹6,000/वर्ष</span>
+              <span style="background:rgba(45,106,79,0.1); color:#2D6A4F; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">किसान</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #A73B1B;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">🏠</span>
+              <div><b style="color:#A73B1B; font-size:16px;">PMAY-G</b><br><span style="font-size:12px; color:var(--text-muted);">प्रधानमंत्री आवास योजना - ग्रामीण</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">ग्रामीण बेघर परिवारों को पक्का मकान निर्माण हेतु ₹1.20 लाख (मैदानी) / ₹1.30 लाख (पहाड़ी) की सहायता।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(167,59,27,0.1); color:#A73B1B; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">₹1.20 लाख</span>
+              <span style="background:rgba(167,59,27,0.1); color:#A73B1B; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">आवास</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #1565C0;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">🏥</span>
+              <div><b style="color:#1565C0; font-size:16px;">आयुष्मान भारत</b><br><span style="font-size:12px; color:var(--text-muted);">PM Jan Arogya Yojana</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">प्रति परिवार ₹5 लाख/वर्ष तक निःशुल्क स्वास्थ्य बीमा (1500+ अस्पतालों में)।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(21,101,192,0.1); color:#1565C0; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">₹5 लाख/वर्ष</span>
+              <span style="background:rgba(21,101,192,0.1); color:#1565C0; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">स्वास्थ्य</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #E65100;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">👷</span>
+              <div><b style="color:#E65100; font-size:16px;">MGNREGA</b><br><span style="font-size:12px; color:var(--text-muted);">महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">प्रत्येक ग्रामीण परिवार को 100 दिन के रोजगार की गारंटी। झारखंड में ₹228/दिन की दर।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(230,81,0,0.1); color:#E65100; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">100 दिन</span>
+              <span style="background:rgba(230,81,0,0.1); color:#E65100; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">रोजगार</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #6A1B9A;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">🌾</span>
+              <div><b style="color:#6A1B9A; font-size:16px;">PM फसल बीमा</b><br><span style="font-size:12px; color:var(--text-muted);">Pradhan Mantri Fasal Bima Yojana</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">प्राकृतिक आपदा से फसल नुकसान पर किसानों को बीमा कवरेज। प्रीमियम मात्र 2% (खरीफ) / 1.5% (रबी)।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(106,27,154,0.1); color:#6A1B9A; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">बीमा</span>
+              <span style="background:rgba(106,27,154,0.1); color:#6A1B9A; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">किसान</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #00796B;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">🎓</span>
+              <div><b style="color:#00796B; font-size:16px;">छात्रवृत्ति योजनाएं</b><br><span style="font-size:12px; color:var(--text-muted);">SC/ST/OBC/Minorities Scholarships</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">कक्षा 1 से स्नातकोत्तर तक SC/ST/OBC/अल्पसंख्यक छात्रों को छात्रवृत्ति।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(0,121,107,0.1); color:#00796B; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">शिक्षा</span>
+              <span style="background:rgba(0,121,107,0.1); color:#00796B; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">छात्र</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #37474F;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">👴</span>
+              <div><b style="color:#37474F; font-size:16px;">वृद्धावस्था पेंशन</b><br><span style="font-size:12px; color:var(--text-muted);">NSAP - Old Age Pension</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">60+ वर्ष के BPL वरिष्ठ नागरिकों को ₹1,000/माह। विधवा / दिव्यांग के लिए अलग योजनाएं।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(55,71,79,0.1); color:#37474F; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">₹1,000/माह</span>
+              <span style="background:rgba(55,71,79,0.1); color:#37474F; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">वृद्ध/विधवा</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #F57F17;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">🔥</span>
+              <div><b style="color:#F57F17; font-size:16px;">PM उज्जवला योजना</b><br><span style="font-size:12px; color:var(--text-muted);">Free LPG Connection for BPL Women</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">BPL परिवारों की महिला मुखिया को निःशुल्क LPG गैस कनेक्शन।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(245,127,23,0.1); color:#F57F17; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">निःशुल्क LPG</span>
+              <span style="background:rgba(245,127,23,0.1); color:#F57F17; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">BPL महिला</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #0277BD;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">💧</span>
+              <div><b style="color:#0277BD; font-size:16px;">जल जीवन मिशन</b><br><span style="font-size:12px; color:var(--text-muted);">Har Ghar Nal Se Jal</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">2024 तक प्रत्येक ग्रामीण घर में नल द्वारा शुद्ध पेयजल पहुंचाने की योजना।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(2,119,189,0.1); color:#0277BD; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">शुद्ध जल</span>
+              <span style="background:rgba(2,119,189,0.1); color:#0277BD; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">हर घर</span>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #558B2F;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="font-size:28px;">☀️</span>
+              <div><b style="color:#558B2F; font-size:16px;">PM-KUSUM</b><br><span style="font-size:12px; color:var(--text-muted);">Kisan Urja Suraksha Utthaan Mahabhiyan</span></div>
+            </div>
+            <p style="font-size:13px; color:var(--text-color); margin-bottom:8px;">किसानों के लिए सौर पंप और सौर ऊर्जा संयंत्र। 60% तक सरकारी सब्सिडी।</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span style="background:rgba(85,139,47,0.1); color:#558B2F; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">60% सब्सिडी</span>
+              <span style="background:rgba(85,139,47,0.1); color:#558B2F; padding:3px 8px; border-radius:20px; font-size:11px; font-weight:600;">सौर ऊर्जा</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tab: Eligibility Checker -->
+      <div id="schemes-panel-eligibility" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">✅ पात्रता जाँचकर्ता (Eligibility Checker)</h3>
+        <div class="calc-grid">
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">अपनी जानकारी भरकर जानें आप किन योजनाओं के पात्र हैं:</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>श्रेणी (Category)</label>
+              <select id="elig-category" class="form-control">
+                <option value="">-- चुनें --</option>
+                <option value="general">सामान्य (General)</option>
+                <option value="obc">OBC</option>
+                <option value="sc">SC (अनुसूचित जाति)</option>
+                <option value="st">ST (अनुसूचित जनजाति)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>वार्षिक आय (Annual Income)</label>
+              <select id="elig-income" class="form-control">
+                <option value="">-- चुनें --</option>
+                <option value="bpl">BPL (₹1 लाख से कम)</option>
+                <option value="low">₹1-3 लाख</option>
+                <option value="mid">₹3-6 लाख</option>
+                <option value="high">₹6 लाख से अधिक</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>व्यवसाय (Occupation)</label>
+              <select id="elig-occ" class="form-control">
+                <option value="">-- चुनें --</option>
+                <option value="farmer">किसान (Farmer)</option>
+                <option value="laborer">मजदूर (Laborer)</option>
+                <option value="student">छात्र (Student)</option>
+                <option value="senior">वृद्ध/पेंशनर (Senior)</option>
+                <option value="widow">विधवा (Widow)</option>
+                <option value="other">अन्य (Other)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>आवास स्थिति (Housing)</label>
+              <select id="elig-house" class="form-control">
+                <option value="">-- चुनें --</option>
+                <option value="kuchha">कच्चा मकान</option>
+                <option value="semi">अर्ध पक्का</option>
+                <option value="pukka">पक्का मकान</option>
+                <option value="none">बेघर</option>
+              </select>
+            </div>
+          </div>
+          <button class="inst-action" onclick="checkEligibility()" style="margin-top:12px; background-color:var(--secondary);">🔍 पात्रता जाँचें (Check Eligibility)</button>
+          <div id="eligibility-result" style="display:none; margin-top:15px;"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Documents -->
+      <div id="schemes-panel-documents" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">📄 आवश्यक दस्तावेज़</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="calc-grid" style="border-left:4px solid var(--secondary);">
+            <h4 style="color:var(--secondary); margin-bottom:10px;">सभी योजनाओं के लिए अनिवार्य:</h4>
+            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:6px; font-size:14px;">
+              <li>✅ आधार कार्ड (Aadhaar Card)</li>
+              <li>✅ राशन कार्ड (Ration Card)</li>
+              <li>✅ बैंक पासबुक / खाता (Bank Account)</li>
+              <li>✅ मोबाइल नंबर (आधार से लिंक्ड)</li>
+              <li>✅ पासपोर्ट साइज फोटो (2)</li>
+            </ul>
+          </div>
+          <div class="calc-grid" style="border-left:4px solid var(--accent);">
+            <h4 style="color:var(--accent); margin-bottom:10px; color:#8B6000;">योजना-विशिष्ट दस्तावेज़:</h4>
+            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:6px; font-size:14px;">
+              <li>🌱 <b>PM-KISAN:</b> खतियान / जमीन के कागज़</li>
+              <li>🏠 <b>PMAY-G:</b> BPL प्रमाण पत्र, जाति प्रमाण</li>
+              <li>🏥 <b>आयुष्मान:</b> PMJAY गोल्डन कार्ड</li>
+              <li>👷 <b>MGNREGA:</b> जॉब कार्ड (Job Card)</li>
+              <li>🔥 <b>उज्जवला:</b> BPL कार्ड, LPG न होने का प्रमाण</li>
+              <li>👴 <b>पेंशन:</b> आयु प्रमाण, BPL कार्ड</li>
+            </ul>
+          </div>
+        </div>
+        <div class="calc-result" style="margin-top:15px; background-color:rgba(45,106,79,0.06); border-left-color:var(--secondary);">
+          💡 <b>टिप:</b> सभी दस्तावेजों की फोटोकॉपी और मूल प्रति दोनों लेकर जाएं। CSC केंद्र पर दस्तावेज़ स्कैन करवाएं।
+        </div>
+      </div>
+
+      <!-- Tab: Apply -->
+      <div id="schemes-panel-apply" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">📝 आवेदन प्रक्रिया (Application Process)</h3>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="metric-card" style="padding:16px; display:flex; gap:12px; align-items:flex-start;">
+            <span style="background:var(--primary); color:white; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">1</span>
+            <div>
+              <b style="color:var(--primary);">CSC केंद्र / पंचायत कार्यालय जाएं</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">ढाकचा CSC केंद्र या ग्राम पंचायत भवन में सुबह 9 बजे से शाम 5 बजे के बीच जाएं। सभी दस्तावेज़ साथ लें।</p>
+            </div>
+          </div>
+          <div class="metric-card" style="padding:16px; display:flex; gap:12px; align-items:flex-start;">
+            <span style="background:var(--secondary); color:white; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">2</span>
+            <div>
+              <b style="color:var(--secondary);">आवेदन फॉर्म भरें</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">CSC ऑपरेटर आपकी सहायता से ऑनलाइन पोर्टल पर आवेदन करेगा। फॉर्म ध्यान से जांचें।</p>
+            </div>
+          </div>
+          <div class="metric-card" style="padding:16px; display:flex; gap:12px; align-items:flex-start;">
+            <span style="background:var(--accent); color:white; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; color:#5D4000;">3</span>
+            <div>
+              <b>दस्तावेज़ अपलोड और सत्यापन</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">आधार बायोमेट्रिक सत्यापन के बाद दस्तावेज़ स्कैन कर अपलोड किए जाएंगे। पावती रसीद लें।</p>
+            </div>
+          </div>
+          <div class="metric-card" style="padding:16px; display:flex; gap:12px; align-items:flex-start;">
+            <span style="background:var(--primary); color:white; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">4</span>
+            <div>
+              <b style="color:var(--primary);">पंचायत अनुमोदन और सत्यापन</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">ग्राम पंचायत द्वारा 7-15 दिनों में क्षेत्र सत्यापन होगा। मुखिया/पंचायत सेवक से मिलें।</p>
+            </div>
+          </div>
+          <div class="metric-card" style="padding:16px; display:flex; gap:12px; align-items:flex-start;">
+            <span style="background:var(--success); color:white; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;">5</span>
+            <div>
+              <b style="color:var(--success);">लाभ प्राप्ति</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">अनुमोदन के बाद DBT (Direct Benefit Transfer) द्वारा आपके आधार-लिंक्ड बैंक खाते में लाभ राशि जमा होगी।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result" style="margin-top:16px; background-color:rgba(211,47,47,0.06); border-left-color:var(--error);">
+          ⚠️ <b>सामान्य अस्वीकृति कारण:</b> आधार-बैंक लिंक न होना | बैंक खाता NPCI से नहीं जुड़ा | गलत भूमि रिकॉर्ड | डुप्लीकेट आवेदन | जाति प्रमाण पत्र की समाप्ति
+        </div>
+      </div>
+
+      <!-- Tab: Status -->
+      <div id="schemes-panel-status" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">🔍 आवेदन स्थिति जाँचें</h3>
+        <div class="calc-grid">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+            <div class="form-group">
+              <label>योजना चुनें (Scheme)</label>
+              <select id="status-scheme" class="form-control">
+                <option value="">-- योजना चुनें --</option>
+                <option value="pmkisan">PM-KISAN</option>
+                <option value="pmayg">PMAY-G</option>
+                <option value="ayushman">आयुष्मान भारत</option>
+                <option value="mgnrega">MGNREGA</option>
+                <option value="ujjwala">उज्जवला योजना</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>आधार नंबर / रजिस्ट्रेशन ID</label>
+              <input type="text" id="status-id" class="form-control" placeholder="12 अंकों का आधार नंबर">
+            </div>
+          </div>
+          <button class="inst-action" onclick="checkSchemeStatus()" style="background-color:var(--primary);">🔍 स्थिति जाँचें</button>
+          <div id="status-result" style="display:none; margin-top:15px;"></div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <h4 style="color:var(--secondary); margin-bottom:12px;">📱 आधिकारिक पोर्टल लिंक्स:</h4>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; font-size:13px;">
+            <a href="https://pmkisan.gov.in" target="_blank" class="inst-action" style="background:rgba(45,106,79,0.1); color:#2D6A4F; border:1px solid rgba(45,106,79,0.3); text-decoration:none; display:block; text-align:center; padding:10px;">🌱 PM-KISAN पोर्टल</a>
+            <a href="https://pmayg.nic.in" target="_blank" class="inst-action" style="background:rgba(167,59,27,0.1); color:#A73B1B; border:1px solid rgba(167,59,27,0.3); text-decoration:none; display:block; text-align:center; padding:10px;">🏠 PMAY-G पोर्टल</a>
+            <a href="https://beneficiary.nha.gov.in" target="_blank" class="inst-action" style="background:rgba(21,101,192,0.1); color:#1565C0; border:1px solid rgba(21,101,192,0.3); text-decoration:none; display:block; text-align:center; padding:10px;">🏥 आयुष्मान भारत</a>
+            <a href="https://nrega.nic.in" target="_blank" class="inst-action" style="background:rgba(230,81,0,0.1); color:#E65100; border:1px solid rgba(230,81,0,0.3); text-decoration:none; display:block; text-align:center; padding:10px;">👷 MGNREGA</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Grievance -->
+      <div id="schemes-panel-grievance" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">📢 शिकायत एवं सहायता</h3>
+        <div class="calc-grid" style="margin-bottom:16px;">
+          <h4 style="color:var(--secondary); margin-bottom:12px;">शिकायत दर्ज करें:</h4>
+          <form onsubmit="submitSchemeGrievance(event)">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>आपका नाम *</label>
+                <input type="text" id="griev-name" class="form-control" required placeholder="पूरा नाम">
+              </div>
+              <div class="form-group">
+                <label>मोबाइल नंबर *</label>
+                <input type="tel" id="griev-phone" class="form-control" required placeholder="10 अंक">
+              </div>
+              <div class="form-group">
+                <label>संबंधित योजना</label>
+                <select id="griev-scheme" class="form-control">
+                  <option value="PM-KISAN">PM-KISAN</option>
+                  <option value="PMAY-G">PMAY-G</option>
+                  <option value="Ayushman">आयुष्मान भारत</option>
+                  <option value="MGNREGA">MGNREGA</option>
+                  <option value="Other">अन्य योजना</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>शिकायत का प्रकार</label>
+                <select id="griev-type" class="form-control">
+                  <option value="not-registered">पंजीकरण नहीं हुआ</option>
+                  <option value="payment-pending">किस्त नहीं मिली</option>
+                  <option value="wrong-info">गलत जानकारी दर्ज</option>
+                  <option value="rejected">आवेदन अस्वीकृत</option>
+                  <option value="other">अन्य</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>विस्तृत विवरण *</label>
+              <textarea id="griev-desc" class="form-control" rows="3" required placeholder="अपनी शिकायत विस्तार से लिखें..."></textarea>
+            </div>
+            <button type="submit" class="inst-action" style="background-color:var(--primary);">📨 शिकायत दर्ज करें (Submit Grievance)</button>
+          </form>
+        </div>
+
+        <!-- Escalation Workflow -->
+        <div class="calc-grid" style="border-left:4px solid var(--accent);">
+          <h4 style="margin-bottom:12px; color:#8B6000;">🔺 शिकायत निवारण स्तर (Escalation Workflow)</h4>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:rgba(45,106,79,0.06); border-radius:8px;">
+              <span style="font-size:20px;">🏘️</span><div><b>स्तर 1: ग्राम पंचायत</b><br><span style="color:var(--text-muted);">पंचायत सेवक / मुखिया से मिलें - 7 दिन</span></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:rgba(167,59,27,0.06); border-radius:8px;">
+              <span style="font-size:20px;">🏢</span><div><b>स्तर 2: प्रखंड विकास कार्यालय (Block)</b><br><span style="color:var(--text-muted);">BDO हरिहरगंज - 15 दिन</span></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:rgba(21,101,192,0.06); border-radius:8px;">
+              <span style="font-size:20px;">🏛️</span><div><b>स्तर 3: जिला कार्यालय (District)</b><br><span style="color:var(--text-muted);">DC / DM पलामू कार्यालय - 30 दिन</span></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:rgba(106,27,154,0.06); border-radius:8px;">
+              <span style="font-size:20px;">🗺️</span><div><b>स्तर 4: राज्य / केंद्र (State/Centre)</b><br><span style="color:var(--text-muted);">CPGRAMs पोर्टल / हेल्पलाइन 1800-11-0001</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-account-title">नागरिक खाता केंद्र (Account Center)</h3>
+      <div id="account-unauth-view">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-login-btn" onclick="switchAccountTab('login')" data-i18n="account-tab-login">लॉगिन (Login)</button>
+          <button class="tab-btn" id="tab-register-btn" onclick="switchAccountTab('register')" data-i18n="account-tab-register">पंजीकरण (Register)</button>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-phone" data-i18n="f-login-phone">पंजीकृत मोबाइल या आधार *</label>
+            <input type="text" id="login-phone" class="form-control" required placeholder="अपना नंबर दर्ज करें...">
+          </div>
+          <div class="form-group">
+            <label for="login-pin" data-i18n="f-login-pin">4-अंकों का सुरक्षा PIN *</label>
+            <input type="password" id="login-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}" placeholder="XXXX">
+          </div>
+          <button type="submit" class="inst-action" style="margin-top:10px;" data-i18n="btn-login-submit">खाते में प्रवेश करें</button>
+        </form>
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+          <div class="form-group">
+            <label for="reg-name" data-i18n="f-reg-name">नागरिक का पूरा नाम *</label>
+            <input type="text" id="reg-name" class="form-control" required placeholder="अपना नाम लिखें...">
+          </div>
+          <div class="form-group">
+            <label for="reg-phone" data-i18n="f-reg-phone">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="reg-phone" class="form-control" required pattern="[6-9][0-9]{9}" placeholder="अपना mobile नंबर...">
+          </div>
+          <div class="form-group">
+            <label for="reg-aadhaar" data-i18n="f-reg-aadhaar">आधार नंबर (12 अंक) *</label>
+            <input type="text" id="reg-aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12" placeholder="XXXX XXXX XXXX">
+          </div>
+          <div class="form-group">
+            <label for="reg-ward" data-i18n="f-reg-ward">ढाकचा वार्ड संख्या *</label>
+            <select id="reg-ward" class="form-control">
+              <option value="1">वार्ड 1</option><option value="2">वार्ड 2</option><option value="3">वार्ड 3</option>
+              <option value="4">वार्ड 4</option><option value="5">वार्ड 5</option><option value="6">वार्ड 6</option>
+              <option value="7">वार्ड 7</option><option value="8">वार्ड 8</option><option value="9">वार्ड 9</option>
+              <option value="10">वार्ड 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-pin" data-i18n="f-reg-pin">4-अंकों का नया PIN *</label>
+            <input type="password" id="reg-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}" placeholder="XXXX">
+          </div>
+          <button type="submit" class="inst-action" style="margin-top:10px;" data-i18n="btn-register-submit">पंजीकरण पूरा करें</button>
+        </form>
+        <div id="auth-error-msg" class="calc-result" style="display:none; background-color:rgba(211,47,47,0.08); border-left-color:var(--error); color:var(--error);"></div>
+      </div>
+      <div id="account-auth-view" style="display:none;">
+        <div class="calc-grid" style="margin-top:0; border-left:4px solid var(--secondary);">
+          <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; padding-bottom:12px; border-bottom:1px dashed var(--card-border);">
+            <span style="font-size:48px;">👤</span>
+            <div>
+              <h4 id="user-profile-name" style="font-size:22px; color:var(--primary);">नागरिक का नाम</h4>
+              <span id="user-profile-meta" style="font-size:14px; color:var(--text-muted);">वार्ड संख्या: 5 | पलामू, झारखंड</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:15px;">
+            <div>• <b>आधार नंबर:</b> <span id="user-profile-aadhaar">XXXX XXXX 1234</span></div>
+            <div>• <b>मोबाइल:</b> <span id="user-profile-phone">9988776655</span></div>
+          </div>
+          <button class="inst-action" onclick="handleLogout()" style="margin-top:20px; background-color:var(--error);" data-i18n="btn-logout">लॉगआउट करें (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <svg viewBox="0 0 512 512" width="40" height="40">
+              <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+              <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+                <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+                <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+              </g>
+              <circle cx="256" cy="110" r="32" fill="#E7A615" />
+            </svg>
+            <div class="footer-logo-text">
+              <b data-i18n="nav-title">ढाकचा ग्राम पंचायत</b>
+              <span data-i18n="nav-subtitle">पलामू, झारखण्ड</span>
+            </div>
+          </div>
+          <p style="font-size:13px;" data-i18n="footer-about">ढाकचा पंचायत डिजिटल गेटवे का उद्देश्य ग्रामीण क्षेत्रों में सरकारी सेवाओं की पारदर्शिता तथा नागरिक सशक्तीकरण को डिजिटल माध्यम से सुलभ बनाना है।</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-links-title">त्वरित लिंक्स (Navigation)</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="footer-home">मुख्य पृष्ठ (Home)</a></li>
+            <li><a href="Government Schemes.html" data-i18n="footer-schemes">सरकारी योजनाएं (Schemes)</a></li>
+            <li><a href="Forms Download.html" data-i18n="footer-forms">प्रपत्र डाउनलोड (Forms)</a></li>
+            <li><a href="Complaint Portal.html" data-i18n="footer-grievance">शिकायत दर्ज करें (Complaints)</a></li>
+            <li><a href="Important Contacts.html" data-i18n="footer-contacts">महत्वपूर्ण संपर्क (Contacts)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-support-title">पंचायत सहायता केंद्र (Support)</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📍</span>
+            <span data-i18n="footer-support-address"><b>पता:</b> ग्राम पंचायत भवन, ढाकचा, वार्ड 5, हरिहरगंज, पलामू, झारखंड - 822131</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📞</span>
+            <span><b>कॉल करें:</b> <a href="tel:9988776654" style="color:inherit; text-decoration:none;">+91 99887 76654</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📧</span>
+            <span><b>ईमेल:</b> support@dhakcha-gp.gov.in</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-stats-title">प्लेटफॉर्म स्थिति (Stats)</h4>
+          <div class="footer-stat-badge">
+            <span class="pulse-dot"></span>
+            <span>प्रणाली स्थिति: <span style="color:var(--success); font-weight:700;">सक्रिय (Online)</span></span>
+          </div>
+          <p style="font-size:12px; margin-top:10px; color:var(--text-muted);">ग्रामीण कनेक्टिविटी और लो-बैंडविड्थ नेटवर्क के लिए अनुकूलित।</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-text">© 2026 ढाकचा ग्राम पंचायत - पलामू, झारखंड। सर्वाधिकार सुरक्षित।</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function switchSchemesTab(tab) {
+      document.querySelectorAll('[id^="schemes-panel-"]').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('[id^="schemes-tab-"]').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('schemes-panel-' + tab);
+      const btn = document.getElementById('schemes-tab-' + tab);
+      if (panel) panel.style.display = 'block';
+      if (btn) btn.classList.add('active');
+    }
+
+    function checkEligibility() {
+      const cat = document.getElementById('elig-category').value;
+      const income = document.getElementById('elig-income').value;
+      const occ = document.getElementById('elig-occ').value;
+      const house = document.getElementById('elig-house').value;
+      if (!cat || !income || !occ || !house) {
+        alert('कृपया सभी विकल्प चुनें।');
+        return;
+      }
+      let schemes = [];
+      if (occ === 'farmer') schemes.push('🌱 PM-KISAN', '🌾 PM फसल बीमा', '☀️ PM-KUSUM');
+      if (income === 'bpl' || income === 'low') schemes.push('🏠 PMAY-G', '🔥 उज्जवला योजना', '💧 जल जीवन मिशन');
+      if (income !== 'high') schemes.push('🏥 आयुष्मान भारत (PMJAY)');
+      if (occ === 'laborer' || occ === 'farmer') schemes.push('👷 MGNREGA रोजगार गारंटी');
+      if (occ === 'student' && (cat === 'sc' || cat === 'st' || cat === 'obc')) schemes.push('🎓 SC/ST/OBC छात्रवृत्ति');
+      if (occ === 'senior' || occ === 'widow') schemes.push('👴 वृद्धावस्था/विधवा पेंशन (NSAP)');
+      if (house === 'kuchha' || house === 'none') schemes.push('🏠 PMAY-G (आवास योजना)');
+
+      const result = document.getElementById('eligibility-result');
+      result.style.display = 'block';
+      result.innerHTML = `<div style="background:rgba(45,106,79,0.06); border-left:4px solid var(--secondary); border-radius:8px; padding:16px;">
+        <h4 style="color:var(--secondary); margin-bottom:10px;">✅ आप इन योजनाओं के पात्र हो सकते हैं:</h4>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:6px; font-size:14px;">${schemes.map(s=>`<li>• ${s}</li>`).join('')}</ul>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:10px;">* पात्रता की पूर्ण पुष्टि के लिए CSC केंद्र से संपर्क करें।</p>
+      </div>`;
+    }
+
+    function checkSchemeStatus() {
+      const scheme = document.getElementById('status-scheme').value;
+      const id = document.getElementById('status-id').value.trim();
+      if (!scheme || !id) { alert('कृपया योजना और आधार नंबर भरें।'); return; }
+      const result = document.getElementById('status-result');
+      result.style.display = 'block';
+      result.innerHTML = `<div class="calc-result" style="background:rgba(45,106,79,0.06); border-left-color:var(--secondary);">
+        <b>📋 ${scheme} - स्थिति जाँच</b><br>
+        <span style="color:var(--text-muted); font-size:13px;">आधार: ${id.slice(0,4)}XXXX${id.slice(-4)}</span><br><br>
+        💡 <b>सुझाव:</b> कृपया संबंधित योजना के आधिकारिक पोर्टल पर जाएं या CSC केंद्र से सहायता लें।
+      </div>`;
+    }
+
+    function submitSchemeGrievance(e) {
+      e.preventDefault();
+      const name = document.getElementById('griev-name').value;
+      const phone = document.getElementById('griev-phone').value;
+      const scheme = document.getElementById('griev-scheme').value;
+      const ticketNo = 'GS-' + Date.now().toString().slice(-6);
+      alert(`✅ शिकायत दर्ज हो गई!\n\nटिकट नंबर: ${ticketNo}\nनाम: ${name}\nयोजना: ${scheme}\nमोबाइल: ${phone}\n\nआपकी शिकायत 7 कार्य दिवसों में समाधान की जाएगी।`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VillageOS Admin Panel — ढाकचा ग्राम पंचायत</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #A73B1B; --primary-dark: #7C2A12; --primary-light: #D44E28;
+      --accent: #E7A615; --accent-dark: #C4890F;
+      --green: #2D6A4F; --green-light: #52B788;
+      --red: #C62828; --red-light: #FFCDD2;
+      --blue: #1565C0; --blue-light: #E3F2FD;
+      --orange: #E65100; --orange-light: #FFF3E0;
+      --bg: #0F172A; --bg-card: #1E293B; --bg-sidebar: #0D1929;
+      --text: #F1F5F9; --text-muted: #94A3B8; --text-dim: #64748B;
+      --border: #334155; --border-light: #475569;
+      --success: #16A34A; --warning: #D97706; --danger: #DC2626;
+      --radius: 12px; --radius-sm: 8px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* LOGIN SCREEN */
+    #login-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #0F172A 0%, #1A2A4A 50%, #0D1929 100%); }
+    .login-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 48px; width: 420px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+    .login-logo { width: 72px; height: 72px; background: var(--primary); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 32px; }
+    .login-card h1 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .login-card p { color: var(--text-muted); font-size: 13px; margin-bottom: 32px; }
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input { width: 100%; padding: 12px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 15px; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus { border-color: var(--primary); }
+    .btn-login { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+    .btn-login:hover { background: var(--primary-dark); }
+    .login-error { background: var(--red-light); color: var(--red); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; margin-top: 12px; display: none; }
+
+    /* MAIN LAYOUT */
+    #app-screen { display: none; flex: 1; flex-direction: column; }
+    .top-bar { height: 56px; background: var(--bg-card); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 16px; position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+    .top-bar-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .top-bar-logo span { color: var(--accent); }
+    .top-bar-badge { background: var(--primary); color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+    .top-bar-user { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .user-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px 4px 4px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .user-chip-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+    .btn-logout { background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-muted); padding: 6px 12px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+    .btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+    
+    .layout { display: flex; padding-top: 56px; min-height: calc(100vh - 56px); }
+    
+    /* SIDEBAR */
+    .sidebar { width: 220px; background: var(--bg-sidebar); border-right: 1px solid var(--border); position: fixed; top: 56px; bottom: 0; overflow-y: auto; padding: 16px 0; }
+    .nav-section-label { font-size: 10px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; padding: 16px 16px 8px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; border-left: 3px solid transparent; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+    .nav-item.active { background: rgba(167,59,27,0.15); color: var(--primary-light); border-left-color: var(--primary); }
+    .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+    .nav-badge { margin-left: auto; background: var(--danger); color: white; font-size: 10px; font-weight: 700; border-radius: 10px; padding: 2px 6px; min-width: 18px; text-align: center; }
+    
+    /* CONTENT */
+    .content { margin-left: 220px; flex: 1; padding: 24px; }
+    
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+    
+    /* CARDS & STATS */
+    .page-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .page-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; position: relative; overflow: hidden; }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-color, var(--primary)); }
+    .stat-value { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .stat-icon { position: absolute; top: 16px; right: 16px; font-size: 28px; opacity: 0.15; }
+    
+    /* TABLE */
+    .table-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 24px; }
+    .table-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .table-header h3 { font-size: 15px; font-weight: 600; }
+    .table-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-input { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); padding: 7px 12px; font-size: 13px; outline: none; width: 200px; }
+    .search-input:focus { border-color: var(--primary); }
+    select.filter-select { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); padding: 7px 12px; font-size: 13px; outline: none; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .empty-state { padding: 40px; text-align: center; color: var(--text-muted); font-size: 14px; }
+    
+    /* STATUS BADGES */
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 20px; padding: 3px 10px; }
+    .badge-published { background: rgba(22,163,74,0.2); color: #4ADE80; }
+    .badge-draft { background: rgba(100,116,139,0.2); color: #94A3B8; }
+    .badge-review { background: rgba(217,119,6,0.2); color: #FCD34D; }
+    .badge-approved { background: rgba(22,163,74,0.2); color: #4ADE80; }
+    .badge-archived { background: rgba(100,116,139,0.2); color: #64748B; }
+    .badge-submitted { background: rgba(59,130,246,0.2); color: #93C5FD; }
+    .badge-under_review { background: rgba(217,119,6,0.2); color: #FCD34D; }
+    .badge-in_progress { background: rgba(139,92,246,0.2); color: #C4B5FD; }
+    .badge-resolved { background: rgba(22,163,74,0.2); color: #4ADE80; }
+    .badge-rejected { background: rgba(220,38,38,0.2); color: #FCA5A5; }
+    .badge-benefit_released { background: rgba(231,166,21,0.2); color: #FDE68A; }
+    .badge-critical { background: rgba(220,38,38,0.2); color: #FCA5A5; }
+    .badge-normal { background: rgba(59,130,246,0.2); color: #93C5FD; }
+    .badge-info { background: rgba(100,116,139,0.2); color: #94A3B8; }
+    
+    /* BUTTONS */
+    .btn { padding: 8px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #15803D; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #B91C1C; }
+    .btn-warning { background: var(--warning); color: white; }
+    .btn-warning:hover { background: #B45309; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary-light); }
+    .btn-sm { padding: 5px 10px; font-size: 11px; }
+    
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h3 { font-size: 17px; font-weight: 700; }
+    .modal-close { background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px; }
+    .modal-body { padding: 24px; }
+    .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal .form-group { margin-bottom: 14px; }
+    .modal .form-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .modal .form-group input,
+    .modal .form-group select,
+    .modal .form-group textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); padding: 10px 12px; font-size: 13px; outline: none; font-family: inherit; }
+    .modal .form-group input:focus,
+    .modal .form-group select:focus,
+    .modal .form-group textarea:focus { border-color: var(--primary); }
+    .modal .form-group textarea { resize: vertical; min-height: 80px; }
+    .tags-editor { display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; min-height: 44px; cursor: text; }
+    .tag { background: rgba(167,59,27,0.2); color: var(--primary-light); font-size: 12px; padding: 2px 8px; border-radius: 12px; display: flex; align-items: center; gap: 4px; }
+    .tag-remove { cursor: pointer; opacity: 0.7; }
+    .tag-remove:hover { opacity: 1; }
+    .tags-input { background: none; border: none; outline: none; color: var(--text); font-size: 13px; flex: 1; min-width: 120px; }
+    
+    /* TOAST */
+    #toast { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .toast-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; min-width: 280px; display: flex; align-items: center; gap: 10px; animation: slideIn 0.3s ease; }
+    .toast-success { border-left: 4px solid var(--success); }
+    .toast-error { border-left: 4px solid var(--danger); }
+    .toast-info { border-left: 4px solid var(--blue); }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    
+    /* LOADING */
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    /* MISC */
+    .divider { height: 1px; background: var(--border); margin: 20px 0; }
+    .flex { display: flex; }
+    .flex-center { display: flex; align-items: center; }
+    .gap-2 { gap: 8px; }
+    .text-muted { color: var(--text-muted); }
+    .text-small { font-size: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .alert { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 16px; }
+    .alert-info { background: var(--blue-light); color: var(--blue); }
+    .timeline { list-style: none; }
+    .timeline li { display: flex; gap: 12px; padding-bottom: 16px; position: relative; }
+    .timeline li::before { content: ''; position: absolute; left: 8px; top: 24px; bottom: 0; width: 1px; background: var(--border); }
+    .timeline li:last-child::before { display: none; }
+    .tl-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--primary); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; margin-top: 2px; }
+    .tl-content { flex: 1; }
+    .tl-action { font-size: 13px; font-weight: 600; color: var(--text); }
+    .tl-note { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .tl-time { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">🏛️</div>
+    <h1>VillageOS Admin Panel</h1>
+    <p>ढाकचा ग्राम पंचायत प्रशासन</p>
+    <div class="form-group">
+      <label>मोबाइल नंबर</label>
+      <input type="tel" id="login-mobile" placeholder="9000000001">
+    </div>
+    <div class="form-group">
+      <label>PIN</label>
+      <input type="password" id="login-pin" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()">
+    </div>
+    <button class="btn-login" onclick="adminLogin()">🔐 Admin Login</button>
+    <div class="login-error" id="login-error"></div>
+    <p class="text-small text-muted mt-4">केवल अधिकृत पंचायत अधिकारी ही लॉगिन कर सकते हैं</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-screen">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-logo">
+      🏛️ <span>VillageOS</span> <span class="top-bar-badge">ADMIN</span>
+    </div>
+    <div style="color:var(--text-muted);font-size:12px;">ढाकचा ग्राम पंचायत, पलामू, झारखंड</div>
+    <div class="top-bar-user">
+      <div class="user-chip">
+        <div class="user-chip-avatar" id="user-initials">A</div>
+        <span id="user-name-display">Admin</span>
+      </div>
+      <button class="btn-logout" onclick="adminLogout()">लॉगआउट</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="nav-section-label">मुख्य</div>
+      <div class="nav-item active" onclick="showPage('dashboard')"><span class="nav-icon">📊</span> डैशबोर्ड</div>
+      
+      <div class="nav-section-label">योजनाएं</div>
+      <div class="nav-item" onclick="showPage('schemes')"><span class="nav-icon">📋</span> योजना प्रबंधन</div>
+      <div class="nav-item" onclick="showPage('applications')"><span class="nav-icon">📤</span> आवेदन <span class="nav-badge" id="pending-badge">0</span></div>
+      
+      <div class="nav-section-label">नागरिक सेवाएं</div>
+      <div class="nav-item" onclick="showPage('complaints')"><span class="nav-icon">📣</span> शिकायतें <span class="nav-badge" id="complaints-badge">0</span></div>
+      <div class="nav-item" onclick="showPage('notices')"><span class="nav-icon">📢</span> ग्राम सभा सूचनाएं</div>
+      <div class="nav-item" onclick="showPage('contacts')"><span class="nav-icon">📞</span> संपर्क निर्देशिका</div>
+      
+      <div class="nav-section-label">सिस्टम</div>
+      <div class="nav-item" onclick="showPage('audit')"><span class="nav-icon">📜</span> ऑडिट लॉग</div>
+      <div class="nav-item" onclick="window.open('/', '_blank')"><span class="nav-icon">🌐</span> पोर्टल देखें</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-title">📊 डैशबोर्ड</div>
+        <div class="page-subtitle">VillageOS — रियल-टाइम ग्राम प्रशासन अवलोकन</div>
+        <div class="stats-grid" id="dashboard-stats"></div>
+        <div class="grid-2">
+          <div class="table-card">
+            <div class="table-header"><h3>📈 योजना लोकप्रियता</h3></div>
+            <table><thead><tr><th>योजना</th><th>आवेदन</th></tr></thead>
+            <tbody id="scheme-popularity-table"></tbody></table>
+          </div>
+          <div class="table-card">
+            <div class="table-header"><h3>📣 हाल की शिकायतें</h3></div>
+            <table><thead><tr><th>टिकट</th><th>विषय</th><th>स्थिति</th></tr></thead>
+            <tbody id="recent-complaints-table"></tbody></table>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>📤 हाल के आवेदन</h3></div>
+          <table><thead><tr><th>आवेदन नंबर</th><th>नाम</th><th>योजना</th><th>तिथि</th><th>स्थिति</th><th>कार्य</th></tr></thead>
+          <tbody id="recent-applications-table"></tbody></table>
+        </div>
+      </div>
+
+      <!-- SCHEMES -->
+      <div class="page" id="page-schemes">
+        <div class="page-title">📋 योजना प्रबंधन</div>
+        <div class="page-subtitle">नई योजनाएं जोड़ें, संपादित करें, और प्रकाशित करें</div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>सभी योजनाएं</h3>
+            <div class="table-controls">
+              <input class="search-input" placeholder="🔍 खोजें..." oninput="filterSchemes(this.value)">
+              <select class="filter-select" onchange="filterSchemesByStatus(this.value)">
+                <option value="">सभी स्थिति</option>
+                <option value="published">प्रकाशित</option>
+                <option value="draft">Draft</option>
+                <option value="archived">Archive</option>
+              </select>
+              <button class="btn btn-primary" onclick="openSchemeModal()">➕ नई योजना</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>नाम</th><th>श्रेणी</th><th>विभाग</th><th>स्थिति</th><th>प्रकाशित</th><th>कार्य</th></tr></thead>
+            <tbody id="schemes-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- APPLICATIONS -->
+      <div class="page" id="page-applications">
+        <div class="page-title">📤 आवेदन प्रबंधन</div>
+        <div class="page-subtitle">नागरिकों के योजना आवेदनों की स्थिति प्रबंधित करें</div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>सभी आवेदन</h3>
+            <div class="table-controls">
+              <select class="filter-select" onchange="loadApplications(this.value)">
+                <option value="">सभी</option>
+                <option value="submitted">जमा हुए</option>
+                <option value="under_verification">सत्यापन में</option>
+                <option value="approved">स्वीकृत</option>
+                <option value="rejected">अस्वीकृत</option>
+                <option value="benefit_released">लाभ जारी</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>आवेदन नंबर</th><th>नाम</th><th>मोबाइल</th><th>योजना</th><th>तिथि</th><th>स्थिति</th><th>कार्य</th></tr></thead>
+            <tbody id="applications-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COMPLAINTS -->
+      <div class="page" id="page-complaints">
+        <div class="page-title">📣 शिकायत प्रबंधन</div>
+        <div class="page-subtitle">नागरिकों की शिकायतें ट्रैक करें और हल करें</div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>सभी शिकायतें</h3>
+            <div class="table-controls">
+              <select class="filter-select" onchange="loadComplaints()">
+                <option value="">सभी</option>
+                <option value="submitted">नई</option>
+                <option value="in_progress">प्रगति में</option>
+                <option value="resolved">हल हुई</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>टिकट ID</th><th>नाम</th><th>मोबाइल</th><th>विषय</th><th>श्रेणी</th><th>तिथि</th><th>स्थिति</th><th>कार्य</th></tr></thead>
+            <tbody id="complaints-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NOTICES -->
+      <div class="page" id="page-notices">
+        <div class="page-title">📢 ग्राम सभा सूचनाएं</div>
+        <div class="page-subtitle">सूचनाएं बनाएं और प्रकाशित करें</div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>सभी सूचनाएं</h3>
+            <button class="btn btn-primary" onclick="openNoticeModal()">➕ नई सूचना</button>
+          </div>
+          <table>
+            <thead><tr><th>शीर्षक</th><th>महत्व</th><th>तिथि</th><th>स्थिति</th><th>कार्य</th></tr></thead>
+            <tbody id="notices-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONTACTS -->
+      <div class="page" id="page-contacts">
+        <div class="page-title">📞 संपर्क निर्देशिका</div>
+        <div class="page-subtitle">पंचायत संपर्क सूची प्रबंधित करें</div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>सभी संपर्क</h3>
+            <button class="btn btn-primary" onclick="openContactModal()">➕ नया संपर्क</button>
+          </div>
+          <table>
+            <thead><tr><th>नाम</th><th>पद</th><th>विभाग</th><th>फोन</th><th>श्रेणी</th><th>कार्य</th></tr></thead>
+            <tbody id="contacts-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AUDIT -->
+      <div class="page" id="page-audit">
+        <div class="page-title">📜 ऑडिट लॉग</div>
+        <div class="page-subtitle">सभी प्रशासनिक गतिविधियों का रिकॉर्ड</div>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>तिथि/समय</th><th>उपयोगकर्ता</th><th>कार्य</th><th>प्रकार</th><th>विवरण</th></tr></thead>
+            <tbody id="audit-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /layout -->
+</div><!-- /app-screen -->
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- SCHEME MODAL -->
+<div class="modal-overlay" id="scheme-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="scheme-modal-title">नई योजना जोड़ें</h3>
+      <button class="modal-close" onclick="closeModal('scheme-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="scheme-edit-id">
+      <div class="form-row">
+        <div class="form-group"><label>योजना का नाम (हिंदी) *</label><input id="s-name" placeholder="PM-KISAN"></div>
+        <div class="form-group"><label>Name (English)</label><input id="s-name-en" placeholder="PM-KISAN"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>श्रेणी *</label>
+          <select id="s-category">
+            <option value="">श्रेणी चुनें</option>
+            <option value="agriculture">🌾 कृषि</option>
+            <option value="housing">🏠 आवास</option>
+            <option value="health">🏥 स्वास्थ्य</option>
+            <option value="employment">💼 रोजगार</option>
+            <option value="pension">👴 पेंशन</option>
+            <option value="women">👩 महिला</option>
+            <option value="education">📚 शिक्षा</option>
+            <option value="water">💧 जल</option>
+            <option value="sanitation">🚽 स्वच्छता</option>
+          </select>
+        </div>
+        <div class="form-group"><label>विभाग</label><input id="s-department" placeholder="कृषि मंत्रालय"></div>
+      </div>
+      <div class="form-group"><label>विवरण (हिंदी) *</label><textarea id="s-description" rows="3" placeholder="योजना का संक्षिप्त विवरण..."></textarea></div>
+      <div class="form-group"><label>आधिकारिक वेबसाइट</label><input id="s-url" placeholder="https://pmkisan.gov.in"></div>
+      <div class="form-row">
+        <div class="form-group"><label>हेल्पलाइन नंबर</label><input id="s-helpline" placeholder="1800-115526"></div>
+        <div class="form-group" style="display:flex;align-items:center;gap:8px;padding-top:20px;">
+          <input type="checkbox" id="s-jharkhand" style="width:16px;height:16px;">
+          <label style="text-transform:none;font-size:13px;cursor:pointer;" for="s-jharkhand">झारखंड विशेष योजना</label>
+        </div>
+      </div>
+      <div class="form-group"><label>लाभ (प्रत्येक पंक्ति में एक)</label><textarea id="s-benefits" rows="3" placeholder="₹6,000/वर्ष — तीन किस्तों में&#10;DBT — सीधे बैंक खाते में"></textarea></div>
+      <div class="form-group"><label>आवश्यक दस्तावेज़ (प्रत्येक पंक्ति में एक)</label><textarea id="s-documents" rows="3" placeholder="आधार कार्ड&#10;बैंक पासबुक&#10;जमीन के कागज़"></textarea></div>
+      <div class="form-group"><label>आवेदन प्रक्रिया (प्रत्येक पंक्ति में एक चरण)</label><textarea id="s-process" rows="4" placeholder="CSC केंद्र जाएं&#10;दस्तावेज़ जमा करें&#10;पंजीकरण करवाएं&#10;सत्यापन प्रतीक्षा करें"></textarea></div>
+      <div class="form-group"><label>पात्रता नियम (JSON — उन्नत)</label><textarea id="s-eligibility" rows="3" placeholder='{"farmer": true, "is_bpl": true}'></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('scheme-modal')">रद्द करें</button>
+      <button class="btn btn-warning" onclick="saveScheme('draft')">📝 Draft सहेजें</button>
+      <button class="btn btn-primary" onclick="saveScheme('published')">🚀 प्रकाशित करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS UPDATE MODAL -->
+<div class="modal-overlay" id="status-modal">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-header">
+      <h3 id="status-modal-title">स्थिति अपडेट करें</h3>
+      <button class="modal-close" onclick="closeModal('status-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="status-record-id">
+      <input type="hidden" id="status-record-type">
+      <div class="form-group"><label>नई स्थिति</label>
+        <select id="new-status"></select>
+      </div>
+      <div class="form-group" id="officer-field" style="display:none"><label>अधिकारी (Assign To)</label><input id="assigned-officer" placeholder="अधिकारी का नाम"></div>
+      <div class="form-group"><label>नोट / टिप्पणी</label><textarea id="status-notes" rows="3" placeholder="अतिरिक्त जानकारी..."></textarea></div>
+      <div class="form-group" id="rejection-field" style="display:none"><label>अस्वीकृति कारण</label><textarea id="rejection-reason" rows="2" placeholder="क्यों अस्वीकृत किया?"></textarea></div>
+      <div class="form-group" id="benefit-field" style="display:none"><label>लाभ राशि</label><input id="benefit-amount" placeholder="₹6,000"></div>
+      <div id="complaint-timeline-view" style="display:none">
+        <div class="divider"></div>
+        <h4 style="font-size:13px;margin-bottom:12px;color:var(--text-muted);">📋 शिकायत इतिहास</h4>
+        <ul class="timeline" id="complaint-timeline-list"></ul>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('status-modal')">रद्द</button>
+      <button class="btn btn-primary" onclick="submitStatusUpdate()">✅ अपडेट करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICE MODAL -->
+<div class="modal-overlay" id="notice-modal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header">
+      <h3>नई सूचना जोड़ें</h3>
+      <button class="modal-close" onclick="closeModal('notice-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>शीर्षक *</label><input id="n-title" placeholder="ग्राम सभा की विशेष सूचना"></div>
+      <div class="form-group"><label>सामग्री *</label><textarea id="n-content" rows="5" placeholder="सूचना का पूरा विवरण..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>महत्व</label>
+          <select id="n-urgency">
+            <option value="critical">🔴 अति महत्वपूर्ण</option>
+            <option value="normal" selected>🔵 सामान्य</option>
+            <option value="info">⚪ जानकारी</option>
+          </select>
+        </div>
+        <div class="form-group"><label>तिथि</label><input type="date" id="n-date"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('notice-modal')">रद्द</button>
+      <button class="btn btn-warning" onclick="saveNotice(false)">📝 Draft</button>
+      <button class="btn btn-primary" onclick="saveNotice(true)">📢 प्रकाशित करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contact-modal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header">
+      <h3>नया संपर्क जोड़ें</h3>
+      <button class="modal-close" onclick="closeModal('contact-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>नाम *</label><input id="c-name" placeholder="राम कुमार"></div>
+        <div class="form-group"><label>पद *</label><input id="c-designation" placeholder="मुखिया"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>विभाग *</label><input id="c-department" placeholder="ग्राम पंचायत"></div>
+        <div class="form-group"><label>फोन</label><input id="c-phone" placeholder="9876543210"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>श्रेणी</label>
+          <select id="c-category">
+            <option value="panchayat">पंचायत</option>
+            <option value="csc">CSC</option>
+            <option value="health">स्वास्थ्य</option>
+            <option value="anganwadi">आंगनवाड़ी</option>
+            <option value="govt">सरकारी</option>
+            <option value="emergency">आपातकाल</option>
+          </select>
+        </div>
+        <div class="form-group"><label>आपातकाल नंबर</label><input id="c-emergency" placeholder="100, 108..."></div>
+      </div>
+      <div class="form-group" style="display:flex;gap:8px;align-items:center;">
+        <input type="checkbox" id="c-is-emergency" style="width:16px;height:16px;">
+        <label for="c-is-emergency" style="font-size:13px;cursor:pointer;">आपातकाल संपर्क चिह्नित करें</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('contact-modal')">रद्द</button>
+      <button class="btn btn-primary" onclick="saveContact()">✅ जोड़ें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '';
+let authToken = localStorage.getItem('admin_token');
+let currentUser = JSON.parse(localStorage.getItem('admin_user') || 'null');
+let allSchemes = [], allApplications = [], allComplaints = [];
+
+// ─── AUTH ───
+async function adminLogin() {
+  const mobile = document.getElementById('login-mobile').value.trim();
+  const pin = document.getElementById('login-pin').value.trim();
+  if (!mobile || !pin) { showLoginError('मोबाइल और PIN दर्ज करें'); return; }
+  try {
+    const res = await fetch(`${API}/api/auth/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({mobile,pin}) });
+    const data = await res.json();
+    if (!res.ok) { showLoginError(data.error); return; }
+    const adminRoles = ['super_admin','panchayat_admin','csc_operator'];
+    if (!adminRoles.includes(data.user.role)) { showLoginError('यह खाता Admin Panel के लिए अधिकृत नहीं है'); return; }
+    authToken = data.token;
+    currentUser = data.user;
+    localStorage.setItem('admin_token', authToken);
+    localStorage.setItem('admin_user', JSON.stringify(currentUser));
+    showAdminPanel();
+  } catch (e) { showLoginError('Server से connect नहीं हो पाया'); }
+}
+
+function showLoginError(msg) {
+  const el = document.getElementById('login-error');
+  el.textContent = msg; el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 4000);
+}
+
+function showAdminPanel() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display = 'flex';
+  document.getElementById('user-name-display').textContent = currentUser.name;
+  document.getElementById('user-initials').textContent = currentUser.name.charAt(0).toUpperCase();
+  loadDashboard(); loadSchemes(); loadApplications(); loadComplaints(); loadNotices(); loadContacts();
+}
+
+function adminLogout() {
+  localStorage.removeItem('admin_token'); localStorage.removeItem('admin_user');
+  location.reload();
+}
+
+// Check if already logged in
+if (authToken && currentUser) {
+  const adminRoles = ['super_admin','panchayat_admin','csc_operator'];
+  if (adminRoles.includes(currentUser.role)) showAdminPanel();
+}
+
+async function apiCall(url, opts={}) {
+  const res = await fetch(url, { ...opts, headers: { 'Content-Type':'application/json', 'Authorization':`Bearer ${authToken}`, ...(opts.headers||{}) } });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Server error');
+  return data;
+}
+
+// ─── NAVIGATION ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name==='audit') loadAuditLog();
+}
+
+// ─── DASHBOARD ───
+async function loadDashboard() {
+  try {
+    const data = await apiCall('/api/admin/dashboard');
+    const s = data.stats;
+    const colors = { '--accent-color': 'var(--primary)' };
+    document.getElementById('dashboard-stats').innerHTML = `
+      <div class="stat-card" style="--accent-color:var(--green)"><div class="stat-icon">👥</div><div class="stat-value">${s.total_citizens}</div><div class="stat-label">कुल नागरिक</div></div>
+      <div class="stat-card" style="--accent-color:var(--accent)"><div class="stat-icon">📋</div><div class="stat-value">${s.total_schemes}</div><div class="stat-label">प्रकाशित योजनाएं</div></div>
+      <div class="stat-card" style="--accent-color:var(--blue)"><div class="stat-icon">📤</div><div class="stat-value">${s.total_applications}</div><div class="stat-label">कुल आवेदन</div></div>
+      <div class="stat-card" style="--accent-color:var(--orange)"><div class="stat-icon">⏳</div><div class="stat-value">${s.pending_applications}</div><div class="stat-label">लंबित आवेदन</div></div>
+      <div class="stat-card" style="--accent-color:var(--red)"><div class="stat-icon">📣</div><div class="stat-value">${s.open_complaints}</div><div class="stat-label">खुली शिकायतें</div></div>
+      <div class="stat-card" style="--accent-color:var(--green)"><div class="stat-icon">✅</div><div class="stat-value">${s.resolved_complaints}</div><div class="stat-label">हल शिकायतें</div></div>
+    `;
+    document.getElementById('pending-badge').textContent = s.pending_applications;
+    document.getElementById('complaints-badge').textContent = s.open_complaints;
+
+    document.getElementById('scheme-popularity-table').innerHTML = data.scheme_popularity.length ?
+      data.scheme_popularity.map(r => `<tr><td>${r.name}</td><td><b>${r.applications}</b></td></tr>`).join('') :
+      '<tr><td colspan="2" class="empty-state">कोई आवेदन नहीं</td></tr>';
+
+    document.getElementById('recent-complaints-table').innerHTML = data.recent_complaints.slice(0,5).length ?
+      data.recent_complaints.slice(0,5).map(c => `<tr><td style="font-size:11px;color:var(--accent)">${c.ticket_id}</td><td>${c.title.substring(0,30)}...</td><td><span class="badge badge-${c.status}">${statusHindi(c.status)}</span></td></tr>`).join('') :
+      '<tr><td colspan="3" class="empty-state">कोई शिकायत नहीं</td></tr>';
+
+    document.getElementById('recent-applications-table').innerHTML = data.recent_applications.length ?
+      data.recent_applications.map(a => `<tr>
+        <td style="font-family:monospace;font-size:12px;color:var(--accent)">${a.application_number}</td>
+        <td>${a.citizen_name}</td><td>${a.scheme_name}</td>
+        <td style="font-size:11px;color:var(--text-muted)">${a.submitted_at?.substring(0,10)}</td>
+        <td><span class="badge badge-${a.status}">${statusHindi(a.status)}</span></td>
+        <td><button class="btn btn-sm btn-outline" onclick="openStatusModal('application','${a.id}','${a.status}')">✏️</button></td>
+      </tr>`).join('') :
+      '<tr><td colspan="6" class="empty-state">कोई आवेदन नहीं</td></tr>';
+  } catch (e) { console.error('Dashboard error:', e); }
+}
+
+// ─── SCHEMES ───
+async function loadSchemes() {
+  try {
+    allSchemes = await apiCall('/api/schemes?status=published');
+    const drafts = await apiCall('/api/schemes?status=draft').catch(() => []);
+    allSchemes = [...allSchemes, ...drafts];
+    renderSchemes(allSchemes);
+  } catch (e) { console.error(e); }
+}
+
+function renderSchemes(schemes) {
+  const categoryMap = { agriculture:'🌾 कृषि', housing:'🏠 आवास', health:'🏥 स्वास्थ्य', employment:'💼 रोजगार', pension:'👴 पेंशन', women:'👩 महिला', education:'📚 शिक्षा', water:'💧 जल', sanitation:'🚽 स्वच्छता' };
+  document.getElementById('schemes-table').innerHTML = schemes.length ?
+    schemes.map(s => `<tr>
+      <td><b>${s.name}</b>${s.is_jharkhand_specific ? ' <span style="font-size:10px;color:var(--accent);background:rgba(231,166,21,0.1);padding:1px 6px;border-radius:8px;">JH</span>' : ''}</td>
+      <td>${categoryMap[s.category] || s.category}</td>
+      <td style="font-size:12px;color:var(--text-muted)">${s.department || '—'}</td>
+      <td><span class="badge badge-${s.status}">${statusHindi(s.status)}</span></td>
+      <td style="font-size:11px;color:var(--text-muted)">${s.published_at?.substring(0,10) || '—'}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-outline" onclick="editScheme('${s.id}')">✏️ संपादन</button>
+        ${s.status === 'draft' ? `<button class="btn btn-sm btn-success" onclick="changeSchemeStatus('${s.id}','published')">🚀 प्रकाशित</button>` : ''}
+        ${s.status === 'published' ? `<button class="btn btn-sm btn-warning" onclick="changeSchemeStatus('${s.id}','archived')">📦 Archive</button>` : ''}
+        ${s.status === 'archived' ? `<button class="btn btn-sm btn-success" onclick="changeSchemeStatus('${s.id}','published')">🔄 Restore</button>` : ''}
+      </td>
+    </tr>`).join('') : '<tr><td colspan="6" class="empty-state">कोई योजना नहीं</td></tr>';
+}
+
+function filterSchemes(q) { renderSchemes(allSchemes.filter(s => s.name.toLowerCase().includes(q.toLowerCase()))); }
+function filterSchemesByStatus(st) { renderSchemes(st ? allSchemes.filter(s => s.status === st) : allSchemes); }
+
+function openSchemeModal(id) {
+  document.getElementById('scheme-modal-title').textContent = id ? 'योजना संपादित करें' : 'नई योजना जोड़ें';
+  document.getElementById('scheme-edit-id').value = '';
+  ['s-name','s-name-en','s-category','s-department','s-description','s-url','s-helpline','s-benefits','s-documents','s-process','s-eligibility'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('s-jharkhand').checked = false;
+  document.getElementById('scheme-modal').classList.add('open');
+}
+
+async function editScheme(id) {
+  try {
+    const s = await apiCall(`/api/schemes/${id}`);
+    document.getElementById('scheme-modal-title').textContent = 'योजना संपादित करें';
+    document.getElementById('scheme-edit-id').value = s.id;
+    document.getElementById('s-name').value = s.name || '';
+    document.getElementById('s-name-en').value = s.name_en || '';
+    document.getElementById('s-category').value = s.category || '';
+    document.getElementById('s-department').value = s.department || '';
+    document.getElementById('s-description').value = s.description || '';
+    document.getElementById('s-url').value = s.official_url || '';
+    document.getElementById('s-helpline').value = s.official_helpline || '';
+    document.getElementById('s-jharkhand').checked = !!s.is_jharkhand_specific;
+    document.getElementById('s-benefits').value = (s.benefits || []).map(b => `${b.amount} — ${b.detail}`).join('\n');
+    document.getElementById('s-documents').value = (s.documents || []).join('\n');
+    document.getElementById('s-process').value = (s.application_process || []).map(p => p.title+': '+p.detail).join('\n');
+    document.getElementById('s-eligibility').value = JSON.stringify(s.eligibility_rules || {}, null, 2);
+    document.getElementById('scheme-modal').classList.add('open');
+  } catch (e) { showToast('लोड नहीं हो पाया: '+e.message, 'error'); }
+}
+
+async function saveScheme(targetStatus) {
+  const id = document.getElementById('scheme-edit-id').value;
+  const name = document.getElementById('s-name').value.trim();
+  const category = document.getElementById('s-category').value;
+  const description = document.getElementById('s-description').value.trim();
+  if (!name || !category || !description) { showToast('नाम, श्रेणी और विवरण जरूरी है', 'error'); return; }
+  const benefitsRaw = document.getElementById('s-benefits').value.split('\n').filter(Boolean);
+  const benefits = benefitsRaw.map(b => { const [amount,...rest] = b.split('—'); return {amount:(amount||b).trim(), detail:rest.join('—').trim()||''}; });
+  const documents = document.getElementById('s-documents').value.split('\n').filter(Boolean).map(d=>d.trim());
+  const processRaw = document.getElementById('s-process').value.split('\n').filter(Boolean);
+  const application_process = processRaw.map((p,i) => { const [title,...rest] = p.split(':'); return {step:i+1,title:(title||p).trim(),detail:rest.join(':').trim()||''}; });
+  let eligibility_rules = {};
+  try { eligibility_rules = JSON.parse(document.getElementById('s-eligibility').value || '{}'); } catch {}
+  const payload = { name, name_en: document.getElementById('s-name-en').value, category, description, benefits, eligibility_rules, documents, application_process, official_url: document.getElementById('s-url').value, official_helpline: document.getElementById('s-helpline').value, department: document.getElementById('s-department').value, is_jharkhand_specific: document.getElementById('s-jharkhand').checked, faqs: [] };
+  try {
+    if (id) {
+      await apiCall(`/api/schemes/${id}`, { method:'PATCH', body: JSON.stringify(payload) });
+      if (targetStatus !== 'draft') await apiCall(`/api/schemes/${id}/status`, { method:'PATCH', body: JSON.stringify({status:targetStatus}) });
+    } else {
+      const res = await apiCall('/api/schemes', { method:'POST', body: JSON.stringify(payload) });
+      if (targetStatus !== 'draft') await apiCall(`/api/schemes/${res.id}/status`, { method:'PATCH', body: JSON.stringify({status:targetStatus}) });
+    }
+    showToast('योजना सफलतापूर्वक सहेजी गई ✅', 'success');
+    closeModal('scheme-modal'); loadSchemes(); loadDashboard();
+  } catch (e) { showToast('Error: '+e.message, 'error'); }
+}
+
+async function changeSchemeStatus(id, status) {
+  try {
+    await apiCall(`/api/schemes/${id}/status`, { method:'PATCH', body: JSON.stringify({status}) });
+    showToast(`योजना की स्थिति "${statusHindi(status)}" हो गई`, 'success');
+    loadSchemes(); loadDashboard();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+// ─── APPLICATIONS ───
+async function loadApplications(status='') {
+  try {
+    const url = status ? `/api/admin/applications?status=${status}` : '/api/admin/applications';
+    allApplications = await apiCall(url);
+    document.getElementById('applications-table').innerHTML = allApplications.length ?
+      allApplications.map(a => `<tr>
+        <td style="font-family:monospace;font-size:12px;color:var(--accent)">${a.application_number}</td>
+        <td>${a.citizen_name}</td><td>${a.citizen_mobile}</td>
+        <td style="font-size:12px">${a.scheme_name}</td>
+        <td style="font-size:11px;color:var(--text-muted)">${a.submitted_at?.substring(0,10)}</td>
+        <td><span class="badge badge-${a.status}">${statusHindi(a.status)}</span></td>
+        <td><button class="btn btn-sm btn-outline" onclick="openStatusModal('application','${a.id}','${a.status}')">✏️ अपडेट</button></td>
+      </tr>`).join('') : '<tr><td colspan="7" class="empty-state">कोई आवेदन नहीं</td></tr>';
+  } catch (e) { console.error(e); }
+}
+
+// ─── COMPLAINTS ───
+async function loadComplaints() {
+  try {
+    allComplaints = await apiCall('/api/complaints');
+    document.getElementById('complaints-table').innerHTML = allComplaints.length ?
+      allComplaints.map(c => `<tr>
+        <td style="font-family:monospace;font-size:11px;color:var(--accent)">${c.ticket_id}</td>
+        <td>${c.citizen_name}</td><td>${c.citizen_mobile}</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.title}</td>
+        <td style="font-size:12px;color:var(--text-muted)">${c.category}</td>
+        <td style="font-size:11px;color:var(--text-muted)">${c.created_at?.substring(0,10)}</td>
+        <td><span class="badge badge-${c.status}">${statusHindi(c.status)}</span></td>
+        <td><button class="btn btn-sm btn-outline" onclick="openStatusModal('complaint','${c.id}','${c.status}','${c.ticket_id}')">✏️ अपडेट</button></td>
+      </tr>`).join('') : '<tr><td colspan="8" class="empty-state">कोई शिकायत नहीं</td></tr>';
+  } catch (e) { console.error(e); }
+}
+
+// ─── STATUS MODAL ───
+async function openStatusModal(type, id, currentStatus, ticketId) {
+  document.getElementById('status-record-id').value = id;
+  document.getElementById('status-record-type').value = type;
+  document.getElementById('status-modal-title').textContent = type === 'complaint' ? `शिकायत स्थिति अपडेट — ${ticketId||''}` : 'आवेदन स्थिति अपडेट';
+  const statusOptions = type === 'complaint'
+    ? [['submitted','जमा हुआ'],['under_review','समीक्षाधीन'],['assigned','सौंपा गया'],['in_progress','प्रगति में'],['resolved','हल हुआ'],['closed','बंद'],['escalated','एस्केलेट']]
+    : [['submitted','जमा हुआ'],['under_verification','सत्यापन जारी'],['approved','स्वीकृत'],['rejected','अस्वीकृत'],['benefit_released','लाभ जारी'],['closed','बंद']];
+  document.getElementById('new-status').innerHTML = statusOptions.map(([v,l]) => `<option value="${v}" ${v===currentStatus?'selected':''}>${l}</option>`).join('');
+  document.getElementById('status-notes').value = '';
+  document.getElementById('rejection-reason').value = '';
+  document.getElementById('benefit-amount').value = '';
+  document.getElementById('officer-field').style.display = type === 'complaint' ? 'block' : 'none';
+  document.getElementById('rejection-field').style.display = 'none';
+  document.getElementById('benefit-field').style.display = 'none';
+  const newStatusEl = document.getElementById('new-status');
+  newStatusEl.onchange = () => {
+    document.getElementById('rejection-field').style.display = newStatusEl.value === 'rejected' ? 'block' : 'none';
+    document.getElementById('benefit-field').style.display = newStatusEl.value === 'benefit_released' ? 'block' : 'none';
+  };
+  // Load complaint timeline
+  if (type === 'complaint') {
+    try {
+      const complaint = await apiCall(`/api/complaints/track/${ticketId}`);
+      const tl = document.getElementById('complaint-timeline-list');
+      tl.innerHTML = complaint.timeline.map(t => `<li>
+        <div class="tl-dot">✓</div>
+        <div class="tl-content">
+          <div class="tl-action">${statusHindi(t.action)}</div>
+          <div class="tl-note">${t.note || ''} ${t.actor ? '— '+t.actor : ''}</div>
+          <div class="tl-time">${t.created_at?.substring(0,16)}</div>
+        </div>
+      </li>`).join('');
+      document.getElementById('complaint-timeline-view').style.display = 'block';
+    } catch {}
+  } else {
+    document.getElementById('complaint-timeline-view').style.display = 'none';
+  }
+  document.getElementById('status-modal').classList.add('open');
+}
+
+async function submitStatusUpdate() {
+  const id = document.getElementById('status-record-id').value;
+  const type = document.getElementById('status-record-type').value;
+  const status = document.getElementById('new-status').value;
+  const notes = document.getElementById('status-notes').value;
+  const rejection_reason = document.getElementById('rejection-reason').value;
+  const benefit_amount = document.getElementById('benefit-amount').value;
+  const assigned_to = document.getElementById('assigned-officer').value;
+  const url = type === 'complaint' ? `/api/complaints/${id}/status` : `/api/applications/${id}/status`;
+  try {
+    await apiCall(url, { method:'PATCH', body: JSON.stringify({status, notes, rejection_reason, benefit_amount, assigned_to}) });
+    showToast('स्थिति सफलतापूर्वक अपडेट हुई ✅', 'success');
+    closeModal('status-modal');
+    if (type==='complaint') { loadComplaints(); } else { loadApplications(); }
+    loadDashboard();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+// ─── NOTICES ───
+async function loadNotices() {
+  try {
+    const notices = await apiCall('/api/notices?all=1');
+    document.getElementById('notices-table').innerHTML = notices.length ?
+      notices.map(n => `<tr>
+        <td><b>${n.title}</b></td>
+        <td><span class="badge badge-${n.urgency}">${n.urgency==='critical'?'🔴 अति महत्वपूर्ण':n.urgency==='normal'?'🔵 सामान्य':'⚪ जानकारी'}</span></td>
+        <td style="font-size:12px;color:var(--text-muted)">${n.notice_date||'—'}</td>
+        <td><span class="badge badge-${n.status}">${statusHindi(n.status)}</span></td>
+        <td style="display:flex;gap:6px;">
+          ${n.status !== 'published' ? `<button class="btn btn-sm btn-success" onclick="publishNotice('${n.id}',true)">📢 प्रकाशित</button>` : `<button class="btn btn-sm btn-warning" onclick="publishNotice('${n.id}',false)">📝 Unpublish</button>`}
+          <button class="btn btn-sm btn-danger" onclick="deleteNotice('${n.id}')">🗑️</button>
+        </td>
+      </tr>`).join('') : '<tr><td colspan="5" class="empty-state">कोई सूचना नहीं</td></tr>';
+  } catch (e) { console.error(e); }
+}
+
+function openNoticeModal() { document.getElementById('n-title').value=''; document.getElementById('n-content').value=''; document.getElementById('notice-modal').classList.add('open'); }
+async function saveNotice(publish) {
+  const title = document.getElementById('n-title').value.trim();
+  const content = document.getElementById('n-content').value.trim();
+  if (!title || !content) { showToast('शीर्षक और सामग्री जरूरी है', 'error'); return; }
+  try {
+    const res = await apiCall('/api/notices', { method:'POST', body: JSON.stringify({ title, content, urgency: document.getElementById('n-urgency').value, notice_date: document.getElementById('n-date').value }) });
+    if (publish) await apiCall(`/api/notices/${res.id}/publish`, { method:'PATCH', body: JSON.stringify({publish:true}) });
+    showToast(`सूचना ${publish?'प्रकाशित':'Draft में'} सहेजी गई ✅`, 'success');
+    closeModal('notice-modal'); loadNotices();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+async function publishNotice(id, publish) {
+  try { await apiCall(`/api/notices/${id}/publish`, { method:'PATCH', body: JSON.stringify({publish}) }); loadNotices(); }
+  catch (e) { showToast(e.message, 'error'); }
+}
+async function deleteNotice(id) {
+  if (!confirm('सूचना हटाएं?')) return;
+  try { await apiCall(`/api/notices/${id}`, { method:'DELETE' }); loadNotices(); }
+  catch (e) { showToast(e.message, 'error'); }
+}
+
+// ─── CONTACTS ───
+async function loadContacts() {
+  try {
+    const contacts = await apiCall('/api/contacts');
+    document.getElementById('contacts-table').innerHTML = contacts.length ?
+      contacts.map(c => `<tr>
+        <td><b>${c.name}</b>${c.is_emergency ? ' 🚨' : ''}</td>
+        <td>${c.designation}</td><td>${c.department}</td>
+        <td>${c.phone || '—'}</td>
+        <td style="font-size:12px;color:var(--text-muted)">${c.category}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteContact('${c.id}')">🗑️</button></td>
+      </tr>`).join('') : '<tr><td colspan="6" class="empty-state">कोई संपर्क नहीं</td></tr>';
+  } catch (e) { console.error(e); }
+}
+
+function openContactModal() { document.getElementById('contact-modal').classList.add('open'); }
+async function saveContact() {
+  const name = document.getElementById('c-name').value.trim();
+  const designation = document.getElementById('c-designation').value.trim();
+  const department = document.getElementById('c-department').value.trim();
+  if (!name || !designation || !department) { showToast('नाम, पद और विभाग जरूरी है', 'error'); return; }
+  try {
+    await apiCall('/api/contacts', { method:'POST', body: JSON.stringify({ name, designation, department, phone: document.getElementById('c-phone').value, category: document.getElementById('c-category').value, is_emergency: document.getElementById('c-is-emergency').checked, emergency_number: document.getElementById('c-emergency').value }) });
+    showToast('संपर्क जोड़ा गया ✅', 'success');
+    closeModal('contact-modal'); loadContacts();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+async function deleteContact(id) {
+  if (!confirm('संपर्क हटाएं?')) return;
+  try { await apiCall(`/api/contacts/${id}`, { method:'DELETE' }); loadContacts(); }
+  catch (e) { showToast(e.message, 'error'); }
+}
+
+// ─── AUDIT LOG ───
+async function loadAuditLog() {
+  try {
+    const logs = await apiCall('/api/admin/audit-log');
+    document.getElementById('audit-table').innerHTML = logs.length ?
+      logs.map(l => `<tr>
+        <td style="font-size:11px;color:var(--text-muted)">${l.created_at?.substring(0,16)}</td>
+        <td>${l.user_name||'System'}</td>
+        <td><code style="font-size:11px;background:rgba(255,255,255,0.05);padding:2px 6px;border-radius:4px;">${l.action}</code></td>
+        <td style="font-size:12px;color:var(--text-muted)">${l.resource_type||'—'}</td>
+        <td style="font-size:12px;color:var(--text-muted)">${l.details||'—'}</td>
+      </tr>`).join('') : '<tr><td colspan="5" class="empty-state">कोई लॉग नहीं</td></tr>';
+  } catch (e) { console.error(e); }
+}
+
+// ─── UTILITIES ───
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function statusHindi(s) {
+  const m = { draft:'Draft', published:'प्रकाशित', archived:'Archive', submitted:'जमा हुआ', under_review:'समीक्षाधीन', assigned:'सौंपा गया', in_progress:'प्रगति में', under_verification:'सत्यापन जारी', approved:'स्वीकृत', rejected:'अस्वीकृत', benefit_released:'लाभ जारी', resolved:'हल हुआ', closed:'बंद', escalated:'एस्केलेट', review:'समीक्षा में', critical:'अति महत्वपूर्ण', normal:'सामान्य', info:'जानकारी' };
+  return m[s] || s;
+}
+function showToast(msg, type='info') {
+  const toast = document.getElementById('toast');
+  const el = document.createElement('div');
+  el.className = `toast-item toast-${type}`;
+  el.innerHTML = `${type==='success'?'✅':type==='error'?'❌':'ℹ️'} ${msg}`;
+  toast.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

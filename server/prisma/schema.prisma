@@ -1,0 +1,186 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:../villageos.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                 String    @id @default(uuid())
+  name               String
+  mobile             String    @unique
+  email              String?
+  pin_hash           String
+  role               String    @default("citizen")
+  ward               String?
+  village            String    @default("ढाकचा")
+  district           String    @default("पलामू")
+  state              String    @default("झारखंड")
+  aadhaar_last4      String?
+  dob                String?
+  gender             String?
+  occupation         String?
+  annual_income      Int       @default(0)
+  education          String?
+  caste_category     String?
+  is_bpl             Boolean   @default(false)
+  ration_card_type   String?
+  land_owned_acres   Float     @default(0.0)
+  is_farmer          Boolean   @default(false)
+  is_disabled        Boolean   @default(false)
+  is_widow           Boolean   @default(false)
+  is_senior          Boolean   @default(false)
+  family_size        Int       @default(4)
+  housing_type       String    @default("kuccha")
+  is_shg_member      Boolean   @default(false)
+  is_pregnant        Boolean   @default(false)
+  student_status     String?
+  profile_complete   Boolean   @default(false)
+  verified           Boolean   @default(false)
+  created_at         DateTime  @default(now())
+  last_login         DateTime?
+}
+
+model Scheme {
+  id                     String    @id
+  name                   String
+  name_en                String?
+  category               String
+  description            String
+  benefits               String    // JSON array of objects
+  eligibility_rules      String    // JSON object
+  documents              String    // JSON array of strings
+  application_process    String    // JSON array of steps
+  official_url           String?
+  official_helpline      String?
+  department             String?
+  state_applicability    String    @default("all")
+  is_jharkhand_specific  Boolean   @default(false)
+  status                 String    @default("draft")
+  faqs                   String    @default("[]") // JSON array
+  created_by             String?
+  published_at           DateTime?
+  created_at             DateTime  @default(now())
+  updated_at             DateTime  @updatedAt
+}
+
+model SchemeApplication {
+  id                  String    @id @default(uuid())
+  user_id             String?
+  scheme_id           String
+  application_number  String    @unique
+  citizen_name        String?
+  citizen_mobile      String?
+  status              String    @default("submitted")
+  submitted_at        DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+  notes               String?
+  assigned_officer    String?
+  documents_submitted String    @default("[]") // JSON array
+  rejection_reason    String?
+  benefit_released_at DateTime?
+  benefit_amount      String?
+}
+
+model Complaint {
+  id                 String    @id @default(uuid())
+  ticket_id          String    @unique
+  user_id            String?
+  citizen_name       String?
+  citizen_mobile     String
+  scheme_id          String?
+  category           String
+  title              String
+  description        String
+  status             String    @default("submitted")
+  escalation_level   Int       @default(1)
+  assigned_to        String?
+  ward               String?
+  created_at         DateTime  @default(now())
+  updated_at         DateTime  @updatedAt
+  resolved_at        DateTime?
+  resolution_notes   String?
+  citizen_feedback   Int?
+}
+
+model ComplaintTimeline {
+  id           String   @id @default(uuid())
+  complaint_id String
+  action       String
+  actor        String?
+  note         String?
+  created_at   DateTime @default(now())
+}
+
+model Notice {
+  id           String    @id @default(uuid())
+  title        String
+  content      String
+  urgency      String    @default("normal")
+  notice_date  String?
+  expiry_date  String?
+  status       String    @default("draft")
+  created_by   String?
+  published_at DateTime?
+  created_at   DateTime  @default(now())
+}
+
+model Contact {
+  id               String   @id @default(uuid())
+  name             String
+  designation      String
+  department       String
+  phone            String?
+  email            String?
+  address          String?
+  ward             String?
+  category         String   @default("panchayat")
+  is_emergency     Boolean  @default(false)
+  emergency_number String?
+  status           String   @default("published")
+  created_at       DateTime @default(now())
+}
+
+model AuditLog {
+  id            String   @id @default(uuid())
+  user_id       String?
+  action        String
+  resource_type String?
+  resource_id   String?
+  details       String?
+  ip_address    String?
+  created_at    DateTime @default(now())
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  user_id    String?
+  title      String
+  message    String
+  type       String   @default("info")
+  read       Boolean  @default(false)
+  created_at DateTime @default(now())
+}
+
+model EligibilitySession {
+  id               String   @id @default(uuid())
+  user_id          String?
+  profile_snapshot String   // JSON string
+  results          String   // JSON string
+  created_at       DateTime @default(now())
+}
+
+model BeneficiaryRecord {
+  id                String   @id @default(uuid())
+  citizen_mobile    String
+  scheme_id         String
+  scheme_name       String
+  status            String
+  benefit_detail    String?
+  source            String
+  verification_date DateTime @default(now())
+  verified_by       String
+  confidence        String
+}

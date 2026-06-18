@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="राजकीय प्राथमिक विद्यालय ढाकचा का समर्पित सेवा पोर्टल।">
+  <title>राजकीय प्राथमिक विद्यालय (Govt School) - ढाकचा</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="subpage-view">
+
+  <!-- Offline Status Banner -->
+  <div id="offline-banner" class="offline-banner">
+    <span id="offline-indicator">🌐</span>
+    <span id="offline-text" data-i18n="online-status">नेटवर्क से जुड़े हैं (ऑनलाइन)</span>
+  </div>
+
+  <!-- Header -->
+  <header class="collapsed">
+    <div class="container header-inner">
+      <div class="logo-section">
+        <svg viewBox="0 0 512 512" width="48" height="48">
+          <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+          <circle cx="256" cy="256" r="210" fill="none" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="10 5" opacity="0.6" />
+          <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+            <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+            <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+          </g>
+          <circle cx="256" cy="110" r="32" fill="#E7A615" />
+        </svg>
+        <div class="logo-text">
+          <h1 data-i18n="nav-title">ढाकचा ग्राम पंचायत</h1>
+          <p data-i18n="nav-subtitle">पलामू, झारखण्ड</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Back to Home -->
+        <a href="index.html" class="btn-control" style="text-decoration:none; display:flex; align-items:center; gap:5px;">
+          <span>🏠</span> <b>मुख्य पृष्ठ (Home)</b>
+        </a>
+
+        <!-- Language Switcher -->
+        <button id="lang-toggle" class="btn-control" aria-label="भाषा बदलें (Change Language)">
+          <span>🌐</span> <b id="lang-label">English</b>
+        </button>
+
+        <!-- Text To Speech Controls -->
+        <button id="tts-global-btn" class="btn-control" title="आवाज गाइड चालू/बंद करें" aria-label="आवाज गाइड चालू करें">
+          <span id="tts-icon">🔊</span> <span id="tts-text" data-i18n="voice-guide-btn">आवाज गाइड</span>
+        </button>
+
+        <!-- Account Status Button -->
+        <button id="account-btn" class="btn-control" onclick="openModal('account-modal')" aria-label="नागरिक खाता खोलें">
+          <span id="account-icon">👤</span> <span id="account-btn-text" data-i18n="nav-login-btn">लॉगिन / पंजीकरण</span>
+        </button>
+      </div>
+    </div>
+    <!-- Header Fold/Unfold Toggle Handle -->
+    <div class="header-toggle-handle" onclick="toggleHeaderManual()" title="फ़ोल्ड/अनफ़ोल्ड करें (Fold/Unfold Header)" aria-label="हेडर फ़ोल्ड करें">
+      <span id="header-toggle-icon">▼</span>
+    </div>
+  </header>
+
+  <main class="container citizen-layer" style="margin-top:20px; margin-bottom:80px;">
+    <!-- school Detailed Panel Container -->
+    <div id="school-detail-modal" class="card-panel" style="width:100%; border-top: 4px solid var(--primary);">
+      <h3 class="modal-title" style="margin-top:0;">🏫 राजकीय प्राथमिक विद्यालय (Primary School Details)</h3>
+
+      <div class="tab-nav" style="margin-bottom:20px;">
+        <button class="tab-btn active" onclick="switchPillarTab('school', 'overview')">अवलोकन (Overview)</button>
+        <button class="tab-btn" onclick="switchPillarTab('school', 'services')">दाखिला व छात्रवृत्ति (Scholarship)</button>
+        <button class="tab-btn" onclick="switchPillarTab('school', 'resources')">रिसोर्सेज (Forms)</button>
+        <button class="tab-btn" onclick="switchPillarTab('school', 'assistant')">सहायक (AI Assistant)</button>
+        <button class="tab-btn" onclick="switchPillarTab('school', 'complaints')">शिकायत (Support)</button>
+        <button class="tab-btn" onclick="switchPillarTab('school', 'transparency')">मध्याह्न भोजन (MDM Info)</button>
+      </div>
+
+      <!-- Tab 1: Overview -->
+      <div id="school-panel-overview" class="tab-panel" style="display:block;">
+        <h4 style="color:var(--primary); margin-bottom:8px;">विद्यालय परिचय व शिक्षक निर्देशिका</h4>
+        <p style="font-size:14px; line-height:1.6; margin-bottom:12px;">
+          यह ढाकचा गांव का प्राथमिक शिक्षा केंद्र है। यहाँ ग्रामीण बच्चों को आधुनिक शिक्षण विधियों द्वारा गुणवत्तापूर्ण प्राथमिक शिक्षा, मुफ्त किताबें और पोषक मध्याह्न भोजन दिया जाता है।
+        </p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px; font-size:13px; margin-bottom:15px;">
+          <div class="metric-card" style="padding:10px;">
+            <b>⏰ समय:</b><br>सोम-शुक्र: 8:00 AM - 1:30 PM
+          </div>
+          <div class="metric-card" style="padding:10px;">
+            <b>👤 प्रधानाध्यापक:</b><br>श्रीमती शांति देवी (HM Devi)
+          </div>
+          <div class="metric-card" style="padding:10px;">
+            <b>📊 नामांकित छात्र:</b><br>92/100 बच्चे (92% उपस्थिति)
+          </div>
+          <div class="metric-card" style="padding:10px;">
+            <b>👨‍🏫 कुल शिक्षक:</b><br>4 शिक्षक (योग्य सरकारी स्टाफ)
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Services -->
+      <div id="school-panel-services" class="tab-panel" style="display:none;">
+        <h4 style="color:var(--primary); margin-bottom:8px;">दाखिला और छात्रवृत्ति पात्रता</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">बच्चों के छात्रवृत्ति के लिए पात्रता की जांच हेतु विवरण भरें:</p>
+        
+        <!-- Scholarship Eligibility Checker -->
+        <div class="calc-grid" style="margin-top:0; padding:12px; border:1px solid var(--card-border);">
+          <h4 style="color:var(--primary); font-size:14px; margin-bottom:8px;">🧮 छात्रवृत्ति पात्रता कैलकुलेटर (Scholarship Checker)</h4>
+          <div class="form-group">
+            <label for="scholarship-caste">सामाजिक वर्ग (Caste Group)</label>
+            <select id="scholarship-caste" class="form-control">
+              <option value="sc">अनुसूचित जाति (SC)</option>
+              <option value="st">अनुसूचित जनजाति (ST)</option>
+              <option value="obc">अन्य पिछड़ा वर्ग (OBC)</option>
+              <option value="minority">अल्पसंख्यक वर्ग (Minority)</option>
+              <option value="general">सामान्य वर्ग (General)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="scholarship-class">छात्र की कक्षा (Class)</label>
+            <select id="scholarship-class" class="form-control">
+              <option value="1_5">कक्षा 1 से 5 (Class 1 to 5)</option>
+              <option value="6_8">कक्षा 6 से 8 (Class 6 to 8)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="scholarship-income">परिवार की वार्षिक आय (Annual Income in ₹) *</label>
+            <input type="number" id="scholarship-income" class="form-control" value="80000" placeholder="उदा: 100000">
+          </div>
+          <button class="inst-action" onclick="checkSchoolScholarship()" style="background-color: var(--secondary); margin-top:8px;">पात्रता चेक करें</button>
+          <div id="scholarship-result" class="calc-result" style="display:none; margin-top:10px; font-size:13px;"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Resources -->
+      <div id="school-panel-resources" class="tab-panel" style="display:none;">
+        <h4 style="color:var(--primary); margin-bottom:8px;">डाउनलोड करने योग्य आवेदन प्रपत्र</h4>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:10px; border:1px solid var(--card-border); border-radius:6px;">
+            <span>📄 नया स्कूल प्रवेश फॉर्म (School Admission Form)</span>
+            <button class="btn-control" style="padding:4px 8px; font-size:12px;" onclick="simulateDownload('School_Admission_Form.pdf')">📥 डाउनलोड</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:10px; border:1px solid var(--card-border); border-radius:6px;">
+            <span>📄 राज्य छात्रवृत्ति आवेदन फॉर्म (State Scholarship Form)</span>
+            <button class="btn-control" style="padding:4px 8px; font-size:12px;" onclick="simulateDownload('State_Scholarship_Form.pdf')">📥 डाउनलोड</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Assistant -->
+      <div id="school-panel-assistant" class="tab-panel" style="display:none;">
+        <h4 style="color:var(--primary); margin-bottom:5px;">💬 विद्यालय सहायक (School Assistant)</h4>
+        <div class="mini-chat-container">
+          <div class="mini-chat-messages" id="school-chat-messages">
+            <div class="mini-chat-bubble bot">नमस्ते! मैं राजकीय विद्यालय डिजिटल सहायक हूँ। मध्याह्न भोजन मेनू, दाखिला प्रक्रिया या छात्रवृत्ति के बारे में प्रश्न पूछें।</div>
+          </div>
+          <div class="mini-chat-chips">
+            <button class="mini-chip" onclick="askPillarChat('school', 'मध्याह्न भोजन में क्या मिलता है?')">🍲 मध्याह्न भोजन मेनू</button>
+            <button class="mini-chip" onclick="askPillarChat('school', 'छात्रवृत्ति कैसे मिलती है?')">💰 छात्रवृत्ति प्रक्रिया</button>
+            <button class="mini-chip" onclick="askPillarChat('school', 'दाखिला के नियम क्या हैं?')">📝 दाखिला नियम</button>
+          </div>
+          <div class="mini-chat-input-area">
+            <input type="text" id="school-chat-input" class="mini-chat-input" placeholder="यहाँ अपना प्रश्न लिखें...">
+            <button class="mini-chat-send" onclick="sendPillarQuestion('school')">➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Complaints -->
+      <div id="school-panel-complaints" class="tab-panel" style="display:none;">
+        <h4 style="color:var(--primary); margin-bottom:8px;">✍️ विद्यालय व्यवस्था शिकायत पेटी (School Grievance)</h4>
+        <form id="school-comp-form" onsubmit="handlePillarComplaint(event, 'school')">
+          <div class="form-group">
+            <label for="school-comp-dest">शिकायत का गंतव्य (Complaint Destination) *</label>
+            <select id="school-comp-dest" class="form-control">
+              <option value="direct-to-admin">मुख्य व्यवस्थापक / एडमिन (Direct to Admin)</option>
+              <option value="respective-officer">संबंधित विभाग / प्रखंड शिक्षा अधिकारी (BEO)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="school-comp-type">शिकायत का कारण (Grievance Reason) *</label>
+            <select id="school-comp-type" class="form-control">
+              <option value="मध्याह्न भोजन की खराब गुणवत्ता">मध्याह्न भोजन की खराब गुणवत्ता (Poor MDM)</option>
+              <option value="शिक्षक अनुपस्थित होना (Teacher Absent)">शिक्षक अनुपस्थित होना (Teacher Absent)</option>
+              <option value="पीने के पानी या शौचालय की खराब व्यवस्था">स्वच्छता/पेयजल की समस्या (Sanitation issues)</option>
+              <option value="अन्य शिकायत (Other School Issue)">अन्य शिकायत</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="school-comp-desc">शिकायत का विवरण *</label>
+            <textarea id="school-comp-desc" class="form-control" rows="3" required placeholder="कृपया समस्या का विवरण यहाँ दर्ज करें..."></textarea>
+          </div>
+          <button type="submit" class="inst-action" style="background-color: var(--secondary);">शिकायत सबमिट करें (Submit)</button>
+        </form>
+        <div id="school-comp-success" class="calc-result" style="display:none; margin-top:10px;"></div>
+      </div>
+
+      <!-- Tab 6: Transparency -->
+      <div id="school-panel-transparency" class="tab-panel" style="display:none;">
+        <h4 style="color:var(--primary); margin-bottom:8px;">🍽️ मध्याह्न भोजन साप्ताहिक आहार सारणी (MDM Weekly Menu)</h4>
+        <table class="ledger-table" style="font-size:12px; margin-bottom:15px;">
+          <thead>
+            <tr>
+              <th>दिन (Day)</th>
+              <th>आहार प्रविष्टि (MDM Dish)</th>
+              <th>विटामिन/पूरक (Supplements)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>सोमवार (Monday)</td>
+              <td>चावल, हरी सब्जी दाल</td>
+              <td>उबला अंडा / केला</td>
+            </tr>
+            <tr>
+              <td>बुधवार (Wednesday)</td>
+              <td>दाल-सब्जी युक्त पुलाव</td>
+              <td>अंडा / मौसमी फल</td>
+            </tr>
+            <tr>
+              <td>गुरुवार (Thursday)</td>
+              <td>ताजी खिचड़ी, आलू चोखा</td>
+              <td>पापड़ / हरी चटनी</td>
+            </tr>
+            <tr>
+              <td>शनिवार (Saturday)</td>
+              <td>खिचड़ी, मौसमी हरी सब्जियां</td>
+              <td>अतिरिक्त फल</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Account Modal (Login / Register / Profile) -->
+  <div id="account-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+      <h3 class="modal-title" data-i18n="m-account-title">नागरिक खाता केंद्र (Account Center)</h3>
+
+      <!-- Unauthenticated View -->
+      <div id="account-unauth-view">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-login-btn" onclick="switchAccountTab('login')" data-i18n="account-tab-login">लॉगिन (Login)</button>
+          <button class="tab-btn" id="tab-register-btn" onclick="switchAccountTab('register')" data-i18n="account-tab-register">पंजीकरण (Register)</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-phone" data-i18n="f-login-phone">पंजीकृत मोबाइल या आधार *</label>
+            <input type="text" id="login-phone" class="form-control" required placeholder="अपना नंबर दर्ज करें...">
+          </div>
+          <div class="form-group">
+            <label for="login-pin" data-i18n="f-login-pin">4-अंकों का सुरक्षा PIN *</label>
+            <input type="password" id="login-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}" placeholder="XXXX">
+          </div>
+          <button type="submit" class="inst-action" style="margin-top:10px;" data-i18n="btn-login-submit">खाते में प्रवेश करें</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+          <div class="form-group">
+            <label for="reg-name" data-i18n="f-reg-name">नागरिक का पूरा नाम *</label>
+            <input type="text" id="reg-name" class="form-control" required placeholder="अपना नाम लिखें...">
+          </div>
+          <div class="form-group">
+            <label for="reg-phone" data-i18n="f-reg-phone">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="reg-phone" class="form-control" required pattern="[6-9][0-9]{9}" placeholder="अपना mobile नंबर...">
+          </div>
+          <div class="form-group">
+            <label for="reg-aadhaar" data-i18n="f-reg-aadhaar">आधार नंबर (12 अंक) *</label>
+            <input type="text" id="reg-aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12" placeholder="XXXX XXXX XXXX">
+          </div>
+          <div class="form-group">
+            <label for="reg-ward" data-i18n="f-reg-ward">ढाकचा वार्ड संख्या (वार्ड 1-10) *</label>
+            <select id="reg-ward" class="form-control">
+              <option value="1">वार्ड 1 (Ward 1)</option>
+              <option value="2">वार्ड 2 (Ward 2)</option>
+              <option value="3">वार्ड 3 (Ward 3)</option>
+              <option value="4">वार्ड 4 (Ward 4)</option>
+              <option value="5">वार्ड 5 (Ward 5)</option>
+              <option value="6">वार्ड 6 (Ward 6)</option>
+              <option value="7">वार्ड 7 (Ward 7)</option>
+              <option value="8">वार्ड 8 (Ward 8)</option>
+              <option value="9">वार्ड 9 (Ward 9)</option>
+              <option value="10">वार्ड 10 (Ward 10)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-pin" data-i18n="f-reg-pin">4-अंकों का नया सुरक्षा PIN (संख्यात्मक) *</label>
+            <input type="password" id="reg-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}" placeholder="XXXX">
+          </div>
+          <button type="submit" class="inst-action" style="margin-top:10px;" data-i18n="btn-register-submit">पंजीकरण पूरा करें (Register)</button>
+        </form>
+
+        <div id="auth-error-msg" class="calc-result" style="display:none; background-color:rgba(211,47,47,0.08); border-left-color:var(--error); color:var(--error);"></div>
+      </div>
+
+      <!-- Authenticated View -->
+      <div id="account-auth-view" style="display:none;">
+        <div class="calc-grid" style="margin-top:0; border-left:4px solid var(--secondary);">
+          <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; padding-bottom:12px; border-bottom:1px dashed var(--card-border);">
+            <span style="font-size:48px;">👤</span>
+            <div>
+              <h4 id="user-profile-name" style="font-size:22px; color:var(--primary);">नागरिक का नाम</h4>
+              <span id="user-profile-meta" style="font-size:14px; color:var(--text-muted);">वार्ड संख्या: 5 | पलामू, झारखंड</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:15px;">
+            <div>• <b>आधार नंबर:</b> <span id="user-profile-aadhaar">XXXX XXXX 1234</span></div>
+            <div>• <b>मोबाइल:</b> <span id="user-profile-phone">9988776655</span></div>
+            <div>• <b>पीएम किसान लाभ स्थिति:</b> <span style="color:var(--success); font-weight:700;">सक्रिय (₹2000 अंतिम किस्त प्राप्त)</span></div>
+            <div>• <b>राशन पात्रता:</b> <span style="color:var(--success); font-weight:700;">संबद्ध (भुवनेश्वर महतो दुकान)</span></div>
+          </div>
+          <button id="edit-profile-toggle-btn" class="inst-action" onclick="toggleEditProfileForm()" style="margin-top:12px; background-color:var(--primary);">✏️ प्रोफाइल बदलें (Edit Profile)</button>
+
+          <form id="profile-edit-form" onsubmit="handleProfileEditSubmit(event)" style="display:none; margin-top:15px; padding:12px; border:1px solid var(--card-border); border-radius:8px; background:rgba(var(--primary-rgb), 0.02); text-align: left;">
+            <h4 style="color:var(--primary); margin-bottom:12px; font-size:16px;">✏️ प्रोफाइल जानकारी बदलें (Edit Profile)</h4>
+            <div class="form-group">
+              <label for="edit-name">पूरा नाम (Full Name) *</label>
+              <input type="text" id="edit-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="edit-phone">मोबाइल नंबर (Phone Number) *</label>
+              <input type="tel" id="edit-phone" class="form-control" required pattern="[6-9][0-9]{9}">
+            </div>
+            <div class="form-group">
+              <label for="edit-aadhaar">आधार नंबर (Aadhaar Number) *</label>
+              <input type="text" id="edit-aadhaar" class="form-control" required maxlength="12" pattern="[0-9]{12}">
+            </div>
+            <div class="form-group">
+              <label for="edit-ward">वार्ड संख्या (Ward Number) *</label>
+              <select id="edit-ward" class="form-control" required>
+                <option value="1">वार्ड 1 (Ward 1)</option>
+                <option value="2">वार्ड 2 (Ward 2)</option>
+                <option value="3">वार्ड 3 (Ward 3)</option>
+                <option value="4">वार्ड 4 (Ward 4)</option>
+                <option value="5">वार्ड 5 (Ward 5)</option>
+                <option value="6">वार्ड 6 (Ward 6)</option>
+                <option value="7">वार्ड 7 (Ward 7)</option>
+                <option value="8">वार्ड 8 (Ward 8)</option>
+                <option value="9">वार्ड 9 (Ward 9)</option>
+                <option value="10">वार्ड 10 (Ward 10)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-pin">4-अंकों का PIN (Security PIN) *</label>
+              <input type="password" id="edit-pin" class="form-control" required maxlength="4" pattern="[0-9]{4}">
+            </div>
+            <div id="edit-error-msg" class="calc-result" style="display:none; background-color:rgba(211,47,47,0.08); border-left-color:var(--error); color:var(--error); margin-bottom: 10px;"></div>
+            <button type="submit" class="inst-action" style="background-color: var(--secondary);">बदलाव सुरक्षित करें (Save Changes)</button>
+          </form>
+        </div>
+
+        <div class="calc-grid" style="margin-top:15px;">
+          <h4 style="color:var(--primary); margin-bottom:10px;" data-i18n="my-complaints-title">आपकी दर्ज शिकायतें (Your Complaints)</h4>
+          <div id="user-complaints-list" style="font-size:14px; display:flex; flex-direction:column; gap:8px;">
+            <span style="color:var(--text-muted);" data-i18n="no-complaints">कोई शिकायत दर्ज नहीं है।</span>
+          </div>
+        </div>
+
+        <!-- Admin Analytics Dashboard Segment -->
+        <div class="calc-grid" style="margin-top:15px; border-left: 4px solid var(--primary);">
+          <h4 style="color:var(--primary); margin-bottom:10px;">📊 प्रशासनिक विश्लेषिकी (Admin Analytics Dashboard)</h4>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">ढाकचा ग्राम पंचायत सेवा उपयोग एवं शिकायत निवारण लाइव डेटा:</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px; margin-bottom:12px;">
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">सर्वाधिक प्रयुक्त सेवा (Top Service)</span>
+              <b style="display:block; font-size:15px; color:var(--primary);">Aadhaar Updates (45%)</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">कुल दर्ज शिकायतें (Total Grievances)</span>
+              <b id="analytics-total-complaints" style="display:block; font-size:15px; color:var(--primary);">0</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">शिकायत निवारण दर (Resolution Rate)</span>
+              <b id="analytics-resolution-rate" style="display:block; font-size:15px; color:var(--success);">0%</b>
+            </div>
+            <div class="metric-card" style="padding:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">नागरिक संतुष्टि (Satisfaction)</span>
+              <b style="display:block; font-size:15px; color:var(--secondary);">⭐ 4.2 / 5.0</b>
+            </div>
+          </div>
+          <div class="telemetry-bar-container" style="height: 6px;">
+            <div id="analytics-progress-fill" class="telemetry-bar-fill" style="width: 0%; background-color: var(--success);"></div>
+          </div>
+        </div>
+        <button class="inst-action" onclick="handleLogout()" style="margin-top:20px; background-color:var(--error);" data-i18n="btn-logout">लॉगआउट करें (Logout)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner-grid">
+        <!-- Col 1: About -->
+        <div class="footer-col">
+          <div class="footer-logo">
+            <svg viewBox="0 0 512 512" width="40" height="40">
+              <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+              <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+                <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+                <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+              </g>
+              <circle cx="256" cy="110" r="32" fill="#E7A615" />
+            </svg>
+            <div class="footer-logo-text">
+              <b data-i18n="nav-title">ढाकचा ग्राम पंचायत</b>
+              <span data-i18n="nav-subtitle">पलामू, झारखण्ड</span>
+            </div>
+          </div>
+          <p style="font-size:13px;" data-i18n="footer-about">ढाकचा पंचायत डिजिटल गेटवे का उद्देश्य ग्रामीण क्षेत्रों में सरकारी सेवाओं, योजनाओं की पारदर्शिता तथा नागरिक सशक्तीकरण को डिजिटल माध्यम से सुलभ बनाना है।</p>
+        </div>
+        <!-- Col 2: Navigation -->
+        <div class="footer-col">
+          <h4 data-i18n="footer-links-title">त्वरित लिंक्स (Navigation)</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="footer-home">मुख्य पृष्ठ (Home)</a></li>
+            <li><a href="Government Schemes.html" data-i18n="footer-schemes">सरकारी योजनाएं (Schemes)</a></li>
+            <li><a href="Forms Download.html" data-i18n="footer-forms">प्रपत्र डाउनलोड (Forms)</a></li>
+            <li><a href="Complaint Portal.html" data-i18n="footer-grievance">शिकायत दर्ज करें (Complaints)</a></li>
+            <li><a href="Important Contacts.html" data-i18n="footer-contacts">महत्वपूर्ण संपर्क (Contacts)</a></li>
+          </ul>
+        </div>
+        <!-- Col 3: Contact Helpdesk -->
+        <div class="footer-col">
+          <h4 data-i18n="footer-support-title">पंचायत सहायता केंद्र (Support)</h4>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📍</span>
+            <span data-i18n="footer-support-address"><b>पता:</b> ग्राम पंचायत भवन, ढाकचा, वार्ड 5, हरिहरगंज, पलामू, झारखंड - 822131</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📞</span>
+            <span data-i18n="footer-support-phone"><b>कॉल करें:</b> <a href="tel:9988776654" style="color:inherit; text-decoration:none;">+91 99887 76654</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📧</span>
+            <span data-i18n="footer-support-email"><b>ईमेल:</b> support@dhakcha-gp.gov.in</span>
+          </div>
+        </div>
+        <!-- Col 4: Platform Stats -->
+        <div class="footer-col">
+          <h4 data-i18n="footer-stats-title">प्लेटफॉर्म स्थिति (Stats)</h4>
+          <div class="footer-stat-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="footer-stats-status">प्रणाली स्थिति: <span style="color:var(--success); font-weight:700;">सक्रिय (Online)</span></span>
+          </div>
+          <div class="footer-contact-item" style="margin-top: 5px; gap: 8px;">
+            <span class="footer-contact-icon" style="width: 24px; height: 24px; font-size: 11px;">📶</span>
+            <span data-i18n="footer-stats-offline" style="font-size: 13px;"><b>ऑफ़लाइन सहायता:</b> सक्रिय (PWA Ready)</span>
+          </div>
+          <p style="font-size:12px; margin-top:10px; color:var(--text-muted);" data-i18n="footer-optimized">ग्रामीण कनेक्टिविटी और लो-बैंडविड्थ नेटवर्क के लिए अनुकूलित।</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-text">© 2026 ढाकचा ग्राम पंचायत - पलामू, झारखंड। सर्वाधिकार सुरक्षित।</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

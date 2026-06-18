@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ढाकचा ग्राम पंचायत - महत्वपूर्ण संपर्क: पंचायत अधिकारी, आपातकालीन नंबर, सरकारी कार्यालय और हेल्पलाइन।">
+  <title>महत्वपूर्ण संपर्क (Important Contacts) - ढाकचा ग्राम पंचायत</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="subpage-view">
+
+  <div id="offline-banner" class="offline-banner">
+    <span id="offline-indicator">🌐</span>
+    <span id="offline-text" data-i18n="online-status">नेटवर्क से जुड़े हैं (ऑनलाइन)</span>
+  </div>
+
+  <header class="collapsed">
+    <div class="container header-inner">
+      <div class="logo-section">
+        <svg viewBox="0 0 512 512" width="48" height="48">
+          <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+          <circle cx="256" cy="256" r="210" fill="none" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="10 5" opacity="0.6" />
+          <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+            <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+            <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+          </g>
+          <circle cx="256" cy="110" r="32" fill="#E7A615" />
+        </svg>
+        <div class="logo-text">
+          <h1 data-i18n="nav-title">ढाकचा ग्राम पंचायत</h1>
+          <p data-i18n="nav-subtitle">पलामू, झारखण्ड</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn-control" style="text-decoration:none; display:flex; align-items:center; gap:5px;"><span>🏠</span> <b>मुख्य पृष्ठ</b></a>
+        <button id="lang-toggle" class="btn-control"><span>🌐</span> <b id="lang-label">English</b></button>
+        <button id="tts-global-btn" class="btn-control"><span id="tts-icon">🔊</span> <span id="tts-text" data-i18n="voice-guide-btn">आवाज गाइड</span></button>
+        <button id="account-btn" class="btn-control" onclick="openModal('account-modal')"><span id="account-icon">👤</span> <span id="account-btn-text" data-i18n="nav-login-btn">लॉगिन</span></button>
+      </div>
+    </div>
+    <div class="header-toggle-handle" onclick="toggleHeaderManual()" title="फ़ोल्ड/अनफ़ोल्ड करें">
+      <span id="header-toggle-icon">▼</span>
+    </div>
+  </header>
+
+  <main class="container citizen-layer" style="margin-top:20px; margin-bottom:80px;">
+    <div class="card-panel" style="width:100%; border-top:4px solid var(--primary);">
+
+      <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px; padding-bottom:15px; border-bottom:2px dashed var(--card-border);">
+        <span style="font-size:48px;">📞</span>
+        <div>
+          <h2 style="color:var(--primary); margin:0; font-size:24px;">महत्वपूर्ण संपर्क (Important Contacts)</h2>
+          <p style="color:var(--text-muted); margin:4px 0 0; font-size:14px;">पंचायत अधिकारी, आपातकालीन नंबर, सरकारी कार्यालय और राष्ट्रीय हेल्पलाइन</p>
+        </div>
+      </div>
+
+      <!-- Emergency Numbers Banner -->
+      <div style="background:linear-gradient(135deg, rgba(211,47,47,0.08), rgba(167,59,27,0.05)); border:1px solid rgba(211,47,47,0.2); border-radius:12px; padding:16px; margin-bottom:20px;">
+        <h3 style="color:var(--error); margin-bottom:12px; font-size:16px;">🚨 आपातकालीन नंबर (Emergency Numbers)</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px;">
+          <a href="tel:112" class="inst-action" style="background:var(--error); text-align:center; text-decoration:none; font-size:16px; font-weight:700; padding:12px;">🆘 112<br><span style="font-size:11px; font-weight:400;">सर्वांगीण आपातकाल</span></a>
+          <a href="tel:100" class="inst-action" style="background:#1565C0; text-align:center; text-decoration:none; font-size:16px; font-weight:700; padding:12px;">👮 100<br><span style="font-size:11px; font-weight:400;">पुलिस</span></a>
+          <a href="tel:101" class="inst-action" style="background:#E65100; text-align:center; text-decoration:none; font-size:16px; font-weight:700; padding:12px;">🚒 101<br><span style="font-size:11px; font-weight:400;">अग्निशमन</span></a>
+          <a href="tel:102" class="inst-action" style="background:var(--secondary); text-align:center; text-decoration:none; font-size:16px; font-weight:700; padding:12px;">🚑 102<br><span style="font-size:11px; font-weight:400;">एम्बुलेंस</span></a>
+          <a href="tel:1098" class="inst-action" style="background:#6A1B9A; text-align:center; text-decoration:none; font-size:16px; font-weight:700; padding:12px;">👶 1098<br><span style="font-size:11px; font-weight:400;">बाल हेल्पलाइन</span></a>
+          <a href="tel:181" class="inst-action" style="background:#00796B; text-align:center; text-decoration:none; font-size:16px; font-weight:700; padding:12px;">👩 181<br><span style="font-size:11px; font-weight:400;">महिला हेल्पलाइन</span></a>
+        </div>
+      </div>
+
+      <div class="tab-nav" style="margin-bottom:20px;">
+        <button class="tab-btn active" onclick="switchContactTab('panchayat')" id="contact-tab-panchayat">🏘️ पंचायत संपर्क</button>
+        <button class="tab-btn" onclick="switchContactTab('govt')" id="contact-tab-govt">🏛️ सरकारी कार्यालय</button>
+        <button class="tab-btn" onclick="switchContactTab('helplines')" id="contact-tab-helplines">📱 राष्ट्रीय हेल्पलाइन</button>
+        <button class="tab-btn" onclick="switchContactTab('health')" id="contact-tab-health">🏥 स्वास्थ्य</button>
+        <button class="tab-btn" onclick="switchContactTab('search')" id="contact-tab-search">🔍 संपर्क खोज</button>
+      </div>
+
+      <!-- Panchayat Contacts -->
+      <div id="contact-panel-panchayat">
+        <h3 style="color:var(--primary); margin-bottom:16px;">🏘️ ग्राम पंचायत संपर्क</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;">
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid var(--primary);">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <span style="font-size:36px;">👤</span>
+              <div><b style="color:var(--primary); font-size:15px;">सुनीता देवी</b><br><span style="font-size:12px; color:var(--text-muted);">मुखिया (Mukhiya) - ढाकचा ग्राम पंचायत</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+              <a href="tel:9876543200" style="color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:6px;">📞 +91 98765 43200</a>
+              <div style="color:var(--text-muted);">⏰ सोम-शनि: 10am - 4pm</div>
+              <div style="color:var(--text-muted);">📍 पंचायत भवन, ढाकचा</div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid var(--secondary);">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <span style="font-size:36px;">👤</span>
+              <div><b style="color:var(--secondary); font-size:15px;">रामेश्वर महतो</b><br><span style="font-size:12px; color:var(--text-muted);">पंचायत सेवक (Panchayat Sevak)</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+              <a href="tel:9876543201" style="color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:6px;">📞 +91 98765 43201</a>
+              <div style="color:var(--text-muted);">⏰ सोम-शनि: 9am - 5pm</div>
+              <div style="color:var(--text-muted);">📧 rameshwar@dhakcha-gp.gov.in</div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid var(--accent);">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <span style="font-size:36px;">💻</span>
+              <div><b style="color:#8B6000; font-size:15px;">CSC केंद्र ऑपरेटर</b><br><span style="font-size:12px; color:var(--text-muted);">जन सेवा केंद्र - ढाकचा</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+              <a href="tel:9988776654" style="color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:6px;">📞 +91 99887 76654</a>
+              <div style="color:var(--text-muted);">⏰ सोम-शनि: 9am - 6pm</div>
+              <div style="color:var(--text-muted);">📍 CSC भवन, वार्ड 5, ढाकचा</div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #1565C0;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <span style="font-size:36px;">⚕️</span>
+              <div><b style="color:#1565C0; font-size:15px;">आशा कार्यकर्ता</b><br><span style="font-size:12px; color:var(--text-muted);">स्वास्थ्य सेविका - वार्ड 1-5</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+              <a href="tel:9765432100" style="color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:6px;">📞 +91 97654 32100</a>
+              <div style="color:var(--text-muted);">टीकाकरण, मातृत्व, पोषण सहायता</div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid #00796B;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <span style="font-size:36px;">🎓</span>
+              <div><b style="color:#00796B; font-size:15px;">आंगनवाड़ी कार्यकर्ता</b><br><span style="font-size:12px; color:var(--text-muted);">ICDS - बाल विकास सेविका</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+              <a href="tel:9654310987" style="color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:6px;">📞 +91 96543 10987</a>
+              <div style="color:var(--text-muted);">0-6 वर्ष बच्चे, गर्भवती महिला सेवाएं</div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:16px; border-left:4px solid var(--error);">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+              <span style="font-size:36px;">🏫</span>
+              <div><b style="color:var(--error); font-size:15px;">ग्राम शिक्षा समिति</b><br><span style="font-size:12px; color:var(--text-muted);">SMC - स्कूल प्रबंधन</span></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:13px;">
+              <a href="tel:9543210876" style="color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:6px;">📞 +91 95432 10876</a>
+              <div style="color:var(--text-muted);">MDM, छात्रवृत्ति, स्कूल समस्याएं</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Govt Offices -->
+      <div id="contact-panel-govt" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">🏛️ सरकारी कार्यालय</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+
+          <div class="metric-card" style="padding:14px; display:flex; gap:12px; align-items:center;">
+            <span style="font-size:32px; flex-shrink:0;">🏢</span>
+            <div style="flex:1;">
+              <b>प्रखंड विकास कार्यालय (BDO) हरिहरगंज</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:3px 0;">BDO Hariharganj, Palamu, Jharkhand</p>
+              <div style="display:flex; gap:12px; font-size:13px; margin-top:4px; flex-wrap:wrap;">
+                <a href="tel:06549871230" style="color:var(--primary); text-decoration:none;">📞 06549-871230</a>
+                <span>⏰ सोम-शुक्र: 10am-5pm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:14px; display:flex; gap:12px; align-items:center;">
+            <span style="font-size:32px; flex-shrink:0;">🏛️</span>
+            <div style="flex:1;">
+              <b>जिला कलेक्टर (DC) कार्यालय, पलामू</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:3px 0;">District Collectorate, Medininagar, Palamu</p>
+              <div style="display:flex; gap:12px; font-size:13px; margin-top:4px; flex-wrap:wrap;">
+                <a href="tel:06562222261" style="color:var(--primary); text-decoration:none;">📞 06562-222261</a>
+                <span>⏰ सोम-शुक्र: 10am-5pm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:14px; display:flex; gap:12px; align-items:center;">
+            <span style="font-size:32px; flex-shrink:0;">👮</span>
+            <div style="flex:1;">
+              <b>हरिहरगंज पुलिस थाना</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:3px 0;">Hariharganj Police Station, Palamu</p>
+              <div style="display:flex; gap:12px; font-size:13px; margin-top:4px; flex-wrap:wrap;">
+                <a href="tel:06549871100" style="color:var(--primary); text-decoration:none;">📞 06549-871100</a>
+                <a href="tel:100" style="color:var(--error); text-decoration:none; font-weight:700;">🆘 100</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:14px; display:flex; gap:12px; align-items:center;">
+            <span style="font-size:32px; flex-shrink:0;">🏥</span>
+            <div style="flex:1;">
+              <b>सामुदायिक स्वास्थ्य केंद्र (CHC) हरिहरगंज</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:3px 0;">Community Health Centre, Hariharganj</p>
+              <div style="display:flex; gap:12px; font-size:13px; margin-top:4px; flex-wrap:wrap;">
+                <a href="tel:06549871050" style="color:var(--primary); text-decoration:none;">📞 06549-871050</a>
+                <a href="tel:104" style="color:var(--success); text-decoration:none; font-weight:700;">🚑 104 (स्वास्थ्य)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card" style="padding:14px; display:flex; gap:12px; align-items:center;">
+            <span style="font-size:32px; flex-shrink:0;">🏦</span>
+            <div style="flex:1;">
+              <b>स्टेट बैंक ऑफ इंडिया - हरिहरगंज शाखा</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:3px 0;">SBI Branch Code: 01234 | IFSC: SBIN0001234</p>
+              <div style="display:flex; gap:12px; font-size:13px; margin-top:4px; flex-wrap:wrap;">
+                <a href="tel:06549871200" style="color:var(--primary); text-decoration:none;">📞 06549-871200</a>
+                <span>⏰ सोम-शुक्र: 10am-3pm, शनि: 10am-1pm</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- National Helplines -->
+      <div id="contact-panel-helplines" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">📱 राष्ट्रीय हेल्पलाइन नंबर</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px;">
+
+          <a href="tel:1800111555" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid var(--primary); display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:var(--primary);">PM Helpline</b><br><span style="font-size:12px; color:var(--text-muted);">प्रधानमंत्री कार्यालय</span></div>
+              <span style="font-size:20px; font-weight:700; color:var(--primary);">1800-11-1555</span>
+            </div>
+          </a>
+
+          <a href="tel:1800110001" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid #2D6A4F; display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:#2D6A4F;">किसान हेल्पलाइन</b><br><span style="font-size:12px; color:var(--text-muted);">Kisan Call Centre</span></div>
+              <span style="font-size:20px; font-weight:700; color:#2D6A4F;">1800-11-0001</span>
+            </div>
+          </a>
+
+          <a href="tel:18001801551" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid #F57F17; display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:#F57F17;">PDS हेल्पलाइन</b><br><span style="font-size:12px; color:var(--text-muted);">राशन संबंधी शिकायत</span></div>
+              <span style="font-size:20px; font-weight:700; color:#F57F17;">1800-3456-194</span>
+            </div>
+          </a>
+
+          <a href="tel:14417" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid #00796B; display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:#00796B;">MDM हेल्पलाइन</b><br><span style="font-size:12px; color:var(--text-muted);">मध्याह्न भोजन</span></div>
+              <span style="font-size:20px; font-weight:700; color:#00796B;">14417</span>
+            </div>
+          </a>
+
+          <a href="tel:181" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid #6A1B9A; display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:#6A1B9A;">CM हेल्पलाइन JH</b><br><span style="font-size:12px; color:var(--text-muted);">Jharkhand CM Helpline</span></div>
+              <span style="font-size:20px; font-weight:700; color:#6A1B9A;">181</span>
+            </div>
+          </a>
+
+          <a href="tel:18003456100" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid #1565C0; display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:#1565C0;">आयुष्मान हेल्पलाइन</b><br><span style="font-size:12px; color:var(--text-muted);">PMJAY - स्वास्थ्य बीमा</span></div>
+              <span style="font-size:20px; font-weight:700; color:#1565C0;">14555</span>
+            </div>
+          </a>
+
+          <a href="tel:1800116090" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid #37474F; display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:#37474F;">MGNREGA हेल्पलाइन</b><br><span style="font-size:12px; color:var(--text-muted);">जॉब कार्ड / मजदूरी</span></div>
+              <span style="font-size:20px; font-weight:700; color:#37474F;">1800-11-6090</span>
+            </div>
+          </a>
+
+          <a href="tel:1930" class="metric-card" style="padding:14px; text-decoration:none; border-left:4px solid var(--error); display:block; cursor:pointer; transition:all 0.2s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><b style="color:var(--error);">साइबर धोखाधड़ी</b><br><span style="font-size:12px; color:var(--text-muted);">Cyber Crime Helpline</span></div>
+              <span style="font-size:20px; font-weight:700; color:var(--error);">1930</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Health Contacts -->
+      <div id="contact-panel-health" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">🏥 स्वास्थ्य संपर्क</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="metric-card" style="padding:14px; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;">
+            <span style="font-size:32px;">🏥</span>
+            <div>
+              <b>CHC हरिहरगंज (24×7 OPD)</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:2px 0;">सामान्य उपचार, प्रसव, टीकाकरण</p>
+            </div>
+            <a href="tel:06549871050" class="inst-action" style="background:var(--secondary); font-size:12px; padding:6px 10px; text-decoration:none; white-space:nowrap;">📞 कॉल</a>
+          </div>
+          <div class="metric-card" style="padding:14px; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;">
+            <span style="font-size:32px;">🚑</span>
+            <div>
+              <b>108 एम्बुलेंस (24×7)</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:2px 0;">निःशुल्क आपातकालीन एम्बुलेंस सेवा</p>
+            </div>
+            <a href="tel:108" class="inst-action" style="background:var(--error); font-size:12px; padding:6px 10px; text-decoration:none; white-space:nowrap;">📞 108</a>
+          </div>
+          <div class="metric-card" style="padding:14px; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;">
+            <span style="font-size:32px;">👶</span>
+            <div>
+              <b>ANM (सहायक नर्स दाई)</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:2px 0;">प्रसव से पहले/बाद देखभाल, टीकाकरण</p>
+            </div>
+            <a href="tel:9876501111" class="inst-action" style="background:#1565C0; font-size:12px; padding:6px 10px; text-decoration:none; white-space:nowrap;">📞 कॉल</a>
+          </div>
+          <div class="metric-card" style="padding:14px; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;">
+            <span style="font-size:32px;">🧠</span>
+            <div>
+              <b>मानसिक स्वास्थ्य हेल्पलाइन</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:2px 0;">NIMHANS - Vandrevala Foundation</p>
+            </div>
+            <a href="tel:18602662345" class="inst-action" style="background:#6A1B9A; font-size:12px; padding:6px 10px; text-decoration:none; white-space:nowrap;">📞 1860</a>
+          </div>
+          <div class="metric-card" style="padding:14px; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;">
+            <span style="font-size:32px;">🩸</span>
+            <div>
+              <b>रक्तदान / ब्लड बैंक</b>
+              <p style="font-size:12px; color:var(--text-muted); margin:2px 0;">पलामू जिला अस्पताल ब्लड बैंक</p>
+            </div>
+            <a href="tel:06562222230" class="inst-action" style="background:var(--error); font-size:12px; padding:6px 10px; text-decoration:none; white-space:nowrap;">📞 कॉल</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div id="contact-panel-search" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">🔍 संपर्क खोजें</h3>
+        <div class="calc-grid">
+          <div style="display:flex; gap:10px; margin-bottom:16px;">
+            <input type="text" id="contact-search-input" class="form-control" placeholder="नाम, विभाग या सेवा खोजें..." oninput="searchContacts()" style="flex:1;">
+          </div>
+          <div id="contact-search-results">
+            <p style="color:var(--text-muted); font-size:14px;">ऊपर खोज बॉक्स में टाइप करें...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+      <h3 class="modal-title">नागरिक खाता केंद्र</h3>
+      <div id="account-unauth-view">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-login-btn" onclick="switchAccountTab('login')">लॉगिन</button>
+          <button class="tab-btn" id="tab-register-btn" onclick="switchAccountTab('register')">पंजीकरण</button>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group"><label for="login-phone">मोबाइल / आधार *</label><input type="text" id="login-phone" class="form-control" required></div>
+          <div class="form-group"><label for="login-pin">PIN *</label><input type="password" id="login-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">लॉगिन करें</button>
+        </form>
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+          <div class="form-group"><label for="reg-name">नाम *</label><input type="text" id="reg-name" class="form-control" required></div>
+          <div class="form-group"><label for="reg-phone">मोबाइल *</label><input type="tel" id="reg-phone" class="form-control" required pattern="[6-9][0-9]{9}"></div>
+          <div class="form-group"><label for="reg-aadhaar">आधार *</label><input type="text" id="reg-aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12"></div>
+          <div class="form-group"><label for="reg-ward">वार्ड</label><select id="reg-ward" class="form-control"><option value="1">वार्ड 1</option><option value="5">वार्ड 5</option></select></div>
+          <div class="form-group"><label for="reg-pin">PIN *</label><input type="password" id="reg-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">पंजीकरण करें</button>
+        </form>
+        <div id="auth-error-msg" class="calc-result" style="display:none; border-left-color:var(--error); color:var(--error);"></div>
+      </div>
+      <div id="account-auth-view" style="display:none;">
+        <div class="calc-grid" style="border-left:4px solid var(--secondary);">
+          <h4 id="user-profile-name" style="color:var(--primary);">नागरिक</h4>
+          <span id="user-profile-meta" style="color:var(--text-muted); font-size:13px;">वार्ड | पलामू</span>
+          <div style="font-size:14px; margin-top:8px;"><div>• आधार: <span id="user-profile-aadhaar">XXXX</span></div><div>• मोबाइल: <span id="user-profile-phone">XXXX</span></div></div>
+          <button class="inst-action" onclick="handleLogout()" style="margin-top:16px; background:var(--error);">लॉगआउट</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner-grid">
+        <div class="footer-col"><div class="footer-logo"><svg viewBox="0 0 512 512" width="40" height="40"><circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" /><g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none"><path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" /><path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" /></g><circle cx="256" cy="110" r="32" fill="#E7A615" /></svg><div class="footer-logo-text"><b>ढाकचा ग्राम पंचायत</b><span>पलामू, झारखण्ड</span></div></div><p style="font-size:13px;">ढाकचा पंचायत डिजिटल गेटवे</p></div>
+        <div class="footer-col"><h4>त्वरित लिंक्स</h4><ul><li><a href="index.html">मुख्य पृष्ठ</a></li><li><a href="Government Schemes.html">सरकारी योजनाएं</a></li><li><a href="Forms Download.html">प्रपत्र डाउनलोड</a></li><li><a href="Complaint Portal.html">शिकायत</a></li><li><a href="Important Contacts.html">संपर्क</a></li></ul></div>
+        <div class="footer-col"><h4>सहायता</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span>ग्राम पंचायत भवन, ढाकचा, पलामू</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span><a href="tel:9988776654" style="color:inherit;">+91 99887 76654</a></span></div><div class="footer-contact-item"><span class="footer-contact-icon">📧</span><span>support@dhakcha-gp.gov.in</span></div></div>
+        <div class="footer-col"><h4>स्थिति</h4><div class="footer-stat-badge"><span class="pulse-dot"></span><span>सिस्टम: <span style="color:var(--success); font-weight:700;">ऑनलाइन</span></span></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ढाकचा ग्राम पंचायत - पलामू, झारखंड।</p></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const allContacts = [
+      { name: 'सुनीता देवी (मुखिया)', phone: '9876543200', dept: 'ग्राम पंचायत', tags: 'mukhiya panchayat head' },
+      { name: 'रामेश्वर महतो (पंचायत सेवक)', phone: '9876543201', dept: 'पंचायत सेवा', tags: 'sevak panchayat sevak' },
+      { name: 'CSC केंद्र ऑपरेटर', phone: '9988776654', dept: 'जन सेवा केंद्र', tags: 'csc jan seva kendra' },
+      { name: 'BDO हरिहरगंज', phone: '06549-871230', dept: 'प्रखंड विकास', tags: 'bdo block office' },
+      { name: 'DC पलामू (कलेक्टर)', phone: '06562-222261', dept: 'जिला कलेक्टरेट', tags: 'dc collector district' },
+      { name: 'पुलिस थाना हरिहरगंज', phone: '100', dept: 'पुलिस विभाग', tags: 'police thana' },
+      { name: 'CHC हरिहरगंज', phone: '06549-871050', dept: 'स्वास्थ्य', tags: 'health hospital chc' },
+      { name: 'एम्बुलेंस (108)', phone: '108', dept: 'आपातकाल', tags: 'ambulance emergency' },
+      { name: 'PM Helpline', phone: '1800-11-1555', dept: 'केंद्र सरकार', tags: 'pm helpline national' },
+      { name: 'किसान हेल्पलाइन', phone: '1800-11-0001', dept: 'कृषि', tags: 'kisan farmer helpline' },
+      { name: 'PDS हेल्पलाइन', phone: '1800-3456-194', dept: 'राशन', tags: 'ration pds food' },
+      { name: 'CM हेल्पलाइन JH', phone: '181', dept: 'झारखंड सरकार', tags: 'cm jharkhand helpline' }
+    ];
+
+    function switchContactTab(tab) {
+      ['panchayat','govt','helplines','health','search'].forEach(t => {
+        document.getElementById('contact-panel-' + t).style.display = t === tab ? 'block' : 'none';
+        document.getElementById('contact-tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function searchContacts() {
+      const query = document.getElementById('contact-search-input').value.toLowerCase();
+      const resultsDiv = document.getElementById('contact-search-results');
+      if (!query) { resultsDiv.innerHTML = '<p style="color:var(--text-muted); font-size:14px;">ऊपर खोज बॉक्स में टाइप करें...</p>'; return; }
+      const results = allContacts.filter(c => 
+        c.name.toLowerCase().includes(query) || 
+        c.dept.toLowerCase().includes(query) || 
+        c.tags.toLowerCase().includes(query)
+      );
+      if (results.length === 0) {
+        resultsDiv.innerHTML = '<p style="color:var(--text-muted);">कोई संपर्क नहीं मिला।</p>';
+        return;
+      }
+      resultsDiv.innerHTML = results.map(c => `
+        <div class="metric-card" style="padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+          <div><b>${c.name}</b><br><span style="font-size:12px; color:var(--text-muted);">${c.dept}</span></div>
+          <a href="tel:${c.phone.replace(/-/g,'')}" class="inst-action" style="background:var(--primary); font-size:12px; padding:6px 10px; text-decoration:none;">📞 ${c.phone}</a>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

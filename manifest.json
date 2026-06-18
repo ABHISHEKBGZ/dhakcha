@@ -1,0 +1,18 @@
+{
+  "short_name": "Dhakcha Portal",
+  "name": "Dhakcha Gram Panchayat Portal",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#FAF3E0",
+  "theme_color": "#8C3B1A",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "description": "Dhakcha Gram Panchayat Digital Gateway. Access citizen services, government schemes, and smart village telemetries offline."
+}

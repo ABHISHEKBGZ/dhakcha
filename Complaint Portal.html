@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ढाकचा ग्राम पंचायत - शिकायत पोर्टल: शिकायत दर्ज करें, स्थिति जाँचें, और निवारण ट्रैक करें।">
+  <title>शिकायत पोर्टल (Complaint Portal) - ढाकचा ग्राम पंचायत</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="subpage-view">
+
+  <div id="offline-banner" class="offline-banner">
+    <span id="offline-indicator">🌐</span>
+    <span id="offline-text" data-i18n="online-status">नेटवर्क से जुड़े हैं (ऑनलाइन)</span>
+  </div>
+
+  <header class="collapsed">
+    <div class="container header-inner">
+      <div class="logo-section">
+        <svg viewBox="0 0 512 512" width="48" height="48">
+          <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+          <circle cx="256" cy="256" r="210" fill="none" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="10 5" opacity="0.6" />
+          <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+            <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+            <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+          </g>
+          <circle cx="256" cy="110" r="32" fill="#E7A615" />
+        </svg>
+        <div class="logo-text">
+          <h1 data-i18n="nav-title">ढाकचा ग्राम पंचायत</h1>
+          <p data-i18n="nav-subtitle">पलामू, झारखण्ड</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn-control" style="text-decoration:none; display:flex; align-items:center; gap:5px;"><span>🏠</span> <b>मुख्य पृष्ठ</b></a>
+        <button id="lang-toggle" class="btn-control"><span>🌐</span> <b id="lang-label">English</b></button>
+        <button id="tts-global-btn" class="btn-control"><span id="tts-icon">🔊</span> <span id="tts-text" data-i18n="voice-guide-btn">आवाज गाइड</span></button>
+        <button id="account-btn" class="btn-control" onclick="openModal('account-modal')"><span id="account-icon">👤</span> <span id="account-btn-text" data-i18n="nav-login-btn">लॉगिन</span></button>
+      </div>
+    </div>
+    <div class="header-toggle-handle" onclick="toggleHeaderManual()" title="फ़ोल्ड/अनफ़ोल्ड करें">
+      <span id="header-toggle-icon">▼</span>
+    </div>
+  </header>
+
+  <main class="container citizen-layer" style="margin-top:20px; margin-bottom:80px;">
+    <div class="card-panel" style="width:100%; border-top:4px solid var(--primary);">
+
+      <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px; padding-bottom:15px; border-bottom:2px dashed var(--card-border);">
+        <span style="font-size:48px;">📢</span>
+        <div>
+          <h2 style="color:var(--primary); margin:0; font-size:24px;">शिकायत पोर्टल (Complaint Portal)</h2>
+          <p style="color:var(--text-muted); margin:4px 0 0; font-size:14px;">शिकायत दर्ज करें, स्थिति जाँचें, और निवारण ट्रैक करें</p>
+        </div>
+      </div>
+
+      <div class="tab-nav" style="margin-bottom:20px;">
+        <button class="tab-btn active" onclick="switchComplaintTab('file')" id="complaint-tab-file">📝 शिकायत दर्ज करें</button>
+        <button class="tab-btn" onclick="switchComplaintTab('track')" id="complaint-tab-track">🔍 स्थिति जाँचें</button>
+        <button class="tab-btn" onclick="switchComplaintTab('escalation')" id="complaint-tab-escalation">🔺 निवारण स्तर</button>
+        <button class="tab-btn" onclick="switchComplaintTab('faq')" id="complaint-tab-faq">❓ अक्सर पूछे प्रश्न</button>
+      </div>
+
+      <!-- File Complaint -->
+      <div id="complaint-panel-file">
+        <h3 style="color:var(--primary); margin-bottom:16px;">📝 नई शिकायत दर्ज करें</h3>
+        <div class="calc-grid">
+          <form id="complaint-portal-form" onsubmit="submitComplaintPortal(event)">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>नाम *</label>
+                <input type="text" id="cp-name" class="form-control" required placeholder="पूरा नाम">
+              </div>
+              <div class="form-group">
+                <label>मोबाइल नंबर *</label>
+                <input type="tel" id="cp-phone" class="form-control" required placeholder="10 अंक" pattern="[6-9][0-9]{9}">
+              </div>
+              <div class="form-group">
+                <label>आधार नंबर</label>
+                <input type="text" id="cp-aadhaar" class="form-control" placeholder="12 अंक (वैकल्पिक)" maxlength="12">
+              </div>
+              <div class="form-group">
+                <label>वार्ड संख्या *</label>
+                <select id="cp-ward" class="form-control" required>
+                  <option value="">-- चुनें --</option>
+                  <option value="1">वार्ड 1</option><option value="2">वार्ड 2</option>
+                  <option value="3">वार्ड 3</option><option value="4">वार्ड 4</option>
+                  <option value="5">वार्ड 5</option><option value="6">वार्ड 6</option>
+                  <option value="7">वार्ड 7</option><option value="8">वार्ड 8</option>
+                  <option value="9">वार्ड 9</option><option value="10">वार्ड 10</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>शिकायत श्रेणी *</label>
+                <select id="cp-category" class="form-control" required>
+                  <option value="">-- श्रेणी चुनें --</option>
+                  <option value="roads">सड़क / नाली (Roads & Drains)</option>
+                  <option value="water">पेयजल समस्या (Water Supply)</option>
+                  <option value="electricity">बिजली (Electricity)</option>
+                  <option value="ration">राशन / PDS</option>
+                  <option value="schemes">सरकारी योजना</option>
+                  <option value="education">शिक्षा (Education)</option>
+                  <option value="health">स्वास्थ्य (Health)</option>
+                  <option value="corruption">भ्रष्टाचार (Corruption)</option>
+                  <option value="harassment">उत्पीड़न (Harassment)</option>
+                  <option value="other">अन्य (Other)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>प्राथमिकता (Priority)</label>
+                <select id="cp-priority" class="form-control">
+                  <option value="normal">सामान्य (Normal)</option>
+                  <option value="urgent">अत्यावश्यक (Urgent)</option>
+                  <option value="emergency">आपातकाल (Emergency)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>शिकायत का विषय *</label>
+              <input type="text" id="cp-subject" class="form-control" required placeholder="संक्षेप में समस्या लिखें">
+            </div>
+            <div class="form-group">
+              <label>विस्तृत विवरण *</label>
+              <textarea id="cp-desc" class="form-control" rows="4" required placeholder="अपनी शिकायत का पूरा विवरण दें - कब से, कहाँ, क्या समस्या है..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>स्थान / पता</label>
+              <input type="text" id="cp-location" class="form-control" placeholder="जैसे: वार्ड 5 के पास, मुख्य सड़क पर">
+            </div>
+            <button type="submit" class="inst-action" style="background-color:var(--primary); width:100%; margin-top:8px;">📨 शिकायत दर्ज करें (Submit Complaint)</button>
+          </form>
+          <div id="cp-success" style="display:none; margin-top:15px;"></div>
+        </div>
+      </div>
+
+      <!-- Track Status -->
+      <div id="complaint-panel-track" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">🔍 शिकायत स्थिति जाँचें</h3>
+        <div class="calc-grid" style="margin-bottom:16px;">
+          <div style="display:flex; gap:12px; align-items:flex-end;">
+            <div class="form-group" style="flex:1; margin-bottom:0;">
+              <label>टिकट नंबर या मोबाइल नंबर</label>
+              <input type="text" id="track-id" class="form-control" placeholder="जैसे: CP-123456 या मोबाइल नंबर">
+            </div>
+            <button class="inst-action" onclick="trackComplaint()" style="background-color:var(--primary); white-space:nowrap;">🔍 जाँचें</button>
+          </div>
+          <div id="track-result" style="display:none; margin-top:15px;"></div>
+        </div>
+
+        <!-- My Complaints from App -->
+        <div class="calc-grid" style="border-left:4px solid var(--secondary);">
+          <h4 style="color:var(--secondary); margin-bottom:12px;">📋 मेरी शिकायतें (My Filed Complaints)</h4>
+          <div id="portal-user-complaints" style="font-size:14px; display:flex; flex-direction:column; gap:8px;">
+            <span style="color:var(--text-muted);">लॉगिन करें या टिकट नंबर से जाँचें।</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escalation -->
+      <div id="complaint-panel-escalation" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">🔺 शिकायत निवारण पदानुक्रम</h3>
+        <div style="display:flex; flex-direction:column; gap:0;">
+          <div style="display:flex; gap:16px; align-items:stretch;">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <div style="width:48px; height:48px; background:var(--secondary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🏘️</div>
+              <div style="width:3px; flex:1; background:rgba(45,106,79,0.3); margin:4px 0;"></div>
+            </div>
+            <div class="metric-card" style="flex:1; padding:16px; margin-bottom:12px; border-left:4px solid var(--secondary);">
+              <b style="color:var(--secondary);">स्तर 1: ग्राम पंचायत स्तर</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:6px 0 0;">पंचायत सेवक रामेश्वर महतो से मिलें।<br>📞 <a href="tel:9876543210" style="color:var(--primary);">+91 98765 43210</a> | सोम-शनि, 9am-5pm<br>⏱️ समाधान समय: 7 कार्य दिवस</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:stretch;">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <div style="width:48px; height:48px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🏢</div>
+              <div style="width:3px; flex:1; background:rgba(167,59,27,0.3); margin:4px 0;"></div>
+            </div>
+            <div class="metric-card" style="flex:1; padding:16px; margin-bottom:12px; border-left:4px solid var(--primary);">
+              <b style="color:var(--primary);">स्तर 2: प्रखंड विकास कार्यालय (BDO)</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:6px 0 0;">BDO कार्यालय, हरिहरगंज, पलामू<br>📞 <a href="tel:6549871230" style="color:var(--primary);">+91 65498 71230</a><br>⏱️ समाधान समय: 15 कार्य दिवस</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:stretch;">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <div style="width:48px; height:48px; background:#1565C0; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🏛️</div>
+              <div style="width:3px; flex:1; background:rgba(21,101,192,0.3); margin:4px 0;"></div>
+            </div>
+            <div class="metric-card" style="flex:1; padding:16px; margin-bottom:12px; border-left:4px solid #1565C0;">
+              <b style="color:#1565C0;">स्तर 3: जिला मुख्यालय (DC कार्यालय)</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:6px 0 0;">DC/DM पलामू, मेदनीनगर<br>📞 <a href="tel:06562222261" style="color:var(--primary);">06562-222261</a><br>⏱️ समाधान समय: 30 कार्य दिवस</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:stretch;">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <div style="width:48px; height:48px; background:#6A1B9A; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🗺️</div>
+            </div>
+            <div class="metric-card" style="flex:1; padding:16px; margin-bottom:0; border-left:4px solid #6A1B9A;">
+              <b style="color:#6A1B9A;">स्तर 4: राज्य / केंद्र सरकार</b>
+              <p style="font-size:13px; color:var(--text-muted); margin:6px 0 0;">
+                🌐 <a href="https://cpgrams.gov.in" target="_blank" style="color:var(--primary);">CPGRAMs पोर्टल (cpgrams.gov.in)</a><br>
+                📞 PM Helpline: <a href="tel:1800111555" style="color:var(--primary);">1800-11-1555</a><br>
+                📞 Jharkhand CM Helpline: <a href="tel:181" style="color:var(--primary);">181</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div id="complaint-panel-faq" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">❓ अक्सर पूछे जाने वाले प्रश्न</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;" id="faq-container">
+          <div class="metric-card" style="padding:0; overflow:hidden;">
+            <button onclick="toggleFAQ(this)" style="width:100%; text-align:left; background:transparent; border:none; padding:14px 16px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600; color:var(--text-color);">
+              शिकायत दर्ज करने के बाद क्या होगा? <span>▼</span>
+            </button>
+            <div style="display:none; padding:0 16px 14px; font-size:13px; color:var(--text-muted);">
+              आपकी शिकायत दर्ज होने पर एक अद्वितीय टिकट नंबर जारी होगा। पंचायत सेवक 48 घंटों में आपसे संपर्क करेंगे और 7 कार्य दिवसों में समाधान का प्रयास किया जाएगा।
+            </div>
+          </div>
+          <div class="metric-card" style="padding:0; overflow:hidden;">
+            <button onclick="toggleFAQ(this)" style="width:100%; text-align:left; background:transparent; border:none; padding:14px 16px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600; color:var(--text-color);">
+              अगर 7 दिन में समाधान न हो तो? <span>▼</span>
+            </button>
+            <div style="display:none; padding:0 16px 14px; font-size:13px; color:var(--text-muted);">
+              यदि निर्धारित समय में समाधान नहीं होता, तो आप स्वचालित रूप से BDO स्तर पर शिकायत की अपील कर सकते हैं। हमारा एस्केलेशन टैब देखें।
+            </div>
+          </div>
+          <div class="metric-card" style="padding:0; overflow:hidden;">
+            <button onclick="toggleFAQ(this)" style="width:100%; text-align:left; background:transparent; border:none; padding:14px 16px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600; color:var(--text-color);">
+              क्या मैं अज्ञात (Anonymous) शिकायत कर सकता हूं? <span>▼</span>
+            </button>
+            <div style="display:none; padding:0 16px 14px; font-size:13px; color:var(--text-muted);">
+              कुछ संवेदनशील मामलों (भ्रष्टाचार, उत्पीड़न) में नाम गोपनीय रखा जा सकता है। इसके लिए मोबाइल नंबर अनिवार्य है ताकि जरूरी जानकारी दी जा सके।
+            </div>
+          </div>
+          <div class="metric-card" style="padding:0; overflow:hidden;">
+            <button onclick="toggleFAQ(this)" style="width:100%; text-align:left; background:transparent; border:none; padding:14px 16px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600; color:var(--text-color);">
+              क्या शिकायत करने पर कोई शुल्क लगता है? <span>▼</span>
+            </button>
+            <div style="display:none; padding:0 16px 14px; font-size:13px; color:var(--text-muted);">
+              नहीं। शिकायत दर्ज करना पूर्णतः निःशुल्क है। कोई भी अधिकारी शिकायत दर्ज करने के लिए पैसे नहीं मांग सकता।
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+      <h3 class="modal-title">नागरिक खाता केंद्र</h3>
+      <div id="account-unauth-view">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-login-btn" onclick="switchAccountTab('login')">लॉगिन</button>
+          <button class="tab-btn" id="tab-register-btn" onclick="switchAccountTab('register')">पंजीकरण</button>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group"><label for="login-phone">मोबाइल / आधार *</label><input type="text" id="login-phone" class="form-control" required></div>
+          <div class="form-group"><label for="login-pin">PIN *</label><input type="password" id="login-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">खाते में प्रवेश करें</button>
+        </form>
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+          <div class="form-group"><label for="reg-name">पूरा नाम *</label><input type="text" id="reg-name" class="form-control" required></div>
+          <div class="form-group"><label for="reg-phone">मोबाइल *</label><input type="tel" id="reg-phone" class="form-control" required pattern="[6-9][0-9]{9}"></div>
+          <div class="form-group"><label for="reg-aadhaar">आधार *</label><input type="text" id="reg-aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12"></div>
+          <div class="form-group"><label for="reg-ward">वार्ड</label><select id="reg-ward" class="form-control"><option value="1">वार्ड 1</option><option value="2">वार्ड 2</option><option value="3">वार्ड 3</option><option value="4">वार्ड 4</option><option value="5">वार्ड 5</option></select></div>
+          <div class="form-group"><label for="reg-pin">PIN *</label><input type="password" id="reg-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">पंजीकरण करें</button>
+        </form>
+        <div id="auth-error-msg" class="calc-result" style="display:none; border-left-color:var(--error); color:var(--error);"></div>
+      </div>
+      <div id="account-auth-view" style="display:none;">
+        <div class="calc-grid" style="border-left:4px solid var(--secondary);">
+          <h4 id="user-profile-name" style="color:var(--primary);">नागरिक</h4>
+          <span id="user-profile-meta" style="font-size:13px; color:var(--text-muted);">वार्ड | पलामू</span>
+          <div style="margin-top:8px; font-size:14px;"><div>• <b>आधार:</b> <span id="user-profile-aadhaar">XXXX</span></div><div>• <b>मोबाइल:</b> <span id="user-profile-phone">XXXXXX</span></div></div>
+          <button class="inst-action" onclick="handleLogout()" style="margin-top:16px; background-color:var(--error);">लॉगआउट</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <svg viewBox="0 0 512 512" width="40" height="40"><circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" /><g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none"><path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" /><path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" /></g><circle cx="256" cy="110" r="32" fill="#E7A615" /></svg>
+            <div class="footer-logo-text"><b>ढाकचा ग्राम पंचायत</b><span>पलामू, झारखण्ड</span></div>
+          </div>
+          <p style="font-size:13px;">ढाकचा पंचायत डिजिटल गेटवे - नागरिक सशक्तीकरण</p>
+        </div>
+        <div class="footer-col">
+          <h4>त्वरित लिंक्स</h4>
+          <ul>
+            <li><a href="index.html">मुख्य पृष्ठ</a></li>
+            <li><a href="Government Schemes.html">सरकारी योजनाएं</a></li>
+            <li><a href="Forms Download.html">प्रपत्र डाउनलोड</a></li>
+            <li><a href="Complaint Portal.html">शिकायत दर्ज करें</a></li>
+            <li><a href="Important Contacts.html">महत्वपूर्ण संपर्क</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>सहायता केंद्र</h4>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span><b>पता:</b> ग्राम पंचायत भवन, ढाकचा, पलामू - 822131</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span><b>कॉल:</b> <a href="tel:9988776654" style="color:inherit;">+91 99887 76654</a></span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📧</span><span><b>ईमेल:</b> support@dhakcha-gp.gov.in</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>प्लेटफॉर्म स्थिति</h4>
+          <div class="footer-stat-badge"><span class="pulse-dot"></span><span>सिस्टम: <span style="color:var(--success); font-weight:700;">ऑनलाइन</span></span></div>
+          <p style="font-size:12px; margin-top:10px; color:var(--text-muted);">ग्रामीण कनेक्टिविटी के लिए अनुकूलित।</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ढाकचा ग्राम पंचायत - पलामू, झारखंड। सर्वाधिकार सुरक्षित।</p></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function switchComplaintTab(tab) {
+      ['file','track','escalation','faq'].forEach(t => {
+        document.getElementById('complaint-panel-' + t).style.display = t === tab ? 'block' : 'none';
+        document.getElementById('complaint-tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function submitComplaintPortal(e) {
+      e.preventDefault();
+      const name = document.getElementById('cp-name').value;
+      const phone = document.getElementById('cp-phone').value;
+      const cat = document.getElementById('cp-category').value;
+      const subject = document.getElementById('cp-subject').value;
+      const ticketNo = 'CP-' + Date.now().toString().slice(-6);
+      const div = document.getElementById('cp-success');
+      div.style.display = 'block';
+      div.innerHTML = `<div class="calc-result" style="background:rgba(45,106,79,0.08); border-left-color:var(--success); color:var(--success);">
+        ✅ <b>शिकायत सफलतापूर्वक दर्ज हो गई!</b><br><br>
+        🎫 <b>टिकट नंबर: ${ticketNo}</b><br>
+        👤 नाम: ${name} | 📞 ${phone}<br>
+        📌 श्रेणी: ${cat} | विषय: ${subject}<br><br>
+        <span style="font-size:12px;">7 कार्य दिवसों में समाधान का प्रयास किया जाएगा। स्थिति जाँचने के लिए "स्थिति जाँचें" टैब देखें।</span>
+      </div>`;
+      e.target.reset();
+    }
+
+    function trackComplaint() {
+      const id = document.getElementById('track-id').value.trim();
+      if (!id) { alert('कृपया टिकट नंबर या मोबाइल नंबर दर्ज करें।'); return; }
+      const result = document.getElementById('track-result');
+      result.style.display = 'block';
+      result.innerHTML = `<div class="calc-result" style="background:rgba(45,106,79,0.06); border-left-color:var(--secondary);">
+        <b>🔍 खोज परिणाम: ${id}</b><br>
+        <span style="font-size:13px; color:var(--text-muted);">कृपया सही टिकट नंबर दर्ज करें या CSC केंद्र से सहायता लें। हेल्पलाइन: +91 99887 76654</span>
+      </div>`;
+    }
+
+    function toggleFAQ(btn) {
+      const content = btn.nextElementSibling;
+      const arrow = btn.querySelector('span:last-child');
+      content.style.display = content.style.display === 'none' ? 'block' : 'none';
+      arrow.textContent = content.style.display === 'none' ? '▼' : '▲';
+    }
+  </script>
+</body>
+</html>

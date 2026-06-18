@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ढाकचा ग्राम पंचायत - स्कूल मध्याह्न भोजन: उपस्थिति, मेनू, पोषण जानकारी और मिड-डे मील कार्यक्रम।">
+  <title>स्कूल मध्याह्न भोजन (School Mid-Day Meal) - ढाकचा ग्राम पंचायत</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="subpage-view">
+
+  <div id="offline-banner" class="offline-banner">
+    <span id="offline-indicator">🌐</span>
+    <span id="offline-text" data-i18n="online-status">नेटवर्क से जुड़े हैं (ऑनलाइन)</span>
+  </div>
+
+  <header class="collapsed">
+    <div class="container header-inner">
+      <div class="logo-section">
+        <svg viewBox="0 0 512 512" width="48" height="48">
+          <circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" />
+          <circle cx="256" cy="256" r="210" fill="none" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="10 5" opacity="0.6" />
+          <g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none">
+            <path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" />
+            <path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" />
+          </g>
+          <circle cx="256" cy="110" r="32" fill="#E7A615" />
+        </svg>
+        <div class="logo-text">
+          <h1 data-i18n="nav-title">ढाकचा ग्राम पंचायत</h1>
+          <p data-i18n="nav-subtitle">पलामू, झारखण्ड</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn-control" style="text-decoration:none; display:flex; align-items:center; gap:5px;"><span>🏠</span> <b>मुख्य पृष्ठ</b></a>
+        <button id="lang-toggle" class="btn-control"><span>🌐</span> <b id="lang-label">English</b></button>
+        <button id="tts-global-btn" class="btn-control"><span id="tts-icon">🔊</span> <span id="tts-text" data-i18n="voice-guide-btn">आवाज गाइड</span></button>
+        <button id="account-btn" class="btn-control" onclick="openModal('account-modal')"><span id="account-icon">👤</span> <span id="account-btn-text" data-i18n="nav-login-btn">लॉगिन</span></button>
+      </div>
+    </div>
+    <div class="header-toggle-handle" onclick="toggleHeaderManual()" title="फ़ोल्ड/अनफ़ोल्ड करें">
+      <span id="header-toggle-icon">▼</span>
+    </div>
+  </header>
+
+  <main class="container citizen-layer" style="margin-top:20px; margin-bottom:80px;">
+    <div class="card-panel" style="width:100%; border-top:4px solid var(--secondary);">
+
+      <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px; padding-bottom:15px; border-bottom:2px dashed var(--card-border);">
+        <span style="font-size:48px;">🍱</span>
+        <div>
+          <h2 style="color:var(--secondary); margin:0; font-size:24px;">स्कूल मध्याह्न भोजन (School Mid-Day Meal)</h2>
+          <p style="color:var(--text-muted); margin:4px 0 0; font-size:14px;">PM POSHAN - उपस्थिति, मेनू, पोषण जानकारी और मिड-डे मील कार्यक्रम</p>
+        </div>
+      </div>
+
+      <div class="tab-nav" style="margin-bottom:20px;">
+        <button class="tab-btn active" onclick="switchMDMTab('overview')" id="mdm-tab-overview">📊 अवलोकन</button>
+        <button class="tab-btn" onclick="switchMDMTab('menu')" id="mdm-tab-menu">🍽️ साप्ताहिक मेनू</button>
+        <button class="tab-btn" onclick="switchMDMTab('attendance')" id="mdm-tab-attendance">📋 उपस्थिति</button>
+        <button class="tab-btn" onclick="switchMDMTab('nutrition')" id="mdm-tab-nutrition">🥗 पोषण जानकारी</button>
+        <button class="tab-btn" onclick="switchMDMTab('complaint')" id="mdm-tab-complaint">📢 शिकायत</button>
+      </div>
+
+      <!-- Overview -->
+      <div id="mdm-panel-overview">
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-bottom:20px;">
+          <div class="metric-card" style="padding:16px; text-align:center; border-top:3px solid var(--secondary);">
+            <div style="font-size:36px; font-weight:700; color:var(--secondary);">247</div>
+            <p style="font-size:13px; color:var(--text-muted);">कुल नामांकित छात्र</p>
+          </div>
+          <div class="metric-card" style="padding:16px; text-align:center; border-top:3px solid var(--primary);">
+            <div style="font-size:36px; font-weight:700; color:var(--primary);">92%</div>
+            <p style="font-size:13px; color:var(--text-muted);">औसत उपस्थिति दर</p>
+          </div>
+          <div class="metric-card" style="padding:16px; text-align:center; border-top:3px solid var(--accent);">
+            <div style="font-size:36px; font-weight:700; color:#8B6000;">5</div>
+            <p style="font-size:13px; color:var(--text-muted);">सक्रिय MDM रसोई</p>
+          </div>
+          <div class="metric-card" style="padding:16px; text-align:center; border-top:3px solid var(--success);">
+            <div style="font-size:36px; font-weight:700; color:var(--success);">450</div>
+            <p style="font-size:13px; color:var(--text-muted);">₹ प्रति छात्र/माह (मूल्य)</p>
+          </div>
+        </div>
+
+        <h3 style="color:var(--secondary); margin-bottom:14px;">🏫 ढाकचा के MDM स्कूल</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="metric-card" style="padding:14px;">
+            <b style="color:var(--primary);">सरकारी प्राथमिक विद्यालय ढाकचा</b>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0;">कक्षा 1-5 | छात्र: 98 | प्रधानाध्यापक: श्री रामचंद्र मिश्रा</p>
+            <span style="background:rgba(45,106,79,0.1); color:var(--secondary); padding:2px 8px; border-radius:20px; font-size:11px;">✅ MDM सक्रिय</span>
+          </div>
+          <div class="metric-card" style="padding:14px;">
+            <b style="color:var(--primary);">सरकारी मध्य विद्यालय ढाकचा</b>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0;">कक्षा 6-8 | छात्र: 149 | प्रधानाध्यापक: श्रीमती सुषमा देवी</p>
+            <span style="background:rgba(45,106,79,0.1); color:var(--secondary); padding:2px 8px; border-radius:20px; font-size:11px;">✅ MDM सक्रिय</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <div id="mdm-panel-menu" style="display:none;">
+        <h3 style="color:var(--secondary); margin-bottom:16px;">🍽️ साप्ताहिक मध्याह्न भोजन मेनू</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+              <tr style="background:var(--secondary); color:white;">
+                <th style="padding:10px 12px; text-align:left; border-radius:8px 0 0 0;">दिन</th>
+                <th style="padding:10px 12px; text-align:left;">कक्षा 1-5</th>
+                <th style="padding:10px 12px; text-align:left; border-radius:0 8px 0 0;">कक्षा 6-8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:rgba(45,106,79,0.04);">
+                <td style="padding:10px 12px; font-weight:600; color:var(--primary);">सोमवार</td>
+                <td style="padding:10px 12px;">चावल + दाल + सब्जी + आचार</td>
+                <td style="padding:10px 12px;">चावल + दाल + मिक्स सब्जी + पापड़</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 12px; font-weight:600; color:var(--primary);">मंगलवार</td>
+                <td style="padding:10px 12px;">खिचड़ी + घी + पापड़</td>
+                <td style="padding:10px 12px;">रोटी + सब्जी + दाल + सलाद</td>
+              </tr>
+              <tr style="background:rgba(45,106,79,0.04);">
+                <td style="padding:10px 12px; font-weight:600; color:var(--primary);">बुधवार</td>
+                <td style="padding:10px 12px;">चावल + राजमा + सब्जी</td>
+                <td style="padding:10px 12px;">चावल + राजमा + सब्जी + चटनी</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 12px; font-weight:600; color:var(--primary);">गुरुवार</td>
+                <td style="padding:10px 12px;">रोटी + दाल + सब्जी</td>
+                <td style="padding:10px 12px;">चावल + अरहर दाल + आलू सब्जी + आचार</td>
+              </tr>
+              <tr style="background:rgba(45,106,79,0.04);">
+                <td style="padding:10px 12px; font-weight:600; color:var(--primary);">शुक्रवार</td>
+                <td style="padding:10px 12px;">चावल + सोयाबीन सब्जी + दाल</td>
+                <td style="padding:10px 12px;">पुलाव + रायता + पापड़</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calc-result" style="margin-top:12px; background:rgba(45,106,79,0.06); border-left-color:var(--secondary);">
+          ℹ️ मेनू झारखंड MDM दिशानिर्देशों के अनुसार। विशेष दिन (जन्मदिन, राष्ट्रीय त्यौहार) पर अतिरिक्त व्यंजन।
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div id="mdm-panel-attendance" style="display:none;">
+        <h3 style="color:var(--secondary); margin-bottom:16px;">📋 मासिक उपस्थिति रिपोर्ट - मई 2026</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;">
+          <div class="calc-grid" style="border-left:4px solid var(--secondary);">
+            <h4 style="color:var(--secondary); margin-bottom:12px;">प्राथमिक विद्यालय (कक्षा 1-5)</h4>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between;"><span>कुल छात्र</span><b>98</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>औसत उपस्थिति</span><b style="color:var(--success);">94%</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>MDM भोजन दिन</span><b>22/22</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>कुल भोजन परोसे</span><b>2,029</b></div>
+            </div>
+            <div class="telemetry-bar-container" style="margin-top:10px; height:8px;"><div class="telemetry-bar-fill" style="width:94%; background:var(--secondary);"></div></div>
+          </div>
+          <div class="calc-grid" style="border-left:4px solid var(--primary);">
+            <h4 style="color:var(--primary); margin-bottom:12px;">मध्य विद्यालय (कक्षा 6-8)</h4>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between;"><span>कुल छात्र</span><b>149</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>औसत उपस्थिति</span><b style="color:var(--success);">89%</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>MDM भोजन दिन</span><b>22/22</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>कुल भोजन परोसे</span><b>2,918</b></div>
+            </div>
+            <div class="telemetry-bar-container" style="margin-top:10px; height:8px;"><div class="telemetry-bar-fill" style="width:89%; background:var(--primary);"></div></div>
+          </div>
+        </div>
+        <button onclick="alert('उपस्थिति रिपोर्ट डाउनलोड: स्कूल प्राचार्य या CSC केंद्र से संपर्क करें।')" class="inst-action" style="background:var(--secondary);">📥 रिपोर्ट डाउनलोड</button>
+      </div>
+
+      <!-- Nutrition -->
+      <div id="mdm-panel-nutrition" style="display:none;">
+        <h3 style="color:var(--secondary); margin-bottom:16px;">🥗 पोषण जानकारी (Nutritional Information)</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div class="metric-card" style="padding:16px; border-top:3px solid var(--secondary);">
+            <h4 style="color:var(--secondary); margin-bottom:12px;">कक्षा 1-5 (प्राथमिक)</h4>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between;"><span>ऊर्जा (Calories)</span><b>450 Kcal</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>प्रोटीन</span><b>12 ग्राम</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>आयरन</span><b>5 मिग्रा</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>फोलिक एसिड</span><b>20 µg</b></div>
+            </div>
+          </div>
+          <div class="metric-card" style="padding:16px; border-top:3px solid var(--primary);">
+            <h4 style="color:var(--primary); margin-bottom:12px;">कक्षा 6-8 (उच्च प्राथमिक)</h4>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between;"><span>ऊर्जा (Calories)</span><b>700 Kcal</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>प्रोटीन</span><b>20 ग्राम</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>आयरन</span><b>7.5 मिग्रा</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>फोलिक एसिड</span><b>30 µg</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result" style="margin-top:14px; background:rgba(45,106,79,0.06); border-left-color:var(--secondary);">
+          ✅ ICMR (Indian Council of Medical Research) मानकों के अनुसार पोषण प्रदान किया जाता है। सप्ताह में कम से कम 2 बार सब्जी और दाल का प्रावधान।
+        </div>
+      </div>
+
+      <!-- Complaint -->
+      <div id="mdm-panel-complaint" style="display:none;">
+        <h3 style="color:var(--primary); margin-bottom:16px;">📢 MDM शिकायत दर्ज करें</h3>
+        <div class="calc-grid">
+          <form onsubmit="submitMDMComplaint(event)">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group"><label>आपका नाम *</label><input type="text" id="mdm-name" class="form-control" required placeholder="अभिभावक/शिक्षक का नाम"></div>
+              <div class="form-group"><label>मोबाइल नंबर *</label><input type="tel" id="mdm-phone" class="form-control" required placeholder="10 अंक" pattern="[6-9][0-9]{9}"></div>
+              <div class="form-group"><label>स्कूल का नाम</label><select id="mdm-school" class="form-control"><option>प्राथमिक विद्यालय ढाकचा</option><option>मध्य विद्यालय ढाकचा</option></select></div>
+              <div class="form-group"><label>शिकायत प्रकार</label><select id="mdm-type" class="form-control"><option value="quality">भोजन की गुणवत्ता</option><option value="quantity">भोजन की मात्रा</option><option value="hygiene">स्वच्छता</option><option value="missing">भोजन नहीं मिला</option><option value="other">अन्य</option></select></div>
+            </div>
+            <div class="form-group"><label>विस्तृत विवरण *</label><textarea id="mdm-desc" class="form-control" rows="3" required placeholder="शिकायत का विस्तार से वर्णन करें..."></textarea></div>
+            <button type="submit" class="inst-action" style="background:var(--primary); width:100%;">📨 शिकायत दर्ज करें</button>
+          </form>
+          <div id="mdm-success" style="display:none; margin-top:12px;"></div>
+        </div>
+        <div class="calc-result" style="margin-top:14px; background:rgba(231,166,21,0.08); border-left-color:var(--accent);">
+          📞 MDM हेल्पलाइन: <a href="tel:14417" style="color:var(--primary); font-weight:700;">14417</a> | झारखंड MDM निदेशालय: <a href="tel:06512490052" style="color:var(--primary);">0651-2490052</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+      <h3 class="modal-title">नागरिक खाता केंद्र</h3>
+      <div id="account-unauth-view">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-login-btn" onclick="switchAccountTab('login')">लॉगिन</button>
+          <button class="tab-btn" id="tab-register-btn" onclick="switchAccountTab('register')">पंजीकरण</button>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group"><label for="login-phone">मोबाइल / आधार *</label><input type="text" id="login-phone" class="form-control" required></div>
+          <div class="form-group"><label for="login-pin">PIN *</label><input type="password" id="login-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">लॉगिन करें</button>
+        </form>
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+          <div class="form-group"><label for="reg-name">नाम *</label><input type="text" id="reg-name" class="form-control" required></div>
+          <div class="form-group"><label for="reg-phone">मोबाइल *</label><input type="tel" id="reg-phone" class="form-control" required pattern="[6-9][0-9]{9}"></div>
+          <div class="form-group"><label for="reg-aadhaar">आधार *</label><input type="text" id="reg-aadhaar" class="form-control" required pattern="[0-9]{12}" maxlength="12"></div>
+          <div class="form-group"><label for="reg-ward">वार्ड</label><select id="reg-ward" class="form-control"><option value="1">वार्ड 1</option><option value="5">वार्ड 5</option></select></div>
+          <div class="form-group"><label for="reg-pin">PIN *</label><input type="password" id="reg-pin" class="form-control" required maxlength="4"></div>
+          <button type="submit" class="inst-action" style="margin-top:10px;">पंजीकरण करें</button>
+        </form>
+        <div id="auth-error-msg" class="calc-result" style="display:none; border-left-color:var(--error); color:var(--error);"></div>
+      </div>
+      <div id="account-auth-view" style="display:none;">
+        <div class="calc-grid" style="border-left:4px solid var(--secondary);">
+          <h4 id="user-profile-name" style="color:var(--primary);">नागरिक</h4>
+          <span id="user-profile-meta" style="color:var(--text-muted); font-size:13px;">वार्ड | पलामू</span>
+          <div style="font-size:14px; margin-top:8px;"><div>• आधार: <span id="user-profile-aadhaar">XXXX</span></div><div>• मोबाइल: <span id="user-profile-phone">XXXX</span></div></div>
+          <button class="inst-action" onclick="handleLogout()" style="margin-top:16px; background:var(--error);">लॉगआउट</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner-grid">
+        <div class="footer-col"><div class="footer-logo"><svg viewBox="0 0 512 512" width="40" height="40"><circle cx="256" cy="256" r="240" fill="#A73B1B" stroke="#E7A615" stroke-width="8" /><g transform="translate(256, 300) scale(1.8)" stroke="#E7A615" stroke-width="3" fill="none"><path d="M0,0 Q-10,-50 -5,-90 Q0,-120 5,-130" stroke="#E7A615" stroke-width="4" /><path d="M0,0 Q10,-50 5,-90 Q0,-120 -5,-130" stroke="#E7A615" stroke-width="4" /></g><circle cx="256" cy="110" r="32" fill="#E7A615" /></svg><div class="footer-logo-text"><b>ढाकचा ग्राम पंचायत</b><span>पलामू, झारखण्ड</span></div></div><p style="font-size:13px;">ढाकचा पंचायत डिजिटल गेटवे</p></div>
+        <div class="footer-col"><h4>त्वरित लिंक्स</h4><ul><li><a href="index.html">मुख्य पृष्ठ</a></li><li><a href="Government Schemes.html">सरकारी योजनाएं</a></li><li><a href="Forms Download.html">प्रपत्र डाउनलोड</a></li><li><a href="Complaint Portal.html">शिकायत</a></li><li><a href="Important Contacts.html">संपर्क</a></li></ul></div>
+        <div class="footer-col"><h4>सहायता</h4><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span><a href="tel:9988776654" style="color:inherit;">+91 99887 76654</a></span></div><div class="footer-contact-item"><span class="footer-contact-icon">📧</span><span>support@dhakcha-gp.gov.in</span></div></div>
+        <div class="footer-col"><h4>स्थिति</h4><div class="footer-stat-badge"><span class="pulse-dot"></span><span>सिस्टम: <span style="color:var(--success); font-weight:700;">ऑनलाइन</span></span></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ढाकचा ग्राम पंचायत - पलामू, झारखंड।</p></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function switchMDMTab(tab) {
+      ['overview','menu','attendance','nutrition','complaint'].forEach(t => {
+        document.getElementById('mdm-panel-' + t).style.display = t === tab ? 'block' : 'none';
+        document.getElementById('mdm-tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+    function submitMDMComplaint(e) {
+      e.preventDefault();
+      const ticketNo = 'MDM-' + Date.now().toString().slice(-6);
+      const div = document.getElementById('mdm-success');
+      div.style.display = 'block';
+      div.innerHTML = `<div class="calc-result" style="background:rgba(45,106,79,0.08); border-left-color:var(--success); color:var(--success);">
+        ✅ शिकायत दर्ज | टिकट: <b>${ticketNo}</b><br><span style="font-size:12px; color:var(--text-muted);">MDM हेल्पलाइन: 14417 | BEO ऑफिस से भी संपर्क करें।</span>
+      </div>`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
